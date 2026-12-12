@@ -22,43 +22,66 @@ body{margin:0;background:radial-gradient(ellipse at top,#26364b,#0f1520 68%);col
   .cabinet nav{gap:6px}
   .cabinet nav button,.panel button{min-height:44px}
 }
-@media(orientation:landscape) and (pointer:coarse), (orientation:landscape) and (max-height:500px){
-  html,body{overflow:hidden}
-  body{min-height:0;height:100dvh;padding:max(4px,env(safe-area-inset-top)) max(5px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left))}
-  .cabinet{height:100%;max-width:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto auto;gap:4px}
-  header{grid-area:1/1/2/4;min-width:0;margin:0;flex-direction:row;align-items:center;gap:5px}
-  header small,.location span,.keys{display:none}
-  h1{font-size:clamp(13px,3.1vw,22px)}
-  .hud{gap:3px;flex-wrap:nowrap}
-  .hud span{white-space:nowrap;font-size:clamp(10px,2vw,13px);padding:2px 4px}
-  .play{grid-area:2/2;min-width:0;min-height:0;border-radius:8px}
-  canvas{height:100%;width:100%;object-fit:contain}
-  .location{top:4px;left:4px;padding:2px 5px}
-  .location strong{font-size:.8rem}
-  .prompt{bottom:4px;max-width:100%;font-size:.79rem;padding:3px 6px;white-space:normal;text-align:center}
-  .touch{display:contents}
-  .dpad{grid-area:2/1;align-self:end;grid-template-columns:repeat(3,clamp(44px,6vw,56px));grid-template-rows:repeat(2,48px)}
-  #touch-interact{grid-area:2/3;align-self:end;min-height:56px}
-  .cabinet nav{grid-area:3/1/4/4;margin:0;flex-wrap:nowrap;justify-content:center;overflow:hidden}
-  .cabinet nav button{min-width:0;min-height:44px;padding:2px 6px;font-size:clamp(11px,2.3vw,14px);white-space:nowrap}
-  nav kbd{display:none}
-  footer{grid-area:4/1/5/4;margin:0;font-size:.75rem;min-width:0}
-  footer #notice{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .panel{inset:4px;width:auto;padding:8px}
-}
-
+body.touch-landscape{overflow:hidden}
+body.touch-landscape{min-height:0;height:100dvh;padding:max(4px,env(safe-area-inset-top)) max(5px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left))}
+body.touch-landscape .cabinet{height:100%;max-width:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto auto;gap:4px}
+body.touch-landscape header{grid-area:1/1/2/4;min-width:0;margin:0;flex-direction:row;align-items:center;gap:5px}
+body.touch-landscape header small,body.touch-landscape .location span,body.touch-landscape .keys{display:none}
+body.touch-landscape h1{font-size:clamp(13px,3.1vw,22px)}
+body.touch-landscape .hud{gap:3px;flex-wrap:nowrap}
+body.touch-landscape .hud span{white-space:nowrap;font-size:clamp(10px,2vw,13px);padding:2px 4px}
+body.touch-landscape .play{grid-area:2/2;min-width:0;min-height:0;border-radius:8px}
+body.touch-landscape canvas{height:100%;width:100%;object-fit:contain}
+body.touch-landscape .location{top:4px;left:4px;padding:2px 5px}
+body.touch-landscape .location strong{font-size:.8rem}
+body.touch-landscape .prompt{bottom:4px;max-width:100%;font-size:.79rem;padding:3px 6px;white-space:normal;text-align:center}
+body.touch-landscape .touch{display:contents}
+body.touch-landscape .dpad{grid-area:2/1;align-self:end;grid-template-columns:repeat(3,clamp(44px,6vw,56px));grid-template-rows:repeat(2,48px)}
+body.touch-landscape #touch-interact{grid-area:2/3;align-self:end;min-height:56px}
+body.touch-landscape .cabinet nav{grid-area:3/1/4/4;margin:0;flex-wrap:nowrap;justify-content:center;overflow:hidden}
+body.touch-landscape .cabinet nav button{min-width:0;min-height:44px;padding:2px 6px;font-size:clamp(11px,2.3vw,14px);white-space:nowrap}
+body.touch-landscape nav kbd{display:none}
+body.touch-landscape footer{grid-area:4/1/5/4;margin:0;font-size:.75rem;min-width:0}
+body.touch-landscape footer #notice{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.touch-landscape .panel{inset:4px;width:auto;padding:8px}
 
 h1 .build-version{display:inline-block;vertical-align:middle;white-space:nowrap;font:600 clamp(.63rem,1.5vw,.78rem)/1.2 system-ui,sans-serif;color:var(--muted)}
+
+.creator-form{display:grid;gap:7px;margin:8px 0}.creator-form label{display:grid;gap:3px}.creator-form label[hidden]{display:none}.creator-form input,.creator-form select,.creator-form textarea{width:100%;min-width:0;font:inherit;padding:6px;color:var(--ink);background:#121a27;border:1px solid var(--line);border-radius:5px;font-size:16px}.creator-form textarea{min-height:88px;resize:vertical}.creator-form input[type=color]{height:38px}.creator-preview{max-height:210px}.creator-status:not(:empty){color:var(--gold)}
+.edition{border-top:1px solid var(--line);padding:7px 0}
+.edition summary{cursor:pointer;color:var(--gold);padding:4px 0}
+body.touch-landscape .cabinet nav{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;overflow:visible}
+body.touch-landscape .cabinet nav button{font-size:clamp(10px,2.2vw,14px);padding-inline:2px}
+body.touch-landscape .edition summary{min-height:44px;display:flex;align-items:center}
+
+
+.header-tools{display:flex;align-items:center;gap:6px;min-width:0}
+#landscape-mode{display:none;white-space:nowrap;font-size:.85rem;min-height:44px}
+@media(pointer:coarse),(max-width:650px){
+  #landscape-mode{display:block}
+  .header-tools{flex-wrap:wrap}
+}
+body.touch-landscape .header-tools{flex-wrap:nowrap}
+body.touch-landscape #landscape-mode{display:block;padding:2px 5px;font-size:clamp(11px,2.1vw,14px)}
+body.rotate-landscape{
+  position:fixed;inset:0 auto auto 0;margin:0;
+  width:100dvh;height:100dvw;
+  padding:6px max(8px,env(safe-area-inset-bottom)) 6px max(8px,env(safe-area-inset-top));
+  transform-origin:top left;
+  transform:translateX(100dvw) rotate(90deg);
+}
+html:has(body.touch-landscape){overflow:hidden}
+
 </style></head>
 <body><main class="cabinet">
-<header><div><small>YOROZUYA LIFE</small><h1>银魂<span> / </span>万事屋物语 <span class="build-version">v0.2.0</span></h1></div><div id="hud" class="hud"></div></header>
+<header><div><small>YOROZUYA LIFE</small><h1>银魂<span> / </span>万事屋物语 <span class="build-version">v0.6.0</span></h1></div><div class="header-tools"><div id="hud" class="hud"></div><button id="landscape-mode" type="button" aria-pressed="false">横屏模式</button></div></header>
 <section class="play" aria-label="游戏场景">
 <canvas id="world" width="960" height="520" aria-label="江户地图。使用方向键移动，E 交互。" tabindex="0"></canvas>
 <div class="location"><span>江户 · 街区</span><strong id="location"></strong></div>
 <div id="prompt" class="prompt"></div>
 <aside id="panel" class="panel" hidden aria-label="游戏菜单"><div class="panel-head"><h2 id="panel-title"></h2><button id="close" aria-label="关闭">×</button></div><div id="panel-body"></div></aside>
 </section>
-<nav id="toolbar" aria-label="游戏菜单"><button data-panel="bag"><kbd>B</kbd> 背包</button><button data-panel="map"><kbd>M</kbd> 地图</button><button data-panel="log"><kbd>J</kbd> 工作日志</button><button data-panel="phone"><kbd>P</kbd> 手机</button><button data-panel="save"><kbd>Esc</kbd> 存档</button></nav>
+<nav id="toolbar" aria-label="游戏菜单"><button data-panel="bag"><kbd>B</kbd> 背包</button><button data-panel="map"><kbd>M</kbd> 地图</button><button data-panel="log"><kbd>J</kbd> 工作日志</button><button data-panel="phone"><kbd>P</kbd> 手机</button><button data-panel="news"><kbd>N</kbd> 江户日报</button><button data-panel="story"><kbd>T</kbd> 故事簿</button><button data-panel="business"><kbd>O</kbd> 万事屋</button><button data-panel="save"><kbd>Esc</kbd> 存档</button></nav>
 <footer><span id="notice" role="status">从万事屋出门，去商业街看看。</span><span class="keys">WASD / ↑↓←→ 移动 · E 交互</span></footer>
 <div class="touch" aria-label="触屏操作"><div class="dpad"><button data-key="ArrowLeft" aria-label="向左移动">←</button><button data-key="ArrowUp" aria-label="向上移动">↑</button><button data-key="ArrowDown" aria-label="向下移动">↓</button><button data-key="ArrowRight" aria-label="向右移动">→</button></div><button id="touch-interact">交互</button></div>
 <input id="import" type="file" hidden accept=".json,application/json">
@@ -71,17 +94,23 @@ const ITEMS = {
 };
 const MAPS = {
   office:{name:"万事屋", theme:"wood", start:[445,324], props:[
-    [100,89,175,88,"bed","休息"],[360,115,220,100,"table","工作日志"],[690,92,154,78,"shelf","杂物柜"]
+    [100,89,175,88,"bed","休息"],[360,115,220,100,"table","工作日志"],[690,92,154,78,"shelf","杂物柜"],[693,362,152,69,"counter","寄售柜"]
   ], exits:[{to:"street",at:[480,475],arrive:[475,146],name:"商业街"}]},
   street:{name:"商业街", theme:"town", start:[480,200], props:[
     [65,70,256,152,"shop","松风杂货"],[369,55,218,61,"house","万事屋"],[650,72,241,152,"shop","居酒屋"]
-  ], exits:[{to:"office",at:[480,134],arrive:[480,422],name:"万事屋"},{to:"park",at:[58,317],arrive:[855,330],name:"公园"},{to:"station",at:[901,317],arrive:[115,330],name:"真选组屯所"}]},
+  ], exits:[{to:"office",at:[480,134],arrive:[480,422],name:"万事屋"},{to:"park",at:[58,317],arrive:[855,330],name:"公园"},{to:"station",at:[901,317],arrive:[115,330],name:"真选组屯所"},{to:"dojo",at:[688,456],arrive:[475,412],name:"志村道场"},{to:"workshop",at:[337,456],arrive:[474,413],name:"源外工房"}]},
   park:{name:"河岸公园", theme:"park", start:[800,350], props:[
     [38,76,280,185,"pond","池塘"],[440,112,130,47,"bench","长椅"],[675,94,125,72,"tree","樱树"]
   ], exits:[{to:"street",at:[904,330],arrive:[118,317],name:"商业街"}]},
   station:{name:"真选组屯所",theme:"yard",start:[140,330],props:[
     [210,62,552,168,"house","真选组屯所"],[730,380,137,60,"bench","布告栏"]
   ],exits:[{to:"street",at:[53,330],arrive:[842,317],name:"商业街"}]},
+  dojo:{name:"志村道场",theme:"dojo",start:[475,412],props:[
+    [128,71,136,131,"shelf","练习木刀"],[685,75,141,114,"shelf","道场文书"]
+  ],exits:[{to:"street",at:[475,474],arrive:[686,411],name:"商业街"}]},
+  workshop:{name:"源外工房",theme:"workshop",start:[474,413],props:[
+    [93,75,189,133,"table","修理台"],[664,91,164,109,"parts","零件箱"],[389,68,154,94,"shelf","旧机件"]
+  ],exits:[{to:"street",at:[474,475],arrive:[337,411],name:"商业街"}]},
 };
 const PEOPLE = {
   shinpachi:{name:"新八",map:"office",at:[335,274],hair:"#333940",coat:"#78a9df",detail:"glasses",line:"工作日志放在桌上。连账都不记的话，欠款就只剩想象力能解释了。"},
@@ -91,6 +120,9 @@ const PEOPLE = {
   hasegawa:{name:"长谷川",map:"park",at:[372,358],hair:"#5e402c",coat:"#726754",detail:"glasses",line:"好消息是今天没迟到。坏消息是今天也没有班上。"},
   katsura:{name:"桂",map:"park",at:[638,252],hair:"#222b3b",coat:"#8c79b5",line:"我在等一辆能载货的车。你若是看见了，记得先问它有没有载货的觉悟。"},
   hijikata:{name:"土方",map:"station",at:[522,290],hair:"#283247",coat:"#383b52",line:"巡逻路线都定好了。午饭唯一的问题是还没有蛋黄酱。"},
+  otae:{name:"阿妙",map:"dojo",at:[476,265],hair:"#513849",coat:"#d9839a",line:"来练木刀的话就站到垫子上。先看对手的动作，再出招。"},
+  gengai:{name:"源外",map:"workshop",at:[322,273],hair:"#c9c0ad",coat:"#8ba29a",detail:"glasses",line:"旧钟还能走。响几下得看它今天心情。零件箱里也许还有东西。"},
+  ichika:{name:"一花",map:"workshop",at:[696,318],hair:"#664b3f",coat:"#8c9560",line:"这盆小松是河岸长起来的，摆在屋里别忘了给它晒太阳。"},
 };
 const PLAYER = {name:"银时",hair:"#e6eef5",coat:"#deeff6",detail:"sash"};
 const GOALS = {
@@ -129,6 +161,606 @@ const JOB_LABELS = {
   arrived:"长谷川抵达商业街，正准备交货。",
   done:"松风收到补货，长谷川领取了运费。",
 };
+
+
+const STREET_EVENTS = {
+  cart:{name:"手推车卡住了",at:[354,319],duration:40,
+    headline:"商业街手推车故障，送货一度受阻。",
+    detail:"车轮卡在石缝里。帮忙抬车可以立即恢复通行。",button:"帮忙抬车"},
+  queue:{name:"杂货店排起长队",at:[274,336],duration:40,
+    headline:"杂货店外出现长队，柜台暂缓收货。",
+    detail:"排队的人挡住了卸货处。帮忙整理队伍可提前腾出通道。",button:"疏导队伍"},
+};
+const CHAIN_JOBS = {
+  thank:{name:"补货之后的一份谢礼",detail:"替松风把一份红豆面包送给长谷川。可直接交给本人。"},
+  recovery:{name:"迟到的谢礼",detail:"送一份红豆面包给长谷川，补上错过的谢礼。"},
+};
+
+
+const MEMORIES = {
+  ledger:{name:"赊账簿上的半枚印",map:"office",prop:"shelf",
+    text:"银时记得有人在雨夜送来一捆修桥用的绳子。那人没有留姓名，只在借据上盖了半枚桥印。新八翻开旧账，发现对方留了一句话：等有人重新翻开这册账，我们会带回另一半。"},
+  river:{name:"涨水以前的灯",map:"park",prop:"bench",
+    text:"长谷川曾在河水上涨前把最后一盏灯留给夜班船工。后来他找不到那盏灯了，只记得投在水面的光，比岸上的路标好认。"},
+};
+
+const STORY_CHAPTERS = {
+  ledger:{name:"半枚桥印",delay:180,signal:"旧信送到了万事屋，落款盖着另外半枚桥印。",
+    hint:"回万事屋查看杂物柜旁的来信，也可以向松风打听桥印。",
+    endings:{
+      letter:{map:"office",prop:"shelf",label:"拆阅来信",text:"来信写着，修桥的人拿回了借走的绳子，却把一块防洪板留在桥下，供后来的人取用。"},
+      witness:{person:"vendor",label:"询问桥印",text:"松风认出了印记。他一直收着旧桥工的物资账，终于知道该把最后一笔记到谁名下。"},
+    }},
+  lantern:{name:"傍晚的河岸灯",delay:100,signal:"河岸收到一批空货箱，街坊开始向帮过忙的人借灯。",
+    hint:"去河岸公园的长椅查看，或到商业街和长谷川谈谈。",
+    endings:{
+      river:{map:"park",prop:"bench",label:"查看河岸灯",text:"街坊把灯放在长椅旁，夜归的搬运工有了一处能看清路的停靠点。"},
+      courier:{person:"hasegawa",label:"商量灯的位置",text:"长谷川把灯带去卸货处，留给总是最后一班下工的人。"},
+    }},
+};
+
+const PROLOGUE_HINTS = {
+  exit:"走到万事屋下方的出口，去商业街。",
+  shop:"找到松风杂货的店主，和他打个招呼。",
+};
+
+
+const EXPANSION_ACTORS = ["otae","gengai","ichika"];
+const YEAR_DAYS = 360;
+const STOCK_CAPACITY = [6,12];
+const COUNTER_UPGRADE = 180;
+const COLLECTION = {
+  clock:{name:"齿轮挂钟",price:120,place:[877,257],detail:"源外用报废计时器做的挂钟。"},
+  bonsai:{name:"河岸小松",price:85,place:[99,260],detail:"一花养在旧陶盆里的小松。"},
+  bell:{name:"铜铃零件",place:[746,247],detail:"在工房零件箱里找到的一枚铜铃。"},
+  plaque:{name:"志村道场木牌",place:[403,200],detail:"道场进阶切磋的纪念木牌。"},
+};
+const BOUTS={
+  basic:{name:"木刀入门",hp:18,pattern:["strike","guard","strike"]},
+  advanced:{name:"道场进阶",hp:28,pattern:["strike","guard","heavy","strike"]},
+};
+const BOUT_CUES={strike:"对手举刀，准备进攻。",guard:"对手收刀，准备招架。",heavy:"对手蓄力，准备重击。"};
+
+
+
+const PACK_VERSION=1;
+const PACK_FILE_LIMIT=128*1024;
+const PACK_LIMIT=8;
+const PACK_COMPONENT_LIMIT=24;
+const QUEST_TYPES={talk:"与指定角色交谈",visit:"前往指定地点",deliver:"交付指定物品"};
+const EXTENSION_TYPES=["map","minigame"];
+const creatorId=value=>typeof value==="string"&&/^[a-z][a-z0-9-]{0,31}$/.test(value)&&!["constructor","prototype"].includes(value);
+const creatorText=(value,max)=>typeof value==="string"&&value.trim().length>0&&value.length<=max;
+const creatorInt=(value,low,high)=>Number.isInteger(value)&&value>=low&&value<=high;
+const creatorRecord=value=>value!==null&&typeof value==="object"&&!Array.isArray(value);
+const creatorRef=(object,id)=>typeof id==="string"&&Object.hasOwn(object,id);
+const creatorColor=value=>typeof value==="string"&&/^#[0-9a-f]{6}$/i.test(value);
+const creatorAssert=(ok,message)=>{if(!ok)throw Error(message);};
+function creatorEntries(records,label){
+  creatorAssert(Array.isArray(records)&&records.length<=PACK_COMPONENT_LIMIT,label+"须为列表，最多 "+PACK_COMPONENT_LIMIT+" 条。");
+  const ids=new Set();
+  for(const record of records){
+    creatorAssert(creatorRecord(record)&&creatorId(record.id),label+" ID 须以小写英文字母开头，只能含小写字母、数字或连字符。");
+    creatorAssert(!ids.has(record.id),label+" ID 重复："+record.id);
+    ids.add(record.id);
+  }
+  return ids;
+}
+function creatorPosition(npc){
+  if(!creatorRef(MAPS,npc.map)||!Array.isArray(npc.at)||npc.at.length!==2)return false;
+  const [x,y]=npc.at;
+  if(!Number.isFinite(x)||!Number.isFinite(y)||x<22||x>WIDTH-22||y<34||y>HEIGHT-18)return false;
+  return !MAPS[npc.map].props.some(([a,b,w,h])=>x>a-13&&x<a+w+13&&y>b-10&&y<b+h+12);
+}
+
+function validateContentPack(input){
+  creatorAssert(creatorRecord(input)&&input.format==="yorozuya-content"&&input.version===PACK_VERSION,"内容包格式或版本无效。请选择本游戏导出的内容包。");
+  creatorAssert(creatorId(input.id)&&creatorText(input.name,44),"请填写有效的内容包 ID（例如 riverside）及名称（最多 44 字）。");
+  const npcIds=creatorEntries(input.npcs,"NPC");
+  const questIds=creatorEntries(input.quests,"委托");
+  creatorEntries(input.chapters,"篇章");
+  const npcs=input.npcs.map(npc=>{
+    creatorAssert(creatorText(npc.name,28)&&creatorText(npc.line,260)&&creatorPosition(npc)&&creatorColor(npc.hair)&&creatorColor(npc.coat),"NPC "+npc.id+" 的名字、台词、颜色或站位无效。请避开建筑和家具。");
+    return {id:npc.id,name:npc.name.trim(),line:npc.line.trim(),map:npc.map,at:[...npc.at],hair:npc.hair,coat:npc.coat};
+  });
+  const quests=input.quests.map(q=>{
+    creatorAssert(creatorText(q.name,44)&&creatorText(q.detail,260)&&npcIds.has(q.issuer)&&creatorRecord(q.goal)&&creatorRef(QUEST_TYPES,q.goal.type),"委托 "+q.id+" 缺少有效的标题、说明、发布人或目标。");
+    const g=q.goal;
+    let goal;
+    if(g.type==="visit"){
+      creatorAssert(creatorRef(MAPS,g.map),"委托 "+q.id+" 的地点不存在。");
+      goal={type:"visit",map:g.map};
+    }else{
+      creatorAssert(npcIds.has(g.npc),"委托 "+q.id+" 的目标 NPC 不在同一内容包。");
+      goal={type:g.type,npc:g.npc};
+      if(g.type==="deliver"){
+        creatorAssert(creatorRef(ITEMS,g.item)&&creatorInt(g.quantity,1,10),"交付目标的物品无效，数量应为 1 到 10。");
+        goal={...goal,item:g.item,quantity:g.quantity};
+      }
+    }
+    return {id:q.id,name:q.name.trim(),detail:q.detail.trim(),issuer:q.issuer,goal};
+  });
+  const chapters=input.chapters.map(c=>{
+    creatorAssert(creatorText(c.name,44)&&creatorText(c.text,650)&&creatorInt(c.delay,0,10080)&&
+      (c.after===null||questIds.has(c.after)),"篇章 "+c.id+" 的正文、前置委托或延时无效。延时可填 0 到 10080 游戏分钟。");
+    return {id:c.id,name:c.name.trim(),text:c.text.trim(),after:c.after,delay:c.delay};
+  });
+  const list=input.extensions??[];
+  creatorAssert(Array.isArray(list)&&list.length<=16,"扩展声明最多 16 条。");
+  const extensionKeys=new Set();
+  const extensions=list.map(e=>{
+    creatorAssert(creatorRecord(e)&&EXTENSION_TYPES.includes(e.type)&&creatorId(e.handler)&&creatorId(e.id)&&
+      creatorInt(e.api,1,100),"地图或小游戏扩展声明无效。");
+    const key=e.type+"/"+e.id;
+    creatorAssert(!extensionKeys.has(key),"重复的扩展 ID："+key);
+    extensionKeys.add(key);
+    return {type:e.type,id:e.id,handler:e.handler,api:e.api};
+  });
+  return {format:"yorozuya-content",version:PACK_VERSION,id:input.id,name:input.name.trim(),npcs,quests,chapters,extensions};
+}
+function validateCreatorSave(state,minute){
+  creatorAssert(creatorRecord(state)&&creatorRecord(state.packs)&&Object.keys(state.packs).length<=PACK_LIMIT,"玩家内容存档无效。");
+  const packs={};
+  for(const [id,entry] of Object.entries(state.packs)){
+    creatorAssert(creatorRecord(entry)&&creatorInt(entry.installed,0,minute)&&creatorRecord(entry.quests)&&creatorRecord(entry.chapters)&&creatorRecord(entry.received),"内容包进度无效。");
+    const pack=validateContentPack(entry.pack);
+    creatorAssert(pack.id===id,"内容包 ID 与存档索引不一致。");
+    function progress(records,definitions,stages){
+      const available=new Set(definitions.map(def=>def.id));
+      const result={};
+      for(const [key,value] of Object.entries(records)){
+        creatorAssert(available.has(key)&&creatorRecord(value)&&stages.includes(value.stage)&&creatorInt(value.minute,entry.installed,minute),"内容包进度引用无效。");
+        result[key]={stage:value.stage,minute:value.minute};
+      }
+      return result;
+    }
+    const received={};
+    const npcs=new Set(pack.npcs.map(npc=>npc.id));
+    for(const [npc,items] of Object.entries(entry.received)){
+      creatorAssert(npcs.has(npc)&&creatorRecord(items),"内容包收件记录无效。");
+      received[npc]={};
+      for(const [item,quantity] of Object.entries(items)){
+        creatorAssert(creatorRef(ITEMS,item)&&creatorInt(quantity,1,PACK_COMPONENT_LIMIT*10),"内容包收件数量无效。");
+        received[npc][item]=quantity;
+      }
+    }
+    packs[id]={pack,installed:entry.installed,quests:progress(entry.quests,pack.quests,["active","done"]),
+      chapters:progress(entry.chapters,pack.chapters,["open","done"]),received};
+  }
+  return {packs};
+}
+
+function parseContentPack(text){
+  creatorAssert(typeof text==="string"&&new TextEncoder().encode(text).byteLength<=PACK_FILE_LIMIT,"内容包大于 128 KB。");
+  let data;
+  try{data=JSON.parse(text);}catch{throw Error("JSON 格式无效，请检查逗号、引号与括号。");}
+  return validateContentPack(data);
+}
+
+
+
+const bundledExtensions=new Map();
+
+// Trusted game modules can register adapters here. JSON packs only request an adapter
+// by ID and API version; registration or executable code never comes from pack data.
+function registerBundledExtension({type,handler,api,create}){
+  if(!EXTENSION_TYPES.includes(type)||typeof handler!=="string"||!Number.isSafeInteger(api)||api<1||typeof create!=="function")throw Error("无效的内置扩展接口。");
+  const key=type+"/"+handler+"/"+api;
+  if(bundledExtensions.has(key))throw Error("扩展处理器已注册。");
+  bundledExtensions.set(key,create);
+}
+function bundledExtensionAdapter(entry){
+  return bundledExtensions.get(entry.type+"/"+entry.handler+"/"+entry.api);
+}
+function extensionStatus(entry){
+  return bundledExtensionAdapter(entry)?"available":"reserved";
+}
+
+
+
+function initCreator(w){
+  w.creator??={packs:{}};
+}
+
+function customPeople(w,map){
+  const list=[];
+  for(const {pack} of Object.values(w.creator.packs)){
+    for(const npc of pack.npcs)if(map===undefined||npc.map===map)list.push({...npc,ref:pack.id+"/"+npc.id});
+  }
+  return list;
+}
+function resident(w,ref){
+  if(typeof ref!=="string")return undefined;
+  if(Object.hasOwn(PEOPLE,ref))return PEOPLE[ref];
+  const [packId,npcId,...extra]=ref.split("/");
+  if(extra.length||!npcId||!Object.hasOwn(w.creator.packs,packId))return undefined;
+  return w.creator.packs[packId].pack.npcs.find(npc=>npc.id===npcId);
+}
+function creatorLog(w,kind,text){
+  w.history.push({minute:w.minute,actor:"player",kind,text});
+}
+function publishedQuest(entry,id){
+  return entry.pack.quests.find(quest=>quest.id===id);
+}
+function completeCustomQuest(w,entry,quest){
+  entry.quests[quest.id]={stage:"done",minute:w.minute};
+  creatorLog(w,"customQuest","自定义委托完成 · "+quest.name);
+}
+function stepCreator(w){
+  for(const entry of Object.values(w.creator.packs)){
+    for(const chapter of entry.pack.chapters){
+      if(Object.hasOwn(entry.chapters,chapter.id))continue;
+      const after=chapter.after===null?{stage:"done",minute:entry.installed}:entry.quests[chapter.after];
+      if(after?.stage!=="done"||w.minute<after.minute+chapter.delay)continue;
+      entry.chapters[chapter.id]={stage:"open",minute:w.minute};
+      creatorLog(w,"customChapterOpen","故事簿收到新篇章 · "+chapter.name);
+    }
+  }
+}
+function creatorSignal(w,kind,id){
+  for(const entry of Object.values(w.creator.packs)){
+    for(const quest of entry.pack.quests){
+      if(entry.quests[quest.id]?.stage!=="active")continue;
+      const goal=quest.goal;
+      if((kind==="talk"&&goal.type==="talk"&&id===entry.pack.id+"/"+goal.npc)||
+        (kind==="travel"&&goal.type==="visit"&&id===goal.map))completeCustomQuest(w,entry,quest);
+    }
+  }
+  stepCreator(w);
+}
+function creatorAction(w,action,adjacent){
+  const {kind,id,packId}=action;
+  const fail=text=>({ok:false,text});
+  const good=text=>({ok:true,text});
+  if(kind==="installPack"){
+    let pack;
+    try{pack=validateContentPack(action.pack);}catch(error){return fail(error.message);}
+    if(Object.hasOwn(w.creator.packs,pack.id))return fail("本存档已有相同 ID 的内容包。发布新版时请为内容包使用新的 ID。");
+    if(Object.keys(w.creator.packs).length>=PACK_LIMIT)return fail("此存档最多安装 "+PACK_LIMIT+" 个内容包。");
+    w.creator.packs[pack.id]={pack,installed:w.minute,quests:{},chapters:{},received:{}};
+    creatorLog(w,kind,"安装自定义内容包 · "+pack.name);
+    stepCreator(w);
+    return good("已安装："+pack.name);
+  }
+  if(!["acceptCustom","deliverCustom","readCustomChapter"].includes(kind))return null;
+  if(!Object.hasOwn(w.creator.packs,packId))return fail("找不到内容包。");
+  const entry=w.creator.packs[packId];
+  if(kind==="readCustomChapter"){
+    const chapter=entry.pack.chapters.find(c=>c.id===id);
+    if(!chapter||entry.chapters[id]?.stage!=="open")return fail("篇章尚未开放或已经读完。");
+    entry.chapters[id]={stage:"done",minute:w.minute};
+    creatorLog(w,"customChapter","已读完自定义篇章 · "+chapter.name);
+    return good("已记录："+chapter.name);
+  }
+  const quest=publishedQuest(entry,id);
+  if(!quest)return fail("找不到委托。");
+  const goal=quest.goal;
+  if(kind==="acceptCustom"){
+    if(!adjacent("talk",packId+"/"+quest.issuer)||Object.hasOwn(entry.quests,id))return fail("请靠近发布人，确认委托尚未接取。");
+    entry.quests[id]={stage:"active",minute:w.minute};
+    creatorLog(w,kind,"接取自定义委托 · "+quest.name);
+    if(goal.type==="visit"&&w.player.map===goal.map)completeCustomQuest(w,entry,quest);
+    stepCreator(w);
+    return good("已接取："+quest.name);
+  }
+  if(goal.type!=="deliver"||entry.quests[id]?.stage!=="active"||!adjacent("talk",packId+"/"+goal.npc))return fail("请接取委托并找到收件人。");
+  const inventory=w.holdings.player;
+  if((inventory?.[goal.item]??0)<goal.quantity)return fail("交付所需物品不足。");
+  inventory[goal.item]-=goal.quantity;
+  const received=entry.received[goal.npc]??={};
+  received[goal.item]=(received[goal.item]??0)+goal.quantity;
+  completeCustomQuest(w,entry,quest);
+  stepCreator(w);
+  return good("已完成交付："+quest.name);
+}
+
+
+
+const newsKinds={
+  post:["委托公告","河岸开始招募搬运工。"],
+  hire:["商业街快讯","长谷川找到一份搬运工作。"],
+  deliver:["商业街快讯","松风杂货已收到河岸补货。"],
+  streetClear:["街头速报","商业街通道已恢复。"],
+  chainDone:["街坊消息","搬运工长谷川收到了杂货店的谢礼。"],
+  chainMiss:["街坊消息","商家错过送谢礼的时间，张贴了补送告示。"],
+};
+const streetStock=(w,owner,item)=>w.holdings[owner]?.[item]??0;
+const streetLog=(w,kind,text,actor="vendor")=>w.history.push({minute:w.minute,kind,text,actor});
+
+function initStreet(w,seed){
+  w.street??={seed:seed??(Math.random()*4294967296>>>0),next:w.minute+40,active:null,jobs:{}};
+}
+
+function streetTarget(w){
+  if(w.player.map!=="street"||!w.street.active)return [];
+  const id=w.street.active.id, event=STREET_EVENTS[id];
+  return [{kind:"street",id,name:event.name,at:event.at}];
+}
+
+function clearStreet(w,id){
+  if(w.street.active?.id!==id)return false;
+  w.street.active=null;
+  w.street.next=w.minute+100;
+  return true;
+}
+
+function randomStreet(w){
+  const street=w.street;
+  street.seed=(Math.imul(street.seed,1664525)+1013904223)>>>0;
+  return street.seed/4294967296;
+}
+
+function localJob(w,id){
+  w.street.jobs[id]={stage:"open",minute:w.minute,due:w.minute+100};
+  streetLog(w,"chainPost","松风发布委托："+CHAIN_JOBS[id].name+"。");
+}
+
+function finishStreetGift(w,person,item){
+  if(person!=="hasegawa"||item!=="bread")return;
+  const job=w.street.jobs.recovery??w.street.jobs.thank;
+  if(job?.stage!=="open")return;
+  job.stage="done";
+  streetLog(w,"chainDone","你把红豆面包交给了长谷川。","player");
+}
+
+function stepStreet(w){
+  const s=w.street;
+  if(s.active&&s.active.until<=w.minute){
+    clearStreet(w,s.active.id);
+    streetLog(w,"streetClear","附近居民恢复了通道。");
+  }
+  const hour=w.minute%1440;
+  if(!s.active&&w.minute>=s.next&&hour>=480&&hour<1140){
+    const roll=randomStreet(w);
+    s.next=w.minute+60;
+    if(roll<.5){
+      const id=roll<.25?"cart":"queue";
+      s.active={id,until:w.minute+STREET_EVENTS[id].duration};
+      streetLog(w,"street:"+id,STREET_EVENTS[id].headline);
+    }
+  }
+  if(w.simulation.contracts.delivery?.stage==="done"&&!s.jobs.thank)localJob(w,"thank");
+  const job=s.jobs.recovery??s.jobs.thank;
+  if(job?.stage!=="open"||w.minute<job.due)return;
+  if(streetStock(w,"vendor","bread")&&w.actors.vendor.map===w.actors.hasegawa.map){
+    w.holdings.vendor.bread--;
+    w.holdings.hasegawa??={};
+    w.holdings.hasegawa.bread=streetStock(w,"hasegawa","bread")+1;
+    job.stage="done";
+    streetLog(w,"chainDone","松风把一份红豆面包交给了长谷川。");
+  }else if(!s.jobs.recovery){
+    job.stage="missed";
+    streetLog(w,"chainMiss","杂货店错过了谢礼交付时间。");
+    localJob(w,"recovery");
+  }
+}
+
+function dailyArticles(w,day){
+  const published=new Map();
+  for(const entry of w.history){
+    if(Math.floor(entry.minute/1440)+1!==day)continue;
+    const event=entry.kind.startsWith("street:")?STREET_EVENTS[entry.kind.slice(7)]:null;
+    const report=event?["街头速报",event.headline]:newsKinds[entry.kind];
+    if(Array.isArray(report))published.set(report[1],{section:report[0],text:report[1],minute:entry.minute});
+  }
+  return [...published.values()].sort((a,b)=>b.minute-a.minute);
+}
+
+
+
+function initStory(w,legacy=false){
+  w.story??={prologue:legacy?"skipped":"exit",memories:{},chapters:{},queue:[],lastBeat:0};
+}
+function storyRecord(w,kind,text,actor="player"){
+  w.history.push({minute:w.minute,actor,kind,text});
+}
+function queueChapter(w,id){
+  if(w.story.chapters[id])return;
+  w.story.chapters[id]={stage:"pending",minute:w.minute};
+  w.story.queue.push({id,due:w.minute+STORY_CHAPTERS[id].delay});
+}
+function storyFollow(w,kind,id){
+  const s=w.story;
+  if(s.prologue==="exit"&&kind==="travel"&&id==="street"){
+    s.prologue="shop";
+  }else if(s.prologue==="shop"&&kind==="talk"&&id==="vendor"){
+    s.prologue="done";
+    storyRecord(w,"prologue","序章完成 · 万事屋开门了。");
+  }
+  if(kind==="streetClear"||w.simulation.contracts.delivery?.stage==="done")queueChapter(w,"lantern");
+}
+function stepStory(w){
+  storyFollow(w);
+  const s=w.story;
+  const next=s.queue.find(beat=>beat.due<=w.minute);
+  if(!next||w.minute-s.lastBeat<60)return;
+  if(w.street.active&&w.minute<next.due+80)return;
+  s.queue.splice(s.queue.indexOf(next),1);
+  s.lastBeat=w.minute;
+  s.chapters[next.id]={stage:"open",minute:w.minute};
+  storyRecord(w,"chapterOpen",STORY_CHAPTERS[next.id].signal,"vendor");
+}
+
+function readMemory(w,id){
+  if(!Object.hasOwn(MEMORIES,id)||Object.hasOwn(w.story.memories,id))return false;
+  w.story.memories[id]=w.minute;
+  storyRecord(w,"memory","回忆 · "+MEMORIES[id].name);
+  if(id==="ledger")queueChapter(w,"ledger");
+  return true;
+}
+
+function resolveChapter(w,id,choice){
+  const spec=storyEnding(id,choice);
+  if(!spec||w.story.chapters[id]?.stage!=="open")return null;
+  w.story.chapters[id]={stage:"done",minute:w.minute,choice};
+  storyRecord(w,"chapterDone",spec.text);
+  return spec.text;
+}
+
+function storyEnding(id,choice){
+  if(!Object.hasOwn(STORY_CHAPTERS,id))return null;
+  const endings=STORY_CHAPTERS[id].endings;
+  return Object.hasOwn(endings,choice)?endings[choice]:null;
+}
+
+
+
+function initExpansion(w){
+  for(const id of EXPANSION_ACTORS){
+    const p=PEOPLE[id];
+    w.actors[id]??={map:p.map,at:[...p.at],knowledge:[],relationship:0};
+    w.money[id]??=0;
+  }
+  w.expansion??={counter:{open:false,level:0,stock:{}},collection:{},training:{wins:0,bout:null},visited:{}};
+}
+
+function phase5Log(w,kind,text,amount){
+  const entry={minute:w.minute,actor:"player",kind,text};
+  if(amount!==undefined)entry.amount=amount;
+  w.history.push(entry);
+}
+const phase5Stock=(w,owner,item)=>w.holdings[owner]?.[item]??0;
+
+function visitExpansion(w,id){
+  if(!Object.hasOwn(w.expansion.visited,id)){
+    w.expansion.visited[id]=w.minute;
+    phase5Log(w,"visit","首次到访"+MAPS[id].name);
+  }
+}
+
+function expansionAction(w,action,adjacent){
+  const {kind,id,item}=action;
+  const {counter,collection,training}=w.expansion;
+  const fail=text=>({ok:false,text});
+  const done=(kind,text,amount,cost=0)=>{
+    phase5Log(w,kind,text,amount);
+    return {ok:true,text,cost};
+  };
+  const atDesk=w.player.map==="office"&&adjacent("prop","counter");
+  const atDojo=adjacent("talk","otae");
+  const trader=adjacent("talk","gengai")?"gengai":adjacent("talk","ichika")?"ichika":null;
+  switch(kind){
+    case "counterToggle":
+      if(!atDesk)return fail("请到万事屋的寄售柜旁操作。");
+      counter.open=!counter.open;
+      return done(kind,counter.open?"寄售柜开始营业。":"寄售柜暂停营业。");
+    case "counterStock":{
+      if(!atDesk||!Object.hasOwn(ITEMS,item))return fail("请到寄售柜旁选择商品。");
+      const inStock=counter.stock[item]??0;
+      if(id==="take"){
+        if(!inStock)return fail("柜里没有这件商品。");
+        counter.stock[item]--;
+        w.holdings.player??={};
+        w.holdings.player[item]=phase5Stock(w,"player",item)+1;
+        return done(kind,"从寄售柜取回"+ITEMS[item].name+"。");
+      }
+      const total=Object.values(counter.stock).reduce((sum,n)=>sum+n,0);
+      if(id!=="put"||!phase5Stock(w,"player",item)||total>=STOCK_CAPACITY[counter.level])return fail("背包缺货或寄售柜已满。");
+      w.holdings.player[item]--;
+      counter.stock[item]=inStock+1;
+      return done(kind,"将"+ITEMS[item].name+"放入寄售柜。");
+    }
+    case "counterUpgrade":
+      if(!atDesk||counter.level!==0||w.money.player<COUNTER_UPGRADE)return fail("需要在寄售柜旁并备足升级费用。");
+      counter.level=1;
+      w.money.player-=COUNTER_UPGRADE;w.money.gengai+=COUNTER_UPGRADE;
+      return done(kind,"寄售柜扩容。",COUNTER_UPGRADE);
+    case "collect":{
+      if(!Object.hasOwn(COLLECTION,id)||Object.hasOwn(collection,id))return fail("这件收藏无法再次领取。");
+      const spec=COLLECTION[id];
+      if(id==="bell"){
+        if(w.player.map!=="workshop"||!adjacent("prop","parts"))return fail("请查看工房零件箱。");
+      }else{
+        if(!spec.price||trader!==(id==="clock"?"gengai":"ichika")||w.money.player<spec.price)return fail("请找对应摊主并备足款项。");
+        w.money.player-=spec.price;w.money[trader]+=spec.price;
+      }
+      collection[id]={minute:w.minute,placed:false};
+      return done(kind,"获得收藏 · "+spec.name,spec.price);
+    }
+    case "decorate":
+      if(!atDesk||!Object.hasOwn(collection,id))return fail("请到寄售柜旁布置已拥有的收藏。");
+      collection[id].placed=!collection[id].placed;
+      return done(kind,(collection[id].placed?"摆出":"收起")+COLLECTION[id].name+"。");
+    case "boutStart":{
+      if(!atDojo||training.bout||!Object.hasOwn(BOUTS,id)||w.player.energy<12||
+        (id==="advanced"&&!training.wins))return fail("请靠近阿妙，确认体力或先完成入门切磋。");
+      training.bout={id,hp:24,enemy:BOUTS[id].hp,turn:0};
+      return done(kind,"开始"+BOUTS[id].name+"。");
+    }
+    case "boutTurn":{
+      const b=training.bout;
+      if(!atDojo||!b||!["attack","guard","feint","leave"].includes(id))return fail("目前没有可操作的切磋。");
+      if(id==="leave"){
+        training.bout=null;
+        return done("boutLeave","你退出了切磋。",undefined,10);
+      }
+      const pattern=BOUTS[b.id].pattern;
+      const opponent=pattern[b.turn%pattern.length];
+      const dealt=id==="attack"?(opponent==="guard"?2:8):id==="feint"?(opponent==="guard"?9:3):opponent==="guard"?0:4;
+      const received=opponent==="guard"?0:id==="guard"?1:opponent==="heavy"?9:6;
+      b.enemy=Math.max(0,b.enemy-dealt);b.turn++;
+      if(!b.enemy){
+        training.bout=null;training.wins++;
+        w.player.energy=Math.max(0,w.player.energy-8);
+        if(b.id==="advanced"&&!Object.hasOwn(collection,"plaque")){
+          collection.plaque={minute:w.minute,placed:false};
+          phase5Log(w,"collect","获得收藏 · 志村道场木牌");
+        }
+        return done("boutWin","切磋获胜 · "+BOUTS[b.id].name,undefined,15);
+      }
+      b.hp=Math.max(0,b.hp-received);
+      if(!b.hp){
+        training.bout=null;
+        w.player.energy=Math.max(0,w.player.energy-12);
+        return done("boutLoss","你退到场边休息。",undefined,15);
+      }
+      return {ok:true,text:"对手失去 "+dealt+" 点体力，你失去 "+received+" 点体力。",cost:0};
+    }
+    default:return null;
+  }
+}
+
+function stepExpansion(w){
+  if(w.minute%1440!==540)return;
+  const counter=w.expansion.counter;
+  if(!counter.open)return;
+  const offers=Object.entries(counter.stock).filter(([,n])=>n>0).slice(0,counter.level+1);
+  for(const [item] of offers){
+    const price=ITEMS[item].price+15;
+    if(w.money.vendor<price)continue;
+    counter.stock[item]--;
+    w.holdings.vendor??={};
+    w.holdings.vendor[item]=phase5Stock(w,"vendor",item)+1;
+    w.money.vendor-=price;w.money.player+=price;
+    phase5Log(w,"counterSale","寄售成交 · "+ITEMS[item].name+" · "+price+" 円",price);
+  }
+}
+
+const gameYear = minute => 1+Math.floor(minute/(1440*YEAR_DAYS));
+function annualHistory(w){
+  const current=gameYear(w.minute);
+  const reports=new Map();
+  const newReport=()=>({sales:0,revenue:0,wins:0,losses:0,collections:0,visits:0,stories:0,milestones:[]});
+  reports.set(current,newReport());
+  const milestones=new Set(["chapterDone","customChapter","customQuest","deliver","chainDone","boutWin","collect","counterUpgrade","visit"]);
+  for(const e of w.history){
+    const year=gameYear(e.minute);
+    if(!reports.has(year))reports.set(year,newReport());
+    const data=reports.get(year);
+    if(e.kind==="counterSale"){data.sales++;data.revenue+=e.amount??0;}
+    if(e.kind==="boutWin")data.wins++;
+    if(e.kind==="boutLoss")data.losses++;
+    if(e.kind==="collect")data.collections++;
+    if(e.kind==="visit")data.visits++;
+    if(e.kind==="chapterDone"||e.kind==="customChapter")data.stories++;
+    if(milestones.has(e.kind)){
+      if(data.milestones.length===10)data.milestones.shift();
+      data.milestones.push(e);
+    }
+  }
+  return [...reports.entries()].sort(([a],[b])=>b-a).map(([year,data])=>({year,closed:year<current,...data}));
+}
+
 
 
 
@@ -201,7 +833,7 @@ function npcAction(w,{actor,kind,id,item,contract}){
         text=PEOPLE[actor].name+"取走了"+spec.quantity+"份"+ITEMS[spec.cargo].name+"。";
         break;
       case "deliver":
-        if(actor!==spec.worker||job?.stage!=="arrived"||!inSameMap(w,actor,spec.receiver)||stock(w,actor,spec.cargo)<spec.quantity)return {ok:false};
+        if(w.street.active||actor!==spec.worker||job?.stage!=="arrived"||!inSameMap(w,actor,spec.receiver)||stock(w,actor,spec.cargo)<spec.quantity)return {ok:false};
         transferUnits(w,actor,spec.receiver,spec.cargo,spec.quantity);
         w.money[actor]+=job.escrow;job.escrow=0;job.stage="done";
         w.actors[actor].at=[PEOPLE[spec.receiver].at[0]+43,PEOPLE[spec.receiver].at[1]+22];
@@ -247,10 +879,18 @@ function advanceSimulation(world,cost,dispatch){
   const end=world.minute+cost;
   for(let next=(Math.floor(world.minute/NPC_INTERVAL)+1)*NPC_INTERVAL;next<=end;next+=NPC_INTERVAL){
     world.minute=next;
+    stepStreet(world);
     runSimulation(world,dispatch);
+    stepStory(world);
+    stepExpansion(world);
+    stepCreator(world);
   }
   world.minute=end;
 }
+
+
+
+
 
 
 
@@ -259,12 +899,17 @@ const own = (object,key) => typeof key === "string" && Object.hasOwn(object,key)
 const distance = (a,b) => Math.hypot(a[0]-b[0],a[1]-b[1]);
 const count = (world,owner,item) => world.holdings[owner]?.[item] ?? 0;
 const clock = minutes => ({day:1+Math.floor(minutes/1440), time:[Math.floor(minutes/60)%24,minutes%60].map(n=>String(n).padStart(2,"0")).join(":")});
-function createWorld(){
+function createWorld(seed){
   const world={version:VERSION,minute:550,weather:"clear",player:{map:"office",at:[...MAPS.office.start],face:"down",energy:100},
     actors:Object.fromEntries(Object.entries(PEOPLE).map(([id,p])=>[id,{map:p.map,at:[...p.at],knowledge:[],relationship:0}])),
     money:{player:420,vendor:1200,otose:0,hijikata:150},holdings:{player:{bread:1},vendor:{mayo:5,bread:4,box:3}},
     goals:{},history:[],events:[],chapters:{},scheduled:[]};
   initSimulation(world);
+  initStreet(world,seed);
+  initStory(world);
+  initExpansion(world);
+  initCreator(world);
+  world.expansion.visited.office=world.minute;
   return world;
 }
 function blocked(map,x,y){
@@ -273,9 +918,11 @@ function blocked(map,x,y){
 function nearby(world){
   const {map,at}=world.player;
   return [
+    ...streetTarget(world),
+    ...customPeople(world,map).map(p=>({kind:"talk",id:p.ref,name:"与"+p.name+"交谈",at:p.at})),
     ...MAPS[map].exits.map(e=>({kind:"travel",id:e.to,name:"前往"+e.name,at:e.at})),
     ...Object.entries(world.actors).filter(([,p])=>p.map===map).map(([id,p])=>({kind:"talk",id,name:"与"+PEOPLE[id].name+"交谈",at:p.at})),
-    ...MAPS[map].props.flatMap(([x,y,w,h,type,name])=>["bed","table","shelf","bench"].includes(type)?[{kind:"prop",id:type,name,at:[x+w/2,y+h+16]}]:[])
+    ...MAPS[map].props.flatMap(([x,y,w,h,type,name])=>["bed","table","shelf","bench","counter","parts"].includes(type)?[{kind:"prop",id:type,name,at:[x+w/2,y+h+16]}]:[])
   ].map(t=>({...t,distance:distance(t.at,at)})).filter(t=>t.distance<=58).sort((a,b)=>a.distance-b.distance);
 }
 
@@ -326,12 +973,19 @@ function dispatch(world,action){
     case "travel": {
       if(!adjacent("travel",id))return fail("请靠近出口。");
       const exit=MAPS[p.map].exits.find(e=>e.to===id);
-      p.map=id;p.at=[...exit.arrive];cost=3;message="抵达"+MAPS[id].name;break;
+      if(p.map==="dojo")world.expansion.training.bout=null;
+      p.map=id;p.at=[...exit.arrive];visitExpansion(world,id);
+      cost=3;message="抵达"+MAPS[id].name;break;
     }
-    case "talk":
-      if(!validPerson)return fail("请靠近人物。");
-      if(!world.actors[id].knowledge.includes("met-player"))world.actors[id].knowledge.push("met-player");
-      return {ok:true,text:PEOPLE[id].line};
+    case "talk": {
+      const person=resident(world,id);
+      if(!person||!adjacent("talk",id))return fail("请靠近人物。");
+      const knowledge=validPerson?world.actors[id].knowledge:null;
+      if(knowledge&&!knowledge.includes("met-player"))knowledge.push("met-player");
+      creatorSignal(world,kind,id);
+      storyFollow(world,kind,id);
+      return {ok:true,text:person.line};
+    }
     case "buy": case "sell": {
       if(!validPerson||!PEOPLE[id].shop||!own(ITEMS,item))return fail("请靠近商人。");
       if(clock(world.minute).time<"08:00"||clock(world.minute).time>="20:00")return fail("松风杂货营业时间为 08:00–20:00。");
@@ -345,7 +999,31 @@ function dispatch(world,action){
     case "gift":
       if(!validPerson||!own(ITEMS,item)||!count(world,"player",item))return fail("请靠近人物并确认持有物品。");
       transfer(world,"player",id,item);world.actors[id].relationship++;
+      finishStreetGift(world,id,item);
       message="交给"+PEOPLE[id].name+"一份"+ITEMS[item].name;cost=3;break;
+    case "skipPrologue":
+      if(!own(PROLOGUE_HINTS,world.story.prologue))return fail("序章已经结束。");
+      world.story.prologue="skipped";message="已略过序章。";break;
+    case "readMemory": {
+      const memory=MEMORIES[id];
+      if(!own(MEMORIES,id)||memory.map!==p.map||!adjacent("prop",memory.prop)||!readMemory(world,id))return fail("请到对应地点查看回忆。");
+      return {ok:true,text:memory.name+"已加入故事簿。"};
+    }
+    case "resolveChapter": {
+      const ending=storyEnding(id,action.choice);
+      const accessible=ending&&(ending.prop?p.map===ending.map&&adjacent("prop",ending.prop):adjacent("talk",ending.person));
+      if(!accessible)return fail("请到场后再继续。");
+      const text=resolveChapter(world,id,action.choice);
+      return text?{ok:true,text}:fail("篇章尚未开启或已经结束。");
+    }
+    case "streetClear":
+      if(!adjacent("street",id)||!clearStreet(world,id))return fail("这处通道已恢复或不在附近。");
+      cost=5;message="商业街通道恢复了。";break;
+    case "acceptChain":
+      if(!adjacent("talk","vendor")||!own(world.street.jobs,id)||world.street.jobs[id].stage!=="open"||
+        world.street.jobs[id].accepted)return fail("目前无法登记这份委托。");
+      world.street.jobs[id].accepted=true;
+      message="松风记下了你的名字。";break;
     case "accept":
       if(!own(GOALS,id)||!adjacent("talk",GOALS[id].person)||world.goals[id])return fail("目前无法接受这份委托。");
       world.goals[id]={status:"active",minute:world.minute};message="登记委托："+GOALS[id].name;break;
@@ -367,15 +1045,31 @@ function dispatch(world,action){
       cost=120;p.energy=100;message="休息了两小时。";break;
     case "wait":
       cost=60;message="等了一小时。";break;
-    default:return fail("未知行动。");
+    case "waitDays":
+      if(![1,30].includes(action.days))return fail("请选择可用的日数。");
+      cost=1440*action.days;message="时间推进了 "+action.days+" 天。";break;
+    default: {
+      const creation=creatorAction(world,action,adjacent);
+      if(creation)return creation;
+      const result=expansionAction(world,action,adjacent);
+      if(!result)return fail("未知行动。");
+      if(result.ok)advanceSimulation(world,result.cost,dispatch);
+      return result;
+    }
   }
 
   if(cost&&["travel","buy","sell","gift","rent"].includes(kind))p.energy=Math.max(0,p.energy-3);
   world.history.push({minute:world.minute,actor,kind,text:message});
   finishGoals(world,actor);
+  storyFollow(world,kind,id);
+  if(kind==="travel")creatorSignal(world,kind,id);
   advanceSimulation(world,cost,dispatch);
   return {ok:true,text:message};
 }
+
+
+
+
 
 
 
@@ -394,13 +1088,14 @@ function decode(text){
   if(!record(w)||w.version!==VERSION)throw Error("存档版本不受支持。");
   const owners={player:true,...PEOPLE};
   const valid=integer(w.minute)&&["clear"].includes(w.weather)&&spot(w.player)&&integer(w.player.energy)&&w.player.energy<=100&&
-    ["up","down","left","right"].includes(w.player.face)&&record(w.actors)&&Object.keys(w.actors).length===Object.keys(PEOPLE).length&&
-    Object.keys(PEOPLE).every(id=>spot(w.actors[id])&&integer(w.actors[id].relationship)&&Array.isArray(w.actors[id].knowledge)&&w.actors[id].knowledge.every(k=>typeof k==="string"))&&
+    ["up","down","left","right"].includes(w.player.face)&&record(w.actors)&&
+    Object.keys(PEOPLE).filter(id=>w.expansion!==undefined||!EXPANSION_ACTORS.includes(id)).every(id=>has(w.actors,id))&&
+    Object.entries(w.actors).every(([id,a])=>has(PEOPLE,id)&&spot(a)&&integer(a.relationship)&&Array.isArray(a.knowledge)&&a.knowledge.every(k=>typeof k==="string"))&&
     record(w.money)&&["player","vendor","otose","hijikata"].every(id=>integer(w.money[id]))&&Object.entries(w.money).every(([id,n])=>has(owners,id)&&integer(n))&&
     record(w.holdings)&&Object.entries(w.holdings).every(([id,bag])=>has(owners,id)&&record(bag)&&Object.entries(bag).every(([item,n])=>has(ITEMS,item)&&integer(n)))&&
     record(w.goals)&&Object.entries(w.goals).every(([id,g])=>has(GOALS,id)&&record(g)&&["active","done"].includes(g.status)&&integer(g.minute)&&
       (id!=="rent"||g.status!=="done"||g.paid===GOALS.rent.amount))&&
-    Array.isArray(w.history)&&w.history.every(e=>record(e)&&integer(e.minute)&&has(owners,e.actor)&&typeof e.kind==="string"&&typeof e.text==="string")&&
+    Array.isArray(w.history)&&w.history.every(e=>record(e)&&integer(e.minute)&&has(owners,e.actor)&&typeof e.kind==="string"&&typeof e.text==="string"&&(e.amount===undefined||integer(e.amount)))&&
     Array.isArray(w.events)&&record(w.chapters)&&Array.isArray(w.scheduled);
   if(!valid)throw Error("存档数据不完整或含无效值。");
   if(w.simulation!==undefined){
@@ -410,7 +1105,47 @@ function decode(text){
         job.escrow===(job.stage==="open"?undefined:job.stage==="done"?0:CONTRACTS[id].fee))||
       !integer(w.money.katsura)||!integer(w.money.hasegawa))throw Error("自主委托数据无效。");
   }
+  if(w.street!==undefined){
+    const s=w.street;
+    if(!record(s)||!integer(s.seed)||s.seed>4294967295||!integer(s.next)||
+      !(s.active===null||record(s.active)&&has(STREET_EVENTS,s.active.id)&&integer(s.active.until)&&s.active.until>w.minute)||
+      !record(s.jobs)||!Object.entries(s.jobs).every(([id,j])=>has(CHAIN_JOBS,id)&&record(j)&&
+        ["open","done","missed"].includes(j.stage)&&integer(j.minute)&&j.minute<=w.minute&&integer(j.due)&&j.due>j.minute&&
+        (j.accepted===undefined||j.accepted===true)))throw Error("街区事件或连环委托数据无效。");
+  }
+  if(w.story!==undefined){
+    const s=w.story;
+    const occurred=n=>integer(n)&&n<=w.minute;
+    const validChapter=([id,c])=>has(STORY_CHAPTERS,id)&&record(c)&&occurred(c.minute)&&
+      ["pending","open","done"].includes(c.stage)&&(c.stage==="done"?Boolean(storyEnding(id,c.choice)):c.choice===undefined);
+    if(!record(s)||!["exit","shop","done","skipped"].includes(s.prologue)||!occurred(s.lastBeat)||
+      !record(s.memories)||!Object.entries(s.memories).every(([id,time])=>has(MEMORIES,id)&&occurred(time))||
+      !record(s.chapters)||!Object.entries(s.chapters).every(validChapter)||!Array.isArray(s.queue)||
+      !s.queue.every(q=>record(q)&&has(STORY_CHAPTERS,q.id)&&s.chapters[q.id]?.stage==="pending"&&integer(q.due)&&q.due>s.chapters[q.id].minute)||
+      new Set(s.queue.map(q=>q.id)).size!==s.queue.length||
+      Object.values(s.chapters).filter(c=>c.stage==="pending").length!==s.queue.length)throw Error("剧情存档数据无效。");
+  }
+  if(w.expansion!==undefined){
+    const data=w.expansion;
+    if(!record(data)||!record(data.counter)||!record(data.collection)||!record(data.training)||!record(data.visited)||
+      !EXPANSION_ACTORS.every(id=>integer(w.money[id])))throw Error("经营存档数据无效。");
+    const {counter, collection, training, visited}=data;
+    const bout=training.bout;
+    const timed=minute=>integer(minute)&&minute<=w.minute;
+    if(typeof counter.open!=="boolean"||![0,1].includes(counter.level)||!record(counter.stock)||
+      !Object.entries(counter.stock).every(([id,n])=>has(ITEMS,id)&&integer(n))||
+      Object.values(counter.stock).reduce((sum,n)=>sum+n,0)>STOCK_CAPACITY[counter.level]||
+      !Object.entries(collection).every(([id,c])=>has(COLLECTION,id)&&record(c)&&timed(c.minute)&&typeof c.placed==="boolean")||
+      !Object.entries(visited).every(([id,time])=>has(MAPS,id)&&timed(time))||!integer(training.wins)||
+      !(bout===null||record(bout)&&has(BOUTS,bout.id)&&integer(bout.turn)&&integer(bout.hp)&&bout.hp>0&&bout.hp<=24&&
+         integer(bout.enemy)&&bout.enemy>0&&bout.enemy<=BOUTS[bout.id].hp&&w.player.map==="dojo"))throw Error("经营、收藏或切磋存档数据无效。");
+  }
   initSimulation(w);
+  initStreet(w, w.minute>>>0);
+  initStory(w,true);
+  initExpansion(w);
+  if(w.creator!==undefined)w.creator=validateCreatorSave(w.creator,w.minute);
+  initCreator(w);
   return w;
 }
 function writeSlot(storage,slot,world){storage.setItem(key(slot),JSON.stringify(world));}
@@ -421,11 +1156,16 @@ function readSlot(storage,slot){
 
 
 
+
+
+
 const palette={
   wood:["#d6ac79","#b78059","#705044"],
   town:["#a3ac96","#d3b38b","#809493"],
   park:["#8fa972","#c3b58d","#6b8d59"],
   yard:["#97a9a1","#cfc2a7","#7f968c"],
+  dojo:["#c6956a","#e1caa1","#826355"],
+  workshop:["#9ba6a2","#d4af79","#556c70"],
 };
 function createRenderer(canvas){
   const c=canvas.getContext("2d");
@@ -477,6 +1217,8 @@ function createRenderer(canvas){
     rect(x+4,y+4,w-8,h-13,type==="bed"?"#7198aa":"#b17951");
     if(type==="bed"){rect(x+11,y+11,44,h-27,"#f7e6c9");rect(x+63,y+7,w-70,h-20,"#86aeb5");}
     if(type==="table"){rect(x+w*.4,y+h*.23,32,47,"#f6e8ce");rect(x+w*.56,y+h*.37,24,15,"#506575");}
+    if(type==="counter")for(let i=0;i<5;i++)rect(x+13+i*27,y+14,18,23,["#edbd76","#c68771","#82a596"][i%3]);
+    if(type==="parts")for(let i=0;i<6;i++)ellipse(x+21+i*23,y+37,8,12,["#b8bdc0","#c98f54"][i%2]);
     if(type==="shelf")for(let i=0;i<6;i++)rect(x+10+i*23,y+12,16,h-28,["#db8a62","#688b9b","#ceb27b"][i%3]);
     if(type==="bench")for(let i=9;i<h-10;i+=9)rect(x+4,y+i,w-8,1,"#78533f");
     label(x+w/2,y+h-14,name,13);
@@ -485,7 +1227,7 @@ function createRenderer(canvas){
     const {theme}=MAPS[map];
     const [base,track,edge]=palette[theme];
     rect(0,0,WIDTH,HEIGHT,base);
-    if(theme==="wood"){
+    if(theme==="wood"||theme==="dojo"||theme==="workshop"){
       for(let y=0;y<HEIGHT;y+=21){
         rect(0,y,WIDTH,2,"#61402b29");
         for(let x=(y%4)*23;x<WIDTH;x+=154)rect(x,y,2,21,"#61402b29");
@@ -494,6 +1236,15 @@ function createRenderer(canvas){
       rect(0,0,21,HEIGHT,"#715047");rect(WIDTH-21,0,21,HEIGHT,"#715047");
       rect(307,331,337,80,"#8d5955");rect(315,338,321,66,"#a96c62");
       for(let i=0;i<9;i++)rect(325+i*38,344,4,53,"#f6c39a46");
+      if(theme==="dojo"){
+        rect(267,193,423,157,"#7d8e6a");rect(276,202,405,139,"#a6b183");
+        for(let x=310;x<680;x+=58)rect(x,205,2,134,"#6b795d");
+        ellipse(475,266,23,10,"#dcc399");
+      }
+      if(theme==="workshop"){
+        for(let x=49;x<930;x+=104){rect(x,45,65,6,"#3f5358");rect(x+7,51,46,3,"#93c4b4");}
+        rect(146,330,690,5,"#414f51");rect(146,340,690,2,"#e8b980");
+      }
     }else{
       rect(0,252,WIDTH,144,edge);rect(0,262,WIDTH,119,track);
       if(theme==="town")rect(432,110,96,157,track);
@@ -538,7 +1289,44 @@ function createRenderer(canvas){
   return function draw(world,t,walking){
     const {map,at,face}=world.player;
     terrain(map);
+    if(map==="street"&&world.street.active){
+      const event=STREET_EVENTS[world.street.active.id];
+      const [x,y]=event.at;
+      ellipse(x,y,28,13,"#694b3880");
+      rect(x-20,y-19,40,16,"#a9513c");
+      for(let i=-15;i<20;i+=12)rect(x+i,y-18,4,14,"#f8cc7e");
+      label(x,y-28,event.name,14);
+    }
+    if(map==="office"){
+      for(const [id,item] of Object.entries(world.expansion.collection)){
+        if(!item.placed)continue;
+        const [x,y]=COLLECTION[id].place;
+        ellipse(x,y,16,5,"#432c4155");
+        if(id==="bonsai"){
+          rect(x-10,y-8,20,8,"#b66254");rect(x-2,y-29,4,23,"#634234");
+          ellipse(x-6,y-25,13,6,"#487359");ellipse(x+7,y-33,12,6,"#6c9362");
+        }else if(id==="clock"){
+          ellipse(x,y-18,14,14,"#805643");ellipse(x,y-18,11,11,"#f5d895");
+          rect(x-1,y-25,2,8,"#4c3f42");rect(x,y-19,5,2,"#4c3f42");
+        }else if(id==="bell"){
+          ellipse(x,y-11,12,9,"#cf914a");rect(x-13,y-8,26,5,"#edb568");
+        }else{
+          rect(x-19,y-24,38,20,"#704537");rect(x-16,y-21,32,14,"#d1a06a");
+          label(x,y-9,"志村",10);
+        }
+      }
+    }
+    const lantern=world.story.chapters.lantern;
+    const lit=lantern?.stage==="done"&&(lantern.choice==="river"?map==="park":map==="street");
+    if(lit){
+      const [x,y]=lantern.choice==="river"?[589,160]:[280,275];
+      ellipse(x,y-12,16,17,"#ffdb7855");
+      rect(x-2,y-14,4,18,"#624b46");
+      rect(x-6,y-22,12,12,"#ffca65");
+      rect(x-7,y-24,14,3,"#654e46");
+    }
     const actors=Object.entries(world.actors).filter(([,a])=>a.map===map).map(([id,a])=>({at:a.at,look:PEOPLE[id],face:"down"}));
+    for(const npc of customPeople(world,map))actors.push({at:npc.at,look:npc,face:"down"});
     actors.push({at,look:PLAYER,face,walking});
     actors.sort((a,b)=>a.at[1]-b.at[1]).forEach(a=>sprite(...a.at,a.look,a.look.name,a.face,a.walking,t));
     const hour=world.minute/60%24;
@@ -549,10 +1337,14 @@ function createRenderer(canvas){
 
 
 
-const labels={bag:"背包",map:"街区地图",log:"万事屋工作日志",phone:"手机",save:"存档管理",talk:"交谈",prop:"查看"};
-const title = (panel,id) => panel==="talk"?PEOPLE[id].name:labels[panel];
 
-function renderPanel(body,{panel,id,world,action,slotInfo,save,load,exportFile,importFile,toggleHints,hints}){
+
+
+
+const labels={bag:"背包",map:"街区地图",log:"万事屋工作日志",phone:"手机",news:"江户日报",story:"故事簿",business:"万事屋经营与收藏",annual:"年度历史报告",editor:"内容编辑器",street:"街头事件",save:"存档管理",talk:"交谈",prop:"查看"};
+const title = (panel,id,world) => panel==="talk"?resident(world,id)?.name??"交谈":labels[panel];
+
+function renderPanel(body,{panel,id,world,action,slotInfo,save,load,exportFile,importFile,toggleHints,hints,navigate}){
   function add(type,text,parent=body,className){
     const el=document.createElement(type);el.textContent=text;
     if(className)el.className=className;
@@ -563,6 +1355,15 @@ function renderPanel(body,{panel,id,world,action,slotInfo,save,load,exportFile,i
   }
   function button(parent,text,fn,disabled=false){
     const b=add("button",text,parent);b.type="button";b.disabled=disabled;b.addEventListener("click",fn);
+  }
+  function storyActions(field,value){
+    for(const [chapterId,chapter] of Object.entries(world.story.chapters)){
+      if(chapter.stage!=="open")continue;
+      for(const [choice,ending] of Object.entries(STORY_CHAPTERS[chapterId].endings)){
+        if(ending[field]!==value||(ending.map&&ending.map!==world.player.map))continue;
+        button(row(STORY_CHAPTERS[chapterId].name),ending.label,()=>action("resolveChapter",{id:chapterId,choice}));
+      }
+    }
   }
   body.replaceChildren();
   if(panel==="bag"){
@@ -586,6 +1387,19 @@ function renderPanel(body,{panel,id,world,action,slotInfo,save,load,exportFile,i
     for(const [id,job] of Object.entries(world.simulation.contracts)){
       row(CONTRACTS[id].name+" · "+JOB_LABELS[job.stage]);
     }
+    for(const [chainId,job] of Object.entries(world.street.jobs)){
+      const state=job.stage==="done"?"已完成":job.stage==="missed"?"错过期限":job.accepted?"已登记":"待处理";
+      row(CHAIN_JOBS[chainId].name+" · "+state);
+      if(job.stage==="open")add("p",CHAIN_JOBS[chainId].detail,body,"muted");
+    }
+    for(const {pack,quests} of Object.values(world.creator.packs)){
+      for(const quest of pack.quests){
+        const state=quests[quest.id];
+        if(!state)continue;
+        row(quest.name+" · "+(state.stage==="done"?"已完成":"进行中"));
+        if(state.stage==="active")add("p",quest.detail,body,"muted");
+      }
+    }
     add("p","近期记录",body,"muted");
     for(const e of world.history.slice(-14).reverse()){
       const time=clock(e.minute);
@@ -594,8 +1408,103 @@ function renderPanel(body,{panel,id,world,action,slotInfo,save,load,exportFile,i
   }else if(panel==="phone"){
     add("p","松风杂货营业时间为 08:00–20:00。");
     add("p","当前位置 · "+MAPS[world.player.map].name,body,"muted");
-    button(row("推进时间"),"等待一小时",()=>action("wait"));
+    const timeActions=row("推进游戏时间");
+    button(timeActions,"等一小时",()=>action("wait"));
+    button(timeActions,"等一天",()=>action("waitDays",{days:1}));
+    button(timeActions,"等三十天",()=>{
+      if(confirm("推进 30 个游戏日？期间委托、经营与剧情仍会运行。"))action("waitDays",{days:30});
+    });
+    button(row("查阅街区与万事屋记录"),"年度报告",()=>navigate("annual"));
+    button(row("设置自己的委托、人物与篇章"),"内容编辑器",()=>navigate("editor"));
     button(row("操作提示"),hints?"关闭":"开启",toggleHints);
+  }else if(panel==="business"){
+    const data=world.expansion;
+    const {counter}=data;
+    const atDesk=nearby(world).some(target=>target.kind==="prop"&&target.id==="counter");
+    const capacity=STOCK_CAPACITY[counter.level];
+    const stocked=Object.values(counter.stock).reduce((sum,n)=>sum+n,0);
+    add("p","寄售柜 · "+(counter.open?"营业中":"暂停营业")+" · "+stocked+" / "+capacity);
+    add("p",atDesk?"松风每天 09:00 采购，升级后每天最多收两种商品。":"要上架、升级或装修，请走到万事屋寄售柜旁。",body,"muted");
+    const admin=row("寄售柜管理");
+    button(admin,counter.open?"暂停营业":"开始营业",()=>action("counterToggle"),!atDesk);
+    if(!counter.level)button(admin,"扩容 "+COUNTER_UPGRADE+" 円",()=>action("counterUpgrade"),!atDesk||world.money.player<COUNTER_UPGRADE);
+    for(const [item,spec] of Object.entries(ITEMS)){
+      const inBag=count(world,"player",item);
+      const inCounter=counter.stock[item]??0;
+      const buttons=row(spec.name+" · 柜内 "+inCounter+" / 背包 "+inBag);
+      button(buttons,"上架",()=>action("counterStock",{id:"put",item}),!atDesk||!inBag||stocked>=capacity);
+      button(buttons,"取回",()=>action("counterStock",{id:"take",item}),!atDesk||!inCounter);
+    }
+    add("h3","收藏 "+Object.keys(data.collection).length+" / "+Object.keys(COLLECTION).length);
+    for(const [collectionId,owned] of Object.entries(data.collection)){
+      const info=COLLECTION[collectionId];
+      const buttons=row(info.name);
+      button(buttons,owned.placed?"收起":"摆出",()=>action("decorate",{id:collectionId}),!atDesk);
+      add("p",info.detail,body,"muted");
+    }
+    if(!Object.keys(data.collection).length)add("p","可在源外工房购买或寻找收藏，也可在道场赢取。",body,"muted");
+    button(row("历史与经营统计"),"年度报告",()=>navigate("annual"));
+  }else if(panel==="annual"){
+    add("p","每 "+YEAR_DAYS+" 个游戏日为一年。",body,"muted");
+    const reports=annualHistory(world);
+    reports.forEach((report,index)=>{
+      const edition=add("details","",body,"edition");
+      edition.open=index===0||index===1;
+      add("summary","第 "+report.year+" 年 · "+(report.closed?"已归档":"进行中"),edition);
+      add("p","寄售 "+report.sales+" 笔，收入 "+report.revenue+" 円",edition);
+      add("p","切磋 "+report.wins+" 胜 / "+report.losses+" 负 · 新收藏 "+report.collections+" 件",edition);
+      add("p","首次到访 "+report.visits+" 处 · 完结篇章 "+report.stories+" 个",edition);
+      for(const mark of [...report.milestones].reverse()){
+        const localDay=(clock(mark.minute).day-1)%YEAR_DAYS+1;
+        add("p","第 "+localDay+" 日 · "+mark.text,edition,"muted");
+      }
+    });
+  }else if(panel==="story"){
+    const s=world.story;
+    if(Object.hasOwn(PROLOGUE_HINTS,s.prologue)){
+      add("p","序章 · 万事屋开门了");
+      button(row(PROLOGUE_HINTS[s.prologue]),"跳过序章",()=>action("skipPrologue"));
+    }
+    for(const [chapterId,chapter] of Object.entries(s.chapters)){
+      if(chapter.stage==="pending")continue;
+      const info=STORY_CHAPTERS[chapterId];
+      row(info.name+(chapter.stage==="done"?" · 已结束":" · 可继续"));
+      add("p",chapter.stage==="done"?info.endings[chapter.choice].text:info.hint);
+    }
+    for(const memoryId of Object.keys(s.memories)){
+      const memory=MEMORIES[memoryId];
+      const entry=add("details","",body,"edition");
+      add("summary",memory.name,entry);
+      add("p",memory.text,entry);
+    }
+    if(!Object.keys(s.memories).length)add("p","可以在万事屋杂物柜和河岸长椅寻找人物回忆。",body,"muted");
+    for(const {pack,chapters} of Object.values(world.creator.packs)){
+      for(const chapter of pack.chapters){
+        const state=chapters[chapter.id];
+        if(!state)continue;
+        const header=row(chapter.name+" · "+pack.name);
+        add("p",chapter.text);
+        if(state.stage==="open")button(header,"标记读完",()=>action("readCustomChapter",{packId:pack.id,id:chapter.id}));
+      }
+    }
+  }else if(panel==="street"){
+    if(world.street.active?.id===id){
+      add("p",STREET_EVENTS[id].detail);
+      button(row(STREET_EVENTS[id].name),STREET_EVENTS[id].button,()=>action("streetClear",{id}));
+    }else add("p","街道已经恢复通行。");
+  }else if(panel==="news"){
+    const today=clock(world.minute).day;
+    for(let day=today;day>=Math.max(1,today-2);day--){
+      const edition=add("details","",body,"edition");
+      edition.open=day===today;
+      add("summary","第 "+day+" 日",edition);
+      const articles=dailyArticles(world,day);
+      if(!articles.length)add("p","暂无街区报道。",edition,"muted");
+      for(const entry of articles){
+        add("p",clock(entry.minute).time+" · "+entry.section,edition,"muted");
+        add("p",entry.text,edition);
+      }
+    }
   }else if(panel==="save"){
     for(const slot of [1,2,3]){
       const info=slotInfo(slot);
@@ -606,7 +1515,29 @@ function renderPanel(body,{panel,id,world,action,slotInfo,save,load,exportFile,i
     const files=row("JSON 存档文件");
     button(files,"导出当前进度",exportFile);button(files,"导入",importFile);
   }else if(panel==="talk"){
-    const person=PEOPLE[id];
+    const person=resident(world,id);
+    if(!person){add("p","该居民已不在附近。");return;}
+    if(id.includes("/")){
+      add("p",person.line);
+      const [packId,localId]=id.split("/");
+      const {pack,quests}=world.creator.packs[packId];
+      for(const quest of pack.quests){
+        const state=quests[quest.id]?.stage;
+        if(quest.issuer===localId){
+          const choices=row(quest.name+" · "+(state==="done"?"已完成":state==="active"?"进行中":"待接取"));
+          add("p",quest.detail,body,"muted");
+          if(!state)button(choices,"接取",()=>action("acceptCustom",{packId,id:quest.id}));
+        }
+        if(state==="active"&&quest.goal.type==="deliver"&&quest.goal.npc===localId){
+          const {item,quantity}=quest.goal;
+          button(row(quest.name),"交付 "+quantity+" 份"+ITEMS[item].name,()=>action("deliverCustom",{packId,id:quest.id}),count(world,"player",item)<quantity);
+        }
+        if(state==="active"&&quest.goal.type==="talk"&&quest.goal.npc===localId){
+          button(row(quest.name),"交谈",()=>action("talk",{id}));
+        }
+      }
+      return;
+    }
     const job=world.simulation.contracts.delivery;
     const working=job&&["katsura","hasegawa","vendor"].includes(id);
     const fed=id==="hijikata"&&count(world,id,"mayo");
@@ -617,7 +1548,34 @@ function renderPanel(body,{panel,id,world,action,slotInfo,save,load,exportFile,i
       if(!state)button(buttons,"登记",()=>action("accept",{id:goal}));
       if(goal==="rent"&&state!=="done")button(buttons,"支付",()=>action("rent"));
     }
+    storyActions("person",id);
+    if(id==="otae"){
+      const training=world.expansion.training;
+      const bout=training.bout;
+      if(bout){
+        const spec=BOUTS[bout.id];
+        add("p",spec.name+" · 你 "+bout.hp+" / 24 · 对手 "+bout.enemy+" / "+spec.hp);
+        add("p",BOUT_CUES[spec.pattern[bout.turn%spec.pattern.length]]);
+        const buttons=row("选择动作");
+        for(const [move,label] of [["attack","进攻"],["guard","格挡"],["feint","佯攻"],["leave","退出"]]){
+          button(buttons,label,()=>action("boutTurn",{id:move}));
+        }
+      }else{
+        const buttons=row("木刀切磋 · "+training.wins+" 胜");
+        button(buttons,BOUTS.basic.name,()=>action("boutStart",{id:"basic"}),world.player.energy<12);
+        button(buttons,BOUTS.advanced.name,()=>action("boutStart",{id:"advanced"}),!training.wins||world.player.energy<12);
+      }
+    }
+    const collectible=id==="gengai"?"clock":id==="ichika"?"bonsai":null;
+    if(collectible){
+      const info=COLLECTION[collectible];
+      const owned=Object.hasOwn(world.expansion.collection,collectible);
+      button(row(info.name),owned?"已收藏":"购买 "+info.price+" 円",()=>action("collect",{id:collectible}),owned||world.money.player<info.price);
+    }
     if(person.shop){
+      for(const [chainId,job] of Object.entries(world.street.jobs)){
+        if(job.stage==="open")button(row(CHAIN_JOBS[chainId].name),"登记",()=>action("acceptChain",{id:chainId}),job.accepted);
+      }
       for(const [item,data] of Object.entries(ITEMS)){
         const stock=count(world,id,item);
         const buttons=row(data.name+" · 库存 "+stock);
@@ -630,20 +1588,297 @@ function renderPanel(body,{panel,id,world,action,slotInfo,save,load,exportFile,i
       }
     }
   }else if(panel==="prop"){
+    storyActions("prop",id);
+    if(id==="parts"){
+      const owned=Object.hasOwn(world.expansion.collection,"bell");
+      button(row(COLLECTION.bell.name),owned?"已收藏":"拾取",()=>action("collect",{id:"bell"}),owned);
+    }
+    for(const [memoryId,memory] of Object.entries(MEMORIES)){
+      if(memory.map!==world.player.map||memory.prop!==id)continue;
+      if(Object.hasOwn(world.story.memories,memoryId))add("p",memory.text);
+      else button(row(memory.name),"翻阅回忆",()=>action("readMemory",{id:memoryId}));
+    }
     if(id==="bed"||id==="bench")button(row(id==="bed"?"床铺":"长椅"),"休息两小时",()=>action("rest"));
     if(id==="shelf")add("p","柜门上贴着纸条：能报销的放上层，没法报销的塞回去。");
   }
 }
 
 
+function installLandscape(button,root,announce){
+  const fullscreenTarget=document.documentElement;
+  const portrait=matchMedia("(orientation: portrait)");
+  const compact=matchMedia("(orientation: landscape) and (pointer: coarse), (orientation: landscape) and (max-height: 500px)");
+  let enabled=false;
+  let requested=false;
+  let ownedFullscreen=false;
+
+  function refresh(){
+    root.classList.toggle("touch-landscape",enabled||compact.matches);
+    root.classList.toggle("rotate-landscape",enabled&&portrait.matches);
+    button.textContent=enabled?"退出横屏":"横屏模式";
+    button.setAttribute("aria-pressed",String(enabled));
+  }
+  async function exitMode(){
+    enabled=false;
+    if(ownedFullscreen){
+      try{globalThis.screen?.orientation?.unlock?.();}catch{}
+      if(document.fullscreenElement===fullscreenTarget){
+        try{await document.exitFullscreen?.();}catch{}
+      }
+    }
+    ownedFullscreen=false;
+    refresh();
+  }
+  button.onclick=async()=>{
+    if(requested)return;
+    if(enabled){await exitMode();return;}
+    enabled=true;
+    refresh();
+    requested=true;
+    try{
+      if(fullscreenTarget.requestFullscreen&&document.fullscreenEnabled&&!document.fullscreenElement){
+        await fullscreenTarget.requestFullscreen();
+        ownedFullscreen=document.fullscreenElement===fullscreenTarget;
+        if(ownedFullscreen&&globalThis.screen?.orientation?.lock)await screen.orientation.lock("landscape");
+      }
+    }catch{
+      // iOS and embedded browsers can reject native fullscreen or orientation locking.
+    }finally{
+      requested=false;
+      refresh();
+      announce(portrait.matches?"横屏模式已开启，请横握手机。":"横屏模式已开启。");
+    }
+  };
+  document.addEventListener("fullscreenchange",()=>{
+    if(ownedFullscreen&&document.fullscreenElement!==fullscreenTarget){
+      ownedFullscreen=false;enabled=false;refresh();
+    }
+  });
+  portrait.addEventListener?.("change",refresh);
+  compact.addEventListener?.("change",refresh);
+  refresh();
+}
+
+
+
+const emptyDraft=()=>({format:"yorozuya-content",version:PACK_VERSION,id:"my-edo",name:"我的江户故事",npcs:[],quests:[],chapters:[],extensions:[]});
+const jsonPack=pack=>JSON.stringify(pack,null,2);
+const examplePack=()=>({
+  ...emptyDraft(),id:"office-notes",name:"万事屋的便笺",
+  npcs:[
+    {id:"note-writer",name:"文太",map:"office",at:[546,328],line:"请告诉阿澄，她的便笺我收到了。",hair:"#52403d",coat:"#8ca1c9"},
+    {id:"note-reader",name:"阿澄",map:"office",at:[628,382],line:"原来他收到了。那我也该回一张便笺了。",hair:"#343342",coat:"#b58196"},
+  ],
+  quests:[{id:"reply",name:"送去一句回话",detail:"和阿澄聊一聊文太的便笺。",issuer:"note-writer",goal:{type:"talk",npc:"note-reader"}}],
+  chapters:[{id:"last-note",name:"便笺的背面",text:"阿澄把回话写在旧便笺背面。纸角还留着万事屋原来盖错方向的印。",after:"reply",delay:40}],
+});
+
+function createPackEditor(){
+  let draft=jsonPack(emptyDraft());
+  let feedback="";
+  const openSections=new Map();
+  return function renderEditor(body,world,action,refresh){
+    function el(tag,text,parent=body){
+      const item=document.createElement(tag);
+      if(text)item.textContent=text;
+      parent.append(item);
+      return item;
+    }
+    function control(parent,label,tag,value,options){
+      const line=el("label","",parent);
+      el("span",label,line);
+      const node=el(tag,"",line);
+      if(options){
+        for(const [code,name] of options){
+          const option=el("option",name,node);
+          option.value=code;
+        }
+      }
+      node.value=value??"";
+      return node;
+    }
+    function btn(parent,text,run){
+      const b=el("button",text,parent);
+      b.type="button";
+      b.addEventListener("click",run);
+      return b;
+    }
+    function section(name){
+      const details=el("details","");
+      details.className="edition";
+      details.open=openSections.get(name)??name==="导入、导出与安装";
+      details.addEventListener("toggle",()=>openSections.set(name,details.open));
+      el("summary",name,details);
+      const form=el("div","",details);form.className="creator-form";
+      return {details,form};
+    }
+    function download(pack){
+      const url=URL.createObjectURL(new Blob([jsonPack(pack)],{type:"application/json"}));
+      const link=document.createElement("a");
+      link.href=url;link.download=pack.id+".content.json";link.click();
+      setTimeout(()=>URL.revokeObjectURL(url),500);
+    }
+    let preview;
+    try{preview=parseContentPack(draft);}catch{preview=null;}
+    el("p","先添加 NPC，再写委托和篇章。安装到当前存档即可游玩，导出 JSON 可分享给其他玩家。");
+    const status=el("p",feedback);status.className="creator-status";status.setAttribute("role","status");
+    function say(text){feedback=text;status.textContent=text;}
+    function change(pack,text){
+      draft=jsonPack(validateContentPack(pack));
+      feedback=text;refresh();
+    }
+    function guarded(run){
+      return ()=>{try{run();}catch(error){say(error.message);}};
+    }
+    const metadata=section("内容包名称与 ID");
+    const packName=control(metadata.form,"名称","input",preview?.name);
+    const packId=control(metadata.form,"ID","input",preview?.id);
+    btn(metadata.form,"更新名称与 ID",guarded(()=>change({...parseContentPack(draft),name:packName.value,id:packId.value},"已更新内容包信息。")));
+
+    const npcSection=section("自定义 NPC");
+    const mapOptions=Object.entries(MAPS).map(([id,map])=>[id,map.name]);
+    const npcId=control(npcSection.form,"NPC ID","input","");
+    const npcName=control(npcSection.form,"角色名","input","");
+    const npcLine=control(npcSection.form,"交谈台词","textarea","");
+    const npcMap=control(npcSection.form,"地图","select",world.player.map,mapOptions);
+    const npcX=control(npcSection.form,"X 坐标","input",Math.round(world.player.at[0]));npcX.type="number";
+    const npcY=control(npcSection.form,"Y 坐标","input",Math.round(world.player.at[1]));npcY.type="number";
+    npcMap.onchange=()=>{[npcX.value,npcY.value]=MAPS[npcMap.value].start;};
+    btn(npcSection.form,"使用玩家当前位置",()=>{
+      npcMap.value=world.player.map;
+      [npcX.value,npcY.value]=world.player.at.map(Math.round);
+    });
+    const hair=control(npcSection.form,"发色","input","");hair.type="color";hair.value="#51434b";
+    const coat=control(npcSection.form,"服色","input","");coat.type="color";coat.value="#689b9e";
+    function upsert(field,entry){
+      const pack=parseContentPack(draft);
+      pack[field]=[...pack[field].filter(old=>old.id!==entry.id),entry];
+      change(pack,"已保存："+entry.name);
+    }
+    function listEntries(form,field,load){
+      for(const entry of preview?.[field]??[]){
+        const row=el("div","",form);row.className="row";
+        el("span",entry.name+" · "+entry.id,row);
+        btn(row,"编辑",()=>load(entry));
+        btn(row,"移除",guarded(()=>{
+          const pack=parseContentPack(draft);
+          pack[field]=pack[field].filter(old=>old.id!==entry.id);
+          change(pack,"已移除："+entry.name);
+        }));
+      }
+    }
+    btn(npcSection.form,"保存 NPC",guarded(()=>upsert("npcs",{
+      id:npcId.value,name:npcName.value,line:npcLine.value,map:npcMap.value,
+      at:[npcX.valueAsNumber,npcY.valueAsNumber],hair:hair.value,coat:coat.value,
+    })));
+    listEntries(npcSection.form,"npcs",npc=>{
+      npcId.value=npc.id;npcName.value=npc.name;npcLine.value=npc.line;
+      npcMap.value=npc.map;[npcX.value,npcY.value]=npc.at;
+      hair.value=npc.hair;coat.value=npc.coat;
+    });
+
+    const questSection=section("委托编辑器");
+    const npcOptions=preview?.npcs.map(npc=>[npc.id,npc.name])??[];
+    if(!npcOptions.length)el("p","添加一个 NPC 后，就可以为其制作委托。",questSection.form);
+    const questId=control(questSection.form,"委托 ID","input","");
+    const questName=control(questSection.form,"委托标题","input","");
+    const questDetail=control(questSection.form,"委托说明","textarea","");
+    const issuer=control(questSection.form,"发布人","select",npcOptions[0]?.[0],npcOptions);
+    const type=control(questSection.form,"目标类型","select","talk",Object.entries(QUEST_TYPES));
+    const target=control(questSection.form,"目标 NPC","select",npcOptions[0]?.[0],npcOptions);
+    const destination=control(questSection.form,"目标地图","select",world.player.map,mapOptions);
+    const items=Object.entries(ITEMS).map(([id,item])=>[id,item.name]);
+    const item=control(questSection.form,"交付物品","select",items[0][0],items);
+    const quantity=control(questSection.form,"交付数量","input",1);quantity.type="number";quantity.min=1;quantity.max=10;
+    function showGoal(){
+      target.closest("label").hidden=type.value==="visit";
+      destination.closest("label").hidden=type.value!=="visit";
+      item.closest("label").hidden=quantity.closest("label").hidden=type.value!=="deliver";
+    }
+    type.onchange=showGoal;
+    showGoal();
+    btn(questSection.form,"保存委托",guarded(()=>{
+      const goal=type.value==="visit"?{type:type.value,map:destination.value}:{type:type.value,npc:target.value};
+      if(type.value==="deliver")Object.assign(goal,{item:item.value,quantity:quantity.valueAsNumber});
+      upsert("quests",{id:questId.value,name:questName.value,detail:questDetail.value,issuer:issuer.value,goal});
+    }));
+    listEntries(questSection.form,"quests",quest=>{
+      questId.value=quest.id;questName.value=quest.name;questDetail.value=quest.detail;issuer.value=quest.issuer;
+      type.value=quest.goal.type;
+      if(quest.goal.map)destination.value=quest.goal.map;
+      if(quest.goal.npc)target.value=quest.goal.npc;
+      if(quest.goal.item){item.value=quest.goal.item;quantity.value=quest.goal.quantity;}
+      showGoal();
+    });
+
+    const chapterSection=section("自定义剧情篇章");
+    const questOptions=[["","安装内容包后"],...(preview?.quests.map(q=>[q.id,q.name+" 完成后"])??[])];
+    const chapterId=control(chapterSection.form,"篇章 ID","input","");
+    const chapterName=control(chapterSection.form,"篇章标题","input","");
+    const chapterText=control(chapterSection.form,"篇章正文","textarea","");
+    const after=control(chapterSection.form,"触发条件","select","",questOptions);
+    const delay=control(chapterSection.form,"延时（游戏分钟）","input",0);delay.type="number";delay.min=0;delay.max=10080;
+    btn(chapterSection.form,"保存篇章",guarded(()=>upsert("chapters",{
+      id:chapterId.value,name:chapterName.value,text:chapterText.value,after:after.value||null,delay:delay.valueAsNumber,
+    })));
+    listEntries(chapterSection.form,"chapters",chapter=>{
+      chapterId.value=chapter.id;chapterName.value=chapter.name;chapterText.value=chapter.text;
+      after.value=chapter.after??"";delay.value=chapter.delay;
+    });
+
+    const toolsSection=section("导入、导出与安装");
+
+    const file=control(toolsSection.form,"从文件导入内容包","input");
+    file.type="file";file.accept=".json,application/json";
+    file.onchange=async()=>{
+      const selected=file.files?.[0];file.value="";
+      if(!selected)return;
+      try{
+        if(selected.size>PACK_FILE_LIMIT)throw Error("内容包大于 128 KB。");
+        change(parseContentPack(await selected.text()),"已导入草稿，可检查内容后再安装。");
+      }catch(error){say(error.message);}
+    };
+    btn(toolsSection.form,"载入示例到草稿",guarded(()=>{
+      if(draft===jsonPack(emptyDraft())||confirm("用示例替换当前草稿？"))change(examplePack(),"已载入示例。");
+    }));
+    btn(toolsSection.form,"导出草稿 JSON",guarded(()=>download(parseContentPack(draft))));
+    btn(toolsSection.form,"安装到当前存档",guarded(()=>{
+      const result=action("installPack",{pack:parseContentPack(draft)});
+      if(result.ok){feedback=result.text+"。请保存游戏以保留内容包进度。";refresh();}
+      else say(result.text);
+    }));
+
+    const raw=section("直接编辑 JSON");
+    const textarea=control(raw.form,"内容包 JSON","textarea",draft);
+    textarea.className="creator-preview";textarea.spellcheck=false;
+    textarea.oninput=()=>{draft=textarea.value;};
+    btn(raw.form,"校验并应用",guarded(()=>change(parseContentPack(draft),"JSON 校验通过。")));
+    for(const {pack} of Object.values(world.creator.packs)){
+      const row=el("div","");row.className="row";
+      el("span","已安装 · "+pack.name,row);
+      btn(row,"导出内容包",()=>download(pack));
+      for(const ext of pack.extensions){
+        const name=ext.type==="map"?"地图":"小游戏";
+        el("p",name+"扩展 "+ext.id+" · "+(extensionStatus(ext)==="available"?"处理器已注册":"等待内置处理器"));
+      }
+    }
+  };
+}
+
+
+
+
 
 const byId=id=>document.getElementById(id);
 const canvas=byId("world"), panelEl=byId("panel"), input=byId("import");
 const draw=createRenderer(canvas), keys=new Set(), held=new Map();
-const bindings={b:"bag",m:"map",j:"log",p:"phone",escape:"save"};
+const renderEditor=createPackEditor();
+const bindings={b:"bag",m:"map",j:"log",p:"phone",n:"news",t:"story",o:"business",y:"annual",u:"editor",escape:"save"};
 let world=createWorld(), panel=null, targetId=null, last=0, accumulator=0, hints=true;
+let shownBeat=0;
 let hudText="", shownLocation="", shownPrompt="";
 const notice=text=>{if(text)byId("notice").textContent=text;};
+installLandscape(byId("landscape-mode"),document.body,notice);
 
 function slotInfo(slot){
   try{
@@ -654,12 +1889,17 @@ function slotInfo(slot){
   }catch{return {label:"无法读取",valid:false,occupied:true};}
 }
 function replaceWorld(next){
-  world=next;accumulator=0;closePanel();
+  world=next;shownBeat=world.story.lastBeat;accumulator=0;closePanel();
 }
 function render(){
   if(!panel)return;
-  byId("panel-title").textContent=title(panel,targetId);
-  renderPanel(byId("panel-body"),{panel,id:targetId,world,action,slotInfo,hints,
+  byId("panel-title").textContent=title(panel,targetId,world);
+  if(panel==="editor"){
+    const body=byId("panel-body");body.replaceChildren();
+    renderEditor(body,world,action,render);
+    return;
+  }
+  renderPanel(byId("panel-body"),{panel,id:targetId,world,action,slotInfo,hints,navigate:openPanel,
     toggleHints(){hints=!hints;render();},
     save(slot,occupied){
       if(occupied&&!confirm("覆盖此槽位中的存档？"))return;
@@ -690,16 +1930,19 @@ function closePanel(){
   panel=null;targetId=null;panelEl.hidden=true;canvas.focus({preventScroll:true});
 }
 function action(kind,data={}){
+  const previous=world.story.prologue;
   const result=dispatch(world,{kind,...data});
-  notice(result.text);render();
+  const next=world.story.prologue;
+  notice(previous!==next&&next==="shop"?PROLOGUE_HINTS.shop:previous!==next&&next==="done"?"序章完成 · 万事屋开门了。":result.text);render();
   return result;
 }
 function interact(){
   if(panel){closePanel();return;}
   const target=nearby(world)[0];
   if(!target){notice("附近没有可交互对象。");return;}
+  if(target.kind==="street"){openPanel("street",target.id);return;}
   if(target.kind==="prop"){
-    openPanel(target.id==="table"?"log":"prop",target.id);return;
+    openPanel(target.id==="table"?"log":target.id==="counter"?"business":"prop",target.id);return;
   }
   const result=action(target.kind,{id:target.id});
   if(result.ok&&target.kind==="talk")openPanel("talk",target.id);
@@ -715,6 +1958,7 @@ for(const b of document.querySelectorAll("[data-key]")){
 }
 window.addEventListener("keydown",e=>{
   if(e.ctrlKey||e.altKey||e.metaKey)return;
+  if(e.key!=="Escape"&&e.target?.closest?.("input,textarea,select,[contenteditable]"))return;
   const key=e.key.toLowerCase();
   if("wasd".includes(key)&&key.length===1||key.startsWith("arrow")){
     if(!panel){e.preventDefault();keys.add(key);}return;
@@ -763,6 +2007,10 @@ function frame(now){
     }
     accumulator+=dt;
     if(accumulator>=1600){dispatch(world,{kind:"tick"});accumulator-=1600;}
+  }
+  if(world.story.lastBeat!==shownBeat){
+    shownBeat=world.story.lastBeat;
+    notice(world.history.findLast(e=>e.kind==="chapterOpen")?.text);
   }
   draw(world,now,walking);
   const {day,time}=clock(world.minute);
