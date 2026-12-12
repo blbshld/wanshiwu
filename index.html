@@ -174,18 +174,76 @@ body.touch-landscape .street-talk{
   font-size:clamp(12px,3.6vmin,15px);
 }
 
+#toolbar button[hidden],.guide button[hidden],#advance-intro[hidden],.action-feedback[hidden]{display:none!important}
+.guide{display:flex;align-items:center;gap:6px;min-width:0}
+#goal-cycle{padding:3px 7px;text-align:left;color:#f5e5c4;background:#192638b0;font-size:.78rem;line-height:1.35}
+#skip-guide{padding:2px 6px;font-size:.74rem;white-space:nowrap;background:#1926389f}
+#advance-intro{pointer-events:auto;min-width:34px;min-height:34px;margin-left:5px;padding:0;vertical-align:middle}
+.action-feedback{position:absolute;z-index:9;left:3%;top:18%;max-width:min(68%,390px);padding:5px 9px;
+  border-radius:6px;background:#14202de9;color:#f4eddb;border:1px solid #e6d2a06b;
+  font-size:.86rem;pointer-events:none}
+.action-feedback[data-tone=fail]{border-color:#ffad87a0}
+.action-feedback[data-tone=coin],.action-feedback[data-tone=reward]{color:#ffdc8c}
+body.touch-landscape footer{max-width:36%;pointer-events:auto}
+body.touch-landscape #goal-cycle,body.touch-landscape #skip-guide{min-height:35px}
+body.touch-landscape .action-feedback{top:var(--ui-top);left:var(--ui-left);max-width:41%}
+
+
+.cinema{
+  position:fixed;z-index:30;inset:0;overflow:hidden;display:grid;
+  grid-template-rows:minmax(0,1fr) auto;color:#fff1db;background:#101828;
+  isolation:isolate;
+}
+.cinema[hidden],.cinema button[hidden]{display:none!important}
+.cinema canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.96}
+.film-description{
+  z-index:1;align-self:end;max-width:min(78ch,86%);justify-self:center;width:100%;
+  padding:0 0 clamp(12px,4vh,28px);text-align:center;text-shadow:0 3px 5px #111625;
+}
+.film-description strong:empty,.film-description p:empty{display:none}
+#film-card{
+  display:block;font-family:Georgia,"SimSun",serif;font-weight:900;
+  font-size:clamp(1.9rem,6.2vw,5rem);line-height:1.18;letter-spacing:.06em;
+}
+#film-caption{
+  margin:12px auto 0;width:max-content;max-width:100%;padding:7px 13px;
+  border-radius:6px;background:#142033e6;line-height:1.38;font-size:clamp(.93rem,2.35vw,1.42rem);
+}
+.film-actions{
+  z-index:1;display:flex;justify-content:center;gap:7px;flex-wrap:wrap;
+  padding:8px max(9px,env(safe-area-inset-right,0px)) max(13px,env(safe-area-inset-bottom,0px)) max(9px,env(safe-area-inset-left,0px));
+  background:#101725cf;
+}
+.film-actions button{min-height:44px}
+.film-actions #film-play{background:#ffd697;color:#25283a;border-color:#ffd697}
+.film-landing .film-description{align-self:center;color:#ffdb9d}
+.film-landing #film-next,.film-landing #film-sound,.film-landing #film-read{display:none}
+body.rotate-landscape .film-actions{padding-bottom:var(--ui-bottom)}
+@media(orientation:landscape) and (max-height:450px){
+  #film-card{font-size:clamp(1.5rem,4.5vw,3.15rem)}
+  .film-description{padding-bottom:5px}
+  .film-actions{padding-top:2px}
+}
+
+
+.district-overview{width:100%;height:auto;border-radius:6px;margin:5px 0;}
+
 </style></head>
 <body><main class="cabinet">
-<header><div><small>YOROZUYA LIFE</small><h1>银魂<span> / </span>万事屋物语 <span class="build-version">v0.7.0</span></h1></div><div class="header-tools"><div id="hud" class="hud"></div><button id="landscape-mode" type="button" aria-pressed="false">横屏模式</button><button id="toggle-toolbar" type="button" aria-controls="toolbar" aria-expanded="false" aria-label="菜单"><svg class="rail-toggle" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v14H5zM9 5v14m3-10h4m-4 3h4m-4 3h4"/></svg></button></div></header>
+<header><div><small>YOROZUYA LIFE</small><h1>银魂<span> / </span>万事屋物语 <span class="build-version">v0.7.3</span></h1></div><div class="header-tools"><div id="hud" class="hud"></div><button id="landscape-mode" type="button" aria-pressed="false">横屏模式</button><button id="toggle-toolbar" type="button" aria-controls="toolbar" aria-expanded="false" aria-label="菜单"><svg class="rail-toggle" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v14H5zM9 5v14m3-10h4m-4 3h4m-4 3h4"/></svg></button></div></header>
 <section class="play" aria-label="游戏场景">
 <canvas id="world" width="960" height="520" aria-label="江户地图。使用方向键移动，E 交互。" tabindex="0"></canvas>
 <div class="location"><span>江户 · 街区</span><strong id="location"></strong></div>
-<div id="prompt" class="prompt"></div><div id="street-talk" class="street-talk" hidden aria-live="polite"></div>
+<div id="prompt" class="prompt"></div><div id="street-talk" class="street-talk" hidden><span id="speech-line" aria-live="polite"></span><button id="advance-intro" type="button" aria-label="下一句">›</button></div><div id="action-feedback" role="status" class="action-feedback" hidden></div>
 <aside id="panel" class="panel" hidden aria-label="游戏菜单"><div class="panel-head"><h2 id="panel-title"></h2><button id="close" aria-label="关闭">×</button></div><div id="panel-body"></div></aside>
 </section>
 <nav id="toolbar" aria-label="游戏菜单"><button data-panel="bag" aria-label="背包" title="背包"><kbd>B</kbd><svg class="rail-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l1 13H4L5 8zm4 1V6a3 3 0 0 1 6 0v3"/></svg><span class="rail-text"> 背包</span></button><button data-panel="map" aria-label="地图" title="地图"><kbd>M</kbd><svg class="rail-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg><span class="rail-text"> 地图</span></button><button data-panel="log" aria-label="工作日志" title="工作日志"><kbd>J</kbd><svg class="rail-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5zM8 8h8m-8 4h8m-8 4h5"/></svg><span class="rail-text"> 工作日志</span></button><button data-panel="phone" aria-label="手机" title="手机"><kbd>P</kbd><svg class="rail-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm3 15h2"/></svg><span class="rail-text"> 手机</span></button><button data-panel="news" aria-label="江户日报" title="江户日报"><kbd>N</kbd><svg class="rail-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h14v15a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2V3zm14 5h3v10a2 2 0 0 1-2 2M7 7h8m-8 4h8m-8 4h5"/></svg><span class="rail-text"> 江户日报</span></button><button data-panel="story" aria-label="故事簿" title="故事簿"><kbd>T</kbd><svg class="rail-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zm0 0v14"/></svg><span class="rail-text"> 故事簿</span></button><button data-panel="business" aria-label="万事屋" title="万事屋"><kbd>O</kbd><svg class="rail-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l2-5h14l2 5M4 11v9h16v-9M3 10a3 3 0 0 0 4.5 2.6 3 3 0 0 0 4.5 0 3 3 0 0 0 4.5 0A3 3 0 0 0 21 10m-9 5v5"/></svg><span class="rail-text"> 万事屋</span></button><button data-panel="save" aria-label="存档" title="存档"><kbd>Esc</kbd><svg class="rail-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13l3 3v13H4zM8 4v6h8V4m-8 16v-6h8v6"/></svg><span class="rail-text"> 存档</span></button></nav>
-<footer><span id="notice" role="status">万事屋今天也没有倒闭 · 先听听房租和早餐怎么回事。</span><span class="keys">WASD / ↑↓←→ 移动 · E 交互</span></footer>
+<footer><div class="guide"><button id="goal-cycle" type="button" aria-label="切换推荐目标"></button><button id="skip-guide" type="button" aria-label="跳过教程">跳过</button></div><span id="notice" hidden></span><span class="keys">WASD / ↑↓←→ 移动 · E 交互</span></footer>
 <div class="touch" aria-label="触屏操作"><div id="joystick" role="group" aria-label="移动摇杆"><span class="stick-knob" aria-hidden="true"></span></div><button id="touch-interact">交互</button></div>
+<section id="cinema" class="cinema" aria-label="动画放映" hidden>
+<canvas id="film-canvas" width="960" height="520" aria-hidden="true"></canvas>
+<div class="film-description"><strong id="film-card"></strong><p id="film-caption" aria-live="polite"></p></div>
+<div class="film-actions"><button id="film-play" type="button">放映序幕</button><button id="film-skip" type="button">直接进入</button><button id="film-load" type="button">读档</button><button id="film-pause" type="button">暂停</button><button id="film-next" type="button" hidden>下一镜</button><button id="film-sound" type="button">静音</button><button id="film-read" type="button">朗读旁白</button></div></section>
 <input id="import" type="file" hidden accept=".json,application/json">
 </main><script type="module">
 const VERSION = 1;
@@ -193,27 +251,63 @@ const ITEMS = {
   mayo:{name:"蛋黄酱", tags:["food","trade"], price:80},
   bread:{name:"红豆面包", tags:["food","trade"], price:55},
   milk:{name:"草莓牛奶",tags:["food","trade"],price:45},
+  justaway:{name:"JUSTAWAY",tags:["trade","oddity"],price:95},
+  echoPet:{name:"回声兽",tags:["live"],price:0},
   box:{name:"折叠纸箱", tags:["container","trade"], price:35},
 };
 const MAPS = {
   office:{name:"万事屋", theme:"wood", start:[445,324], props:[
-    [100,89,175,88,"bed","休息"],[360,115,220,100,"table","工作日志"],[690,92,154,78,"shelf","杂物柜"],[693,362,152,69,"counter","寄售柜"],[567,354,65,38,"rentNote","房租欠条"]
+    [100,89,175,88,"bed","休息"],[360,115,220,100,"table","工作日志"],[690,92,154,78,"shelf","杂物柜"],[693,362,152,69,"counter","寄售柜"],[567,354,65,38,"rentNote","房租欠条"],[32,226,60,85,"fridge","冰箱"],[679,208,112,44,"sofa","沙发"],[342,62,74,39,"tv","电视"],[458,193,39,22,"manga","漫画"],[847,68,65,40,"window","窗户"]
   ], exits:[{to:"street",at:[480,475],arrive:[475,146],name:"商业街"}]},
-  street:{name:"商业街", theme:"town", start:[480,200], props:[
-    [65,70,256,152,"shop","松风杂货"],[369,55,218,61,"house","万事屋"],[650,72,241,152,"shop","居酒屋"],[345,227,52,37,"vending","草莓牛奶"],[594,254,59,35,"notice","街坊布告"],[835,411,38,33,"bin","回收箱"]
-  ], exits:[{to:"office",at:[480,134],arrive:[480,422],name:"万事屋"},{to:"park",at:[58,317],arrive:[855,330],name:"公园"},{to:"station",at:[901,317],arrive:[115,330],name:"真选组屯所"},{to:"dojo",at:[688,456],arrive:[475,412],name:"志村道场"},{to:"workshop",at:[337,456],arrive:[474,413],name:"源外工房"},{to:"alley",at:[595,164],arrive:[150,384],name:"商店后巷"}]},
-  park:{name:"河岸公园", theme:"park", start:[800,350], props:[
-    [38,76,280,185,"pond","池塘"],[440,112,130,47,"bench","长椅"],[675,94,125,72,"tree","樱树"],[550,245,38,33,"bin","回收箱"]
-  ], exits:[{to:"street",at:[904,330],arrive:[118,317],name:"商业街"},{to:"quay",at:[275,460],arrive:[230,382],name:"河岸栈桥"}]},
-  station:{name:"真选组屯所",theme:"yard",start:[140,330],props:[
-    [210,62,552,168,"house","真选组屯所"],[730,380,137,60,"bench","布告栏"]
+  street:{name:"商业街", theme:"town", width:1500, height:745, start:[480,200], props:[
+    [65,70,256,152,"shop","松风杂货"],[369,55,218,61,"house","万事屋"],[650,72,241,152,"shop","居酒屋"],[345,227,52,37,"vending","草莓牛奶"],[79,240,85,36,"shelfShop","杂货货架"],[509,256,38,30,"stand","报纸摊"],[414,229,76,37,"bakufu","幕府公告"],[594,254,59,35,"notice","街坊布告"],[835,411,38,33,"bin","回收箱"],[1025,75,279,116,"shop","中央果菜行"],[1115,492,262,94,"house","东口住宅"],[1004,410,84,44,"diner","街角食堂"],[1294,223,59,37,"kiosk","航线牌"],[390,543,110,46,"bench","南街长凳"],[622,577,187,109,"house","旧书店"]
+  ], exits:[{to:"office",at:[480,134],arrive:[480,422],name:"万事屋"},{to:"park",at:[58,317],arrive:[855,330],name:"公园"},{to:"station",at:[901,317],arrive:[115,330],name:"真选组屯所"},{to:"dojo",at:[688,456],arrive:[475,412],name:"志村道场"},{to:"workshop",at:[337,456],arrive:[474,413],name:"源外工房"},{to:"alley",at:[595,164],arrive:[150,384],name:"商店后巷"},{to:"terminal",at:[1336,328],arrive:[105,330],name:"天人邮运站"},{to:"residential",at:[698,704],arrive:[116,334],name:"住宅小巷"},{to:"promenade",at:[1415,565],arrive:[99,338],name:"夜市通道"}]},
+  park:{name:"河岸公园", theme:"park", width:1440, height:745, start:[800,350], props:[
+    [38,76,280,185,"pond","池塘"],[440,112,130,47,"bench","长椅"],[675,94,125,72,"tree","樱树"],[550,245,38,33,"bin","回收箱"],[727,292,28,48,"lamp","河岸路灯"],[462,417,47,36,"planter","花盆"],[1104,68,243,158,"pond","荷塘"],[1195,396,104,52,"bench","望河长椅"],[1216,580,86,45,"kiosk","河边护栏"],[593,574,98,54,"shrineSign","石桥名牌"],[1078,492,83,36,"ferry","河岸摆渡"],[61,604,131,66,"tree","河岸松"]
+  ], exits:[{to:"street",at:[904,330],arrive:[118,317],name:"商业街"},{to:"quay",at:[275,460],arrive:[230,382],name:"河岸栈桥"},{to:"grove",at:[1015,583],arrive:[121,350],name:"河岸散步道"}]},
+  terminal:{name:"天人邮运站",theme:"quay",start:[105,330],props:[
+    [275,90,395,132,"house","邮运仓库"],[310,280,91,34,"spacePost","宇宙快递"],[697,407,98,42,"idolBoard","公演预告"],[542,415,97,38,"ferry","邮运站摆渡"]
+  ],exits:[{to:"street",at:[55,330],arrive:[1280,328],name:"商业街"},{to:"alien",at:[887,337],arrive:[104,335],name:"天人居住区"},{to:"industrial",at:[470,471],arrive:[1134,411],name:"工业区货场"}]},
+  grove:{name:"河岸散步道",theme:"park",start:[121,350],props:[
+    [275,72,337,136,"pond","河湾"],[684,92,102,87,"tree","樱树"],[733,363,102,46,"bench","河堤长椅"]
+  ],exits:[{to:"park",at:[56,350],arrive:[956,583],name:"河岸公园"},{to:"shrine",at:[894,329],arrive:[106,318],name:"河畔神社"},{to:"hideout",at:[417,471],arrive:[436,402],name:"旧船屋"}]},
+  station:{name:"真选组屯所",theme:"yard",width:1430,height:744,start:[140,330],props:[
+    [210,62,552,168,"house","真选组屯所"],[730,380,137,60,"bench","布告栏"],[1014,84,234,134,"house","巡逻换班所"],[1086,387,218,116,"house","旧档案仓"],[1198,299,74,36,"bakufu","辖区路线"],[915,589,108,54,"bench","南墙长凳"],[367,548,227,106,"house","器材库"]
   ],exits:[{to:"street",at:[53,330],arrive:[842,317],name:"商业街"},{to:"watch",at:[805,242],arrive:[476,418],name:"真选组值班室"}]},
   dojo:{name:"志村道场",theme:"dojo",start:[475,412],props:[
     [128,71,136,131,"shelf","练习木刀"],[685,75,141,114,"shelf","道场文书"]
   ],exits:[{to:"street",at:[475,474],arrive:[686,411],name:"商业街"}]},
   workshop:{name:"源外工房",theme:"workshop",start:[474,413],props:[
     [93,75,189,133,"table","修理台"],[664,91,164,109,"parts","零件箱"],[389,68,154,94,"shelf","旧机件"]
-  ],exits:[{to:"street",at:[474,475],arrive:[337,411],name:"商业街"}]},
+  ],exits:[{to:"street",at:[474,475],arrive:[337,411],name:"商业街"},{to:"factory",at:[884,331],arrive:[145,374],name:"JUSTAWAY 工厂"},{to:"industrial",at:[250,449],arrive:[105,333],name:"工业区货场"}]},
+  factory:{name:"JUSTAWAY 工厂",theme:"factory",start:[145,374],props:[
+    [103,72,206,152,"shelf","出货架"],[573,77,243,137,"table","组装线"],[475,306,106,54,"factoryDesk","样品箱"]
+  ],exits:[{to:"workshop",at:[69,372],arrive:[836,327],name:"源外工房"}]},
+  residential:{name:"歌舞伎町住宅小巷",theme:"alley",start:[116,334],props:[
+    [162,75,223,144,"house","长屋"],[468,83,227,150,"house","榻榻米店"],[757,86,132,116,"house","邻里会馆"],
+    [256,342,81,42,"planter","邻居的花盆"],[668,369,107,49,"bench","共用长椅"]],
+    exits:[{to:"street",at:[65,340],arrive:[833,678],name:"商业街"},{to:"promenade",at:[888,338],arrive:[402,423],name:"夜市通道"}]},
+  promenade:{name:"歌舞伎町夜市通道",theme:"night",start:[99,338],props:[
+    [155,70,281,155,"shop","夜间食堂"],[539,81,278,139,"house","小剧场"],[377,263,101,46,"diner","食堂菜单"],
+    [748,365,70,34,"idolBoard","剧场海报"]],
+    exits:[{to:"street",at:[50,337],arrive:[1431,604],name:"商业街"},{to:"residential",at:[397,470],arrive:[833,338],name:"住宅小巷"}]},
+  shrine:{name:"河畔神社",theme:"shrine",start:[106,318],props:[
+    [335,87,245,122,"house","神社拜殿"],[206,224,85,45,"shrineSign","水钵"],[654,324,112,48,"bench","石阶边长椅"],
+    [41,101,103,82,"tree","参道松"],[778,84,114,95,"tree","古树"]],
+    exits:[{to:"grove",at:[54,317],arrive:[834,330],name:"河岸散步道"}]},
+  hideout:{name:"河岸旧船屋",theme:"wood",start:[436,402],props:[
+    [146,91,212,91,"table","旧航线图"],[652,85,130,105,"shelf","空货箱"],[569,294,148,47,"bench","窗下长椅"]],
+    exits:[{to:"grove",at:[436,469],arrive:[404,415],name:"河岸散步道"}]},
+  industrial:{name:"工业区货场",theme:"steel",width:1230,height:665,start:[105,333],props:[
+    [163,71,287,147,"house","空箱仓"],[667,89,360,130,"house","分货仓"],[111,426,184,124,"house","修理棚"],
+    [536,396,124,55,"freight","签收台"],[801,493,167,115,"house","夜班休息室"],[914,284,74,34,"vending","自动售货机"],
+    [1072,264,93,37,"bench","等候椅"]],
+    exits:[{to:"workshop",at:[52,332],arrive:[250,397],name:"源外工房"},{to:"terminal",at:[1173,410],arrive:[467,431],name:"天人邮运站"}]},
+  alien:{name:"天人居住区",theme:"alien",width:1240,height:690,start:[104,335],props:[
+    [188,76,338,156,"house","环轨公寓"],[668,91,325,155,"shop","异星食品铺"],[834,405,255,137,"house","寄养外交处"],
+    [619,275,90,45,"kiosk","住宅航线牌"],[317,454,86,38,"diner","环轨食堂"],[1056,265,96,49,"bench","邮艇等候椅"],
+    [96,523,116,63,"planter","夜光蕨盆"]],
+    exits:[{to:"terminal",at:[53,331],arrive:[823,338],name:"天人邮运站"}]},
   alley:{name:"商店后巷",theme:"alley",start:[150,384],props:[
     [117,78,242,153,"shop","后巷面包房"],[530,62,265,157,"house","旧收货仓"],
     [534,254,87,52,"ledgerClue","收货台账"],[225,291,48,39,"bin","空瓶回收"],
@@ -245,6 +339,11 @@ const PEOPLE = {
   ichika:{name:"一花",map:"workshop",at:[696,318],hair:"#664b3f",coat:"#8c9560",line:"这盆小松是河岸长起来的，摆在屋里别忘了给它晒太阳。"},
   okita:{name:"冲田",map:"station",at:[660,306],hair:"#b0956d",coat:"#594963",
     line:"我在调查失物。准确地说，我在调查是谁把『一瓶』看成『买得越多越好』的。"},
+  sadaharu:{name:"定春",map:"office",at:[275,392],hair:"#fff3df",coat:"#d8e0e0",detail:"dog",line:"汪。"},
+  elizabeth:{name:"伊丽莎白",map:"hideout",at:[508,369],hair:"#fff0d9",coat:"#f1e6bd",line:"纸牌上写着：今天的散步路线不属于机密。"},
+  kondo:{name:"近藤",map:"watch",at:[463,310],hair:"#4a3b35",coat:"#51577a",line:"值班簿请翻，没锁。写的时候没想过会有人认真看。"},
+  hata:{name:"哈塔皇子",map:"alien",at:[973,361],hair:"#c6afd4",coat:"#a66891",detail:"antenna",line:"那块牌写着禁止触摸。写得最大的时候，来摸的人最多。"},
+  courierAlien:{name:"天人快递员",map:"terminal",at:[466,352],hair:"#7bb6a5",coat:"#bb9164",detail:"antenna",line:"地面地址我认识。麻烦您写楼层，刚才有人填了近地轨道。"},
 };
 const PLAYER = {name:"银时",hair:"#e6eef5",coat:"#deeff6",detail:"sash"};
 const GOALS = {
@@ -327,11 +426,12 @@ const PROLOGUE_HINTS = {
 };
 
 
-const EXPANSION_ACTORS = ["otae","gengai","ichika","okita"];
+const EXPANSION_ACTORS = ["otae","gengai","ichika","okita","sadaharu","elizabeth","kondo","hata","courierAlien"];
 const YEAR_DAYS = 360;
 const STOCK_CAPACITY = [6,12];
 const COUNTER_UPGRADE = 180;
 const COLLECTION = {
+  justaway:{name:"JUSTAWAY",place:[601,259],detail:"万事屋从工厂带回的样品。新八暂时拿它压账。"},
   clock:{name:"齿轮挂钟",price:120,place:[877,257],detail:"源外用报废计时器做的挂钟。"},
   bonsai:{name:"河岸小松",price:85,place:[99,260],detail:"一花养在旧陶盆里的小松。"},
   bell:{name:"铜铃零件",place:[746,247],detail:"在工房零件箱里找到的一枚铜铃。"},
@@ -346,11 +446,11 @@ const BOUT_CUES={strike:"对手举刀，准备进攻。",guard:"对手收刀，�
 
 const OPENING_TITLE="万事屋今天也没有倒闭";
 const OPENING_TALK=[
-  ["otose","房租今天到期。我在门口听见你们说有早餐，进来看看现钱是不是也有。"],
-  ["shinpachi","房租一百八十円，抽屉里一百七十五。神乐的早餐预算是负五円。"],
-  ["kagura","那给我两双。我可以先把午饭也订了。"],
-  ["player","先把欠条翻个面，上面那张是真选组的委托。能拿来付房租的纸，我还是第一次见。"],
-  ["shinpachi","松风说蛋黄酱断货了。商店、真选组都可以去问，账本我放在桌上。"],
+  ["sadaharu","呜……汪。"],
+  ["kagura","定春把冰箱守了一早上。我怀疑它比我更相信里面有早饭。"],
+  ["shinpachi","里面只有一张欠条。别再把它塞回冷藏了。"],
+  ["otose","我出六十五円跑腿费。先买牛奶，房租那张纸不用替我保鲜。"],
+  ["player","那我先把欠条从早餐名单上划掉。"],
 ];
 const DISTRICT_PROPS={
   rentNote:{name:"房租欠条",text:"房租 180 円。旁边压着真选组的委托单。一瓶现货，报酬 150 円。新八又补了一句：限实际能打开的瓶子。"},
@@ -394,6 +494,171 @@ const CHARACTER_NOTES={
   hasegawa:"拿小事自嘲，收到实在的信任时会认真回应。",
   vendor:"算货和欠账，愿意为能送来实货的人留一点余地。",
   gengai:"读实物和编号，对没有实物的保证不感兴趣。"
+};
+
+
+const FEATURES={
+  bag:"背包",map:"地图",phone:"手机",log:"工作日志",street:"街头异动",parallel:"并行委托",
+  relations:"街坊关系",news:"江户日报",factions:"街区势力",business:"万事屋经营",
+  foreshadow:"旧物线索",memory:"人物回忆",story:"故事簿",chapters:"独立篇章"
+};
+const DAILY_PROPS={
+  fridge:{name:"冰箱",icon:"fridge",lines:["冷气冲了出来。里面有一张写着『明天再买』的昨天的纸条。","冰箱门响了一声，神乐从另一边扭头。"]},
+  sofa:{name:"旧沙发",icon:"sofa",lines:["坐垫慢慢陷下去，又慢慢恢复了原状。"]},
+  tv:{name:"电视",icon:"tv",lines:["气象员预测今天有阵雨，镜头外有人问能不能先解释昨天。","屏幕只剩雪花。银时试着换台，雪下得更大了。"]},
+  manga:{name:"旧漫画",icon:"book",lines:["这一本停在「下回完结」。有人在封底写了十三个「下回」。"]},
+  window:{name:"窗户",icon:"window",lines:["街上有人抬着一块招牌跑。招牌上写着『慢工出细活』。"]},
+  planter:{name:"花盆",icon:"plant",lines:["盆里冒了一片新叶，旁边插着『本周暂缓长高』。"]},
+  lamp:{name:"河岸路灯",icon:"lamp",lines:["灯罩叮了一声。一只小飞虫飞了出来。"]},
+  stand:{name:"报纸摊",icon:"book",lines:["最上面一份报纸被风吹起一角。新一期已经可以查看。"]},
+  shelfShop:{name:"松风杂货货架",icon:"shelf",lines:["标签被擦得很干净。最宽的一格原本放蛋黄酱。"]}
+};
+
+
+const DISTRICTS73=[
+  {id:"homes",name:"歌舞伎町住宅区",rooms:["office","residential"],at:[372,235],quiet:true},
+  {id:"night",name:"歌舞伎町娱乐区",rooms:["alley","roof","promenade"],at:[331,120]},
+  {id:"center",name:"中央商业区",rooms:["street"],at:[515,250]},
+  {id:"river",name:"公园与河岸",rooms:["park","quay","grove","shrine","hideout"],at:[170,268],quiet:true},
+  {id:"police",name:"真选组辖区",rooms:["station","watch"],at:[671,176]},
+  {id:"shimura",name:"志村家住宅区",rooms:["dojo"],at:[298,370],quiet:true},
+  {id:"yagyu",name:"柳生家区域",rooms:[],at:[127,100]},
+  {id:"industry",name:"工业区",rooms:["industrial","factory"],at:[663,375]},
+  {id:"tech",name:"科技区",rooms:["workshop"],at:[480,397]},
+  {id:"alien",name:"天人居住区",rooms:["alien"],at:[816,331]},
+  {id:"bakufu",name:"幕府行政区",rooms:[],at:[682,74]},
+  {id:"port",name:"宇宙港",rooms:["terminal"],at:[825,125]},
+  {id:"yoshiwara",name:"吉原",rooms:[],at:[449,73]},
+  {id:"outskirts",name:"郊外",rooms:[],at:[117,392]},
+  {id:"unknown",name:"秘密区域",rooms:[],at:[870,450]}
+];
+const QUIET_MAPS73=["grove","shrine","residential","roof","hideout"];
+const REGION_BY_MAP73=Object.fromEntries(DISTRICTS73.flatMap(d=>d.rooms.map(m=>[m,d])));
+const DISTRICT_LINKS73=[["homes","center"],["homes","night"],["night","center"],["center","river"],["center","police"],["center","shimura"],["center","tech"],["center","port"],["tech","industry"],["industry","port"],["port","alien"]];
+const SHUTTLE73={park:{to:"terminal",arrive:[553,416]},terminal:{to:"park",arrive:[1126,508]}};
+const LOCAL_SIGHTS73={
+  ferry:"公共摆渡每次 12 円。往返河岸和邮运站。",
+  kiosk:"望出去能看见飞船转弯，光线还没落到路面。",
+  shrineSign:"水钵每天会换水。石阶晒热之前，先坐一会儿。",
+  diner:"今天有热茶。靠窗的座位能看到邮艇着陆。",
+  freight:"每只货箱都有签收人。空箱送回北面的收货台。"
+};
+
+
+// Form assets have separate silhouettes and anchors. A reservation is not a sprite.
+const ACTOR_FORM_TEMPLATES={
+  humanoid:{footprint:null,anchor:[0,0]},
+  broadHumanoid:{footprint:[42,15,0],anchor:[0,12],reserved:true},
+  quadruped:{footprint:[48,20,-9],anchor:[0,16]},
+  creature:{footprint:null,anchor:[5,8]},
+  machine:{footprint:[21,9,0],anchor:[0,8],reserved:true},
+  amantoRoyal:{footprint:null,anchor:[0,8]},
+};
+const ACTOR_FORMS={sadaharu:"quadruped",elizabeth:"creature",hata:"amantoRoyal"};
+const actorForm=id=>ACTOR_FORM_TEMPLATES[ACTOR_FORMS[id]??"humanoid"];
+
+
+// Scene cards can be enabled when the licensed/original asset set is ready.
+const PLANNED_OPENING=[
+  {shot:"edo",seconds:3.5,layers:["edo-sky","edo-roofs","edo-gate"],sound:"mandolin-morning"},
+  {shot:"arrival",seconds:3.5,layers:["arrival-cloud","arrival-hull","arrival-street"],sound:"air-pressure"},
+  {shot:"joui",seconds:3,layers:["joui-ridge","joui-fore","joui-smoke"],sound:"low-drum"},
+  {shot:"edict",seconds:2.6,layers:["edict-lane","edict-paper","edict-shadows"],sound:"paper-seal"},
+  {shot:"junction",seconds:3.3,layers:["junction-skyline","junction-tram","junction-shop"],sound:"street-bed"},
+  {shot:"work",seconds:2.8,layers:["work-register","work-hands","work-swordcase"],sound:"room-tone"},
+  {shot:"yorozuya",seconds:3.1,layers:["office-window","office-room","office-cast"],sound:"door-slide"},
+  {shot:"receipt",seconds:2.5,layers:["office-room","receipt-tray","receipt-insert"],sound:"silence"},
+  {shot:"title",seconds:2.2,layers:["title-paper","title-lettering"],sound:"title-sting"}
+];
+// Map IDs to preloaded original/cleared image objects. No placeholder is selected.
+function approvedOpening(assets={}){
+  if(!PLANNED_OPENING.every(s=>s.layers.every(id=>assets[id])))return null;
+  return PLANNED_OPENING.map(s=>({...s,scene:"approved",layers:s.layers.map(id=>assets[id])}));
+}
+
+
+const EPISODE_TITLE="越是写着禁止触摸的东西，就越容易被人摸";
+const OPENING_CUT=[
+  {seconds:3.7,scene:"old",caption:"江户。刀曾经决定一个人如何走进城门。",pan:[-32,14],zoom:[1,1.12]},
+  {seconds:4,scene:"arrival",caption:"直到天人从云上下来。城门还在，头顶多了一条航路。",pan:[40,-24],zoom:[1,1.15]},
+  {seconds:3.7,scene:"war",caption:"攘夷战争过去了。幕府发下废刀令，许多武士第一次得靠别的本事吃饭。",pan:[18,-23],zoom:[1.12,1.22],shake:3},
+  {seconds:3.8,scene:"future",caption:"江户学会了两件事：给飞船让道，和给门口的账单盖章。",pan:[-35,23],zoom:[1.14,1]},
+  {seconds:2.1,scene:"counter",speaker:"新八",caption:"银桑，今天开张。抽屉里还差五円才够房租。",portrait:"shinpachi",silence:true},
+  {seconds:1.65,scene:"counter",speaker:"银时",caption:"那先把写房租的那一面翻过去。",portrait:"player",pose:"flat"},
+  {seconds:.85,scene:"counter",portrait:"kagura",pose:"shock",freeze:true,silence:true},
+  {seconds:2.3,scene:"op",caption:"万事屋　·　新八记账，神乐护食，银时接活。",portrait:"player",accent:"#ecbd6b",speed:true},
+  {seconds:2.25,scene:"op",caption:"真选组　·　有人在巡逻，有人在检查规定的小字。",portrait:"okita",accent:"#e27069",speed:true},
+  {seconds:2.25,scene:"op",caption:"桂与天人　·　一个在找运输路线，一个嫌江户限高。",portrait:"katsura",accent:"#87b7ad",speed:true},
+  {seconds:2.1,scene:"war",caption:"有些事，武士还是会站出来。",pan:[-40,14],zoom:[1.14,1.28],shake:2},
+  {seconds:2.6,scene:"logo",caption:"同人平行江户 · 万事屋物语",card:"银魂　万事屋物语",speed:true}
+];
+const PET_INTRO_CUT=[
+  {seconds:2.1,scene:"future",caption:"外交部的收据上写着『安静、温顺、禁止触摸』。后两项用的是同一种墨水。",pan:[-20,15]},
+  {seconds:2.2,scene:"counter",speaker:"哈塔皇子",caption:"它会模仿第一个对它有礼貌的人。请你们替我证明地球人会打招呼。",portrait:"hata"},
+  {seconds:1.3,scene:"counter",speaker:"神乐",caption:"那先别让它遇见欠房租的那个。",portrait:"kagura",pose:"flat",silence:true},
+  {seconds:2.5,scene:"logo",card:EPISODE_TITLE,caption:"第一话",speed:true}
+];
+function endingCut(outcome){
+  const line=PET_ENDINGS[outcome];
+  return [
+    {seconds:2.4,scene:"future",speaker:"江户晚间快递",caption:line},
+    {seconds:.75,scene:"counter",portrait:"hata",pose:"shock",silence:true,freeze:true},
+    {seconds:2.2,scene:"logo",card:"第一话　完",caption:"下回预告　有一批没有写用途的 JUSTAWAY 出了货。"}
+  ];
+}
+const PET_REACTIONS={
+  kagura:{pose:"hop",line:"它学着神乐把醋昆布往身后藏。神乐把自己的那片又掰了一半。"},
+  sadaharu:{pose:"wag",line:"回声兽学会摇尾巴，定春一时没忍住，把它当镜子绕了两圈。"},
+  hijikata:{pose:"salute",line:"它敬了一个标准的礼，然后对蛋黄酱也敬了一个。土方没纠正第二次。"},
+  shinpachi:{pose:"paper",line:"它模仿新八推眼镜，找不到鼻梁，于是拿起了整张登记表。"},
+  hasegawa:{pose:"paper",line:"它抱着空纸箱坐到长谷川旁边。长谷川把写着‘招人’的那一面翻给它看。"},
+  gengai:{pose:"flash",line:"它模仿测试灯亮了三次。源外关掉电源，第四下还是亮了。"},
+  katsura:{pose:"salute",line:"它把每一句暗号都学会了。桂临时宣布，真正的暗号是保持安静。"}
+};
+const PET_ENDINGS={
+  care:"回声兽回到皇子身边，把自己的晚餐推给了定春。皇子忙着盖章，忘了去领刻着‘最温顺’的牌。",
+  duty:"回声兽回去先敬了礼。外交员敬礼，巡逻队敬礼，只有土方坚持那瓶酱可以免礼。",
+  work:"回声兽把纸箱当成了柜台。长谷川借它摆了个摊，只收货款，不收一个最会模仿的店员。",
+  calm:"回声兽安静地回到寄存箱里。皇子说照料得不错，然后签了一张‘禁止夸奖’的补充单。"
+};
+const EDO_DETAILS={
+  spacePost:{name:"宇宙快递站",text:"月面次日达。江户本地因飞船让行，预计三到五个工作日。"},
+  bakufu:{name:"幕府电子布告",text:"区内禁止停靠母舰。请把危险生物报给真选组，把填不完的申请表报给下一班。"},
+  idolBoard:{name:"寺门通公演预告",text:"售票窗口右转。亲卫队的临时开会地点在原窗口，请两队先确定是不是同一个队。"},
+  factoryDesk:{name:"JUSTAWAY 样品箱",text:"订单用途栏有三份答案：镇纸、货物标签和‘请不要告诉经理’。"}
+};
+
+
+// Responses are keyed by shared reaction tag and escalation level.
+const PERSONALITIES={
+  player:{traits:"懒散、护短",voice:"以避重就轻化解尴尬",likes:"草莓牛奶",dislikes:"账单",comic:"认真把小事讲成大道理",habit:"把麻烦先塞到抽屉里",ties:{shinpachi:"把账交给他",kagura:"会让出最后一口"},serious:"街坊有难时先帮忙",
+    replies:{idle:["难得没人催。再站一会儿，可能连时间都不催了。"]}},
+  shinpachi:{traits:"严谨、热心",voice:"短句纠错",likes:"清楚的账目",dislikes:"含糊其辞",comic:"数字拆穿夸张",habit:"随手记账",ties:{player:"劝他办正事",kagura:"记得替她留早餐"},serious:"有人受惊时先疏散",
+    replies:{talk:["刚那句我记下了，连标点都没变。","你是在查账，还是在核对我会不会换行？"],buy:["记完账才算买完。","两盒可以，第三盒拿什么装房租？"],rattle:["那个声音我认识，是修理费。","请别再给支出栏加项目。"],follow:["路口在前面。算了，我跟着走。"],travel:["同一个门进了三次。你是在找东西还是练开门？"]}},
+  kagura:{traits:"直率、好奇",voice:"用吃的打比方",likes:"牛奶、热饭",dislikes:"空头饭票",comic:"把大话换算成份量",habit:"闻到食物就回头",ties:{okita:"不让他占嘴上便宜",sadaharu:"护着它"},serious:"愿意把食物让给需要的人",
+    replies:{talk:["你是打算拿同一句话跟我换两顿饭吗？","再问我一遍，答案就要加饭。"],buy:["冷的给我。常温的也给我。","两盒是两盒，别把我的那盒也记成公款。"],rattle:["我以为你发现了隐藏零食。","吵得像开饭了，结果没得吃。"],travel:["再绕一圈可以。记得最后停在小吃摊。"],follow:["先看看那边，再决定要不要回家吃饭。"]}},
+  sadaharu:{traits:"亲人、贪玩",voice:"鼻音和吠声",likes:"抚摸",dislikes:"刺耳声",comic:"用动作回答",'habit':"蹭门框",ties:{kagura:"最爱跟着她"},serious:"有人跌倒时停下玩闹",replies:{talk:["汪？","呜……汪。"],pet:["定春把头往手心里顶。","定春转了个圈，又把同一边递过来。"],rattle:["定春耳朵一竖。"]}},
+  otose:{traits:"务实、照顾街坊",voice:"直接留余地",likes:"按时交租",dislikes:"白条",comic:"一眼看穿借口",habit:"盯着抽屉而非承诺",ties:{player:"给时间也催房租"},serious:"真遇上难处时暂停催账",replies:{talk:["听清了。房租还是那个数。","再说一遍也不用付话费，房租照付。"],rattle:["这次我记的是动静，下次就得记账了。"]}},
+  katsura:{traits:"一本正经、讲义气",voice:"用办大事的口吻讲小事",likes:"正规货单",dislikes:"名字写错",comic:"把日常当行动代号",habit:"检查退路",ties:{elizabeth:"信任它带来的消息"},serious:"同行者有麻烦先让对方离开",replies:{talk:["确认收到。同一句口令不必连续使用。","这段话说第三次就该算公开情报了。"],follow:["如果你在尾随我，请走前面，后面风大。"]}},
+  elizabeth:{traits:"安静、细心",voice:"用纸牌回答",likes:"清楚的指示",dislikes:"抢话",comic:"纸牌的措辞过于正式",habit:"整理字牌",ties:{katsura:"总能找到他"},serious:"危急时先指路",replies:{talk:["牌子翻过来，上面写着「已阅」。","牌子又翻回来。背面也写着「已阅」。"]}},
+  hijikata:{traits:"严肃、守规矩",voice:"按条目说话",likes:"蛋黄酱",dislikes:"钻条款",comic:"认真对付荒唐规则",habit:"确认原件",ties:{okita:"先看小字再签名"},serious:"先保护居民",replies:{talk:["同一份说明我只签一次。","把新问题写到下一张纸上。"],rattle:["后退一步，别站在货架下面。","记录已写了，请把老板叫来。"]}},
+  okita:{traits:"机敏、爱试探",voice:"冷静反问",likes:"看人解释",dislikes:"被当场对证",comic:"把规定解释到最荒唐处",habit:"等对手说完",ties:{hijikata:"专找他省掉的小字"},serious:"危险出现时收起玩笑",replies:{talk:["我在等你把这句话问完。","再问一次，就该轮到我做笔录了。"],rattle:["好消息，货架没有报案。坏消息，我听见了。"]}},
+  kondo:{traits:"诚恳、笨拙",voice:"先说原则再看现场",likes:"守约",dislikes:"街坊受欺负",comic:"过度认真地树立榜样",habit:"先问有没有人受伤",ties:{hijikata:"信任他处理现场"},serious:"现场安全优先",replies:{talk:["我听到了。罚单只会开一张。","如果你有新情况，我把笔再拿出来。"],rattle:["各位站远一点，让老板先检查架子。"]}},
+  hasegawa:{traits:"有些窘迫、可靠",voice:"自嘲后回到正事",likes:"正式签收",dislikes:"空头工作",comic:"给小挫折一个隆重的名字",habit:"把简历折好",ties:{player:"记得给过工作机会的人"},serious:"承诺的货物一定送到",replies:{talk:["简历可以再给你一张。工作消息那张还在等。","我倒有空听第三遍。希望不是全天都这么空。"],follow:["你是要给我工作吗？那我应该走你旁边。"]}},
+  vendor:{traits:"精明、护着摊位",voice:"讲件数和实价",likes:"现货",dislikes:"损坏商品",comic:"把道理换算成价签",habit:"盯货架",ties:{hasegawa:"信任他的签收"},serious:"有危险先把客人请开",replies:{rattle:["架子有点晃。","我看见了。请离货架一步。","再摇一次就要算修理费了。","架子坏了，先把地上的东西捡开。"],talk:["价格写在架子上。空的那格也一样。","要是同一句话算排队，你现在排第三回了。"],buy:["拿好，零钱别落在柜台上。"]}}
+};
+const FEEDBACK_RULES={
+  talk:{tag:"talk",tone:"soft",repeatAt:3,window:25,cooldown:7},
+  buy:{tag:"buy",tone:"coin",repeatAt:2,window:28,cooldown:6},
+  vending:{tag:"buy",tone:"coin",repeatAt:2,window:28,cooldown:6},
+  rattleShelf:{tag:"rattle",tone:"tap",repeatAt:1,window:25,cooldown:0},
+  pet:{tag:"pet",tone:"soft",repeatAt:1,window:30,cooldown:4},
+  travel:{tag:"travel",tone:"step",repeatAt:3,window:25,cooldown:8},
+  inspectDaily:{tag:"look",tone:"tap",repeatAt:2,window:22,cooldown:6},
+  gift:{tag:"gift",tone:"reward"}, deliverCustom:{tag:"gift",tone:"reward"},
+  checkout:{tag:"gift",tone:"coin"}, sell:{tag:"buy",tone:"coin"},
+  use:{tag:"eat",tone:"soft"}, rest:{tag:"rest",tone:"soft"},
+  default:{tag:"action",tone:"tap"}
 };
 
 
@@ -454,9 +719,10 @@ registerBundledExtension({type:"minigame",handler:"signal-circuit",api:1,create:
 
 
 
+
 function mapBlocked(map,x,y){
-  return !map||!Number.isFinite(x)||!Number.isFinite(y)||x<22||x>WIDTH-22||y<34||y>HEIGHT-18||
-    map.props.some(([a,b,w,h,type])=>!["notice","rentNote","vending","bin","ledgerClue","dockClue","warrant","laundry"].includes(type)&&x>a-13&&x<a+w+13&&y>b-10&&y<b+h+12);
+  return !map||!Number.isFinite(x)||!Number.isFinite(y)||x<22||x>(map.width??WIDTH)-22||y<34||y>(map.height??HEIGHT)-18||
+    map.props.some(([a,b,w,h,type])=>!Object.hasOwn(DAILY_PROPS,type)&&!Object.hasOwn(EDO_DETAILS,type)&&!Object.hasOwn(LOCAL_SIGHTS73,type)&&!["notice","rentNote","vending","bin","ledgerClue","dockClue","warrant","laundry"].includes(type)&&x>a-13&&x<a+w+13&&y>b-10&&y<b+h+12);
 }
 
 function packMapDefinitions(pack){
@@ -634,7 +900,7 @@ function validateContentPack(input){
       creatorAssert(npcIds.has(g.npc),"委托 "+q.id+" 的目标 NPC 不在同一内容包。");
       goal={type:g.type,npc:g.npc};
       if(g.type==="deliver"){
-        creatorAssert(creatorRef(ITEMS,g.item)&&creatorInt(g.quantity,1,10),"交付目标的物品无效，数量应为 1 到 10。");
+        creatorAssert(creatorRef(ITEMS,g.item)&&!ITEMS[g.item].tags.includes("live")&&creatorInt(g.quantity,1,10),"交付目标的物品无效，数量应为 1 到 10。");
         goal={...goal,item:g.item,quantity:g.quantity};
       }
     }
@@ -828,6 +1094,8 @@ function creatorAction(w,action,adjacent){
 
 
 const newsKinds={
+  episodeAfter:["街坊消息","外交处更新回声兽寄养须知。"],
+  shopDamage:["街头速报","商业街杂货架倒塌，巡逻队到场。"] ,
   crisisShortage:["商业版","松风杂货暂停蛋黄酱销售，旧预约单流入街头。"],
   crisisMarket:["街头速报","空瓶券涨价，街坊排队询问兑货。"],
   crisisFollowup:["商业版","商业街实行空瓶押金，实瓶按只论价。"],
@@ -883,10 +1151,12 @@ function stepStreet(w){
     clearStreet(w,s.active.id);
     streetLog(w,"streetClear","附近居民恢复了通道。");
   }
+  const early=w.experience?.fresh&&w.minute-w.experience.start<105;
+  const congested=w.experience?.stage==="market"||w.discovery.damage.broken;
   const hour=w.minute%1440;
-  if(!s.active&&w.minute>=s.next&&hour>=480&&hour<1140){
+  if(!early&&!congested&&!s.active&&w.minute>=s.next&&hour>=480&&hour<1140){
     const roll=randomStreet(w);
-    s.next=w.minute+60;
+    s.next=w.minute+(w.experience.fresh?100:60);
     if(roll<.5){
       const id=roll<.25?"cart":"queue";
       s.active={id,until:w.minute+STREET_EVENTS[id].duration};
@@ -914,7 +1184,7 @@ function dailyArticles(w,day){
   for(const entry of w.history){
     if(Math.floor(entry.minute/1440)+1!==day)continue;
     const event=entry.kind.startsWith("street:")?STREET_EVENTS[entry.kind.slice(7)]:null;
-    const report=entry.kind==="crisisSettled"?["商业版",entry.text]:event?["街头速报",event.headline]:newsKinds[entry.kind];
+    const report=["crisisSettled","episodeEnd"].includes(entry.kind)?["商业版",entry.text]:event?["街头速报",event.headline]:newsKinds[entry.kind];
     if(Array.isArray(report))published.set(report[1],{section:report[0],text:report[1],minute:entry.minute});
   }
   return [...published.values()].sort((a,b)=>b.minute-a.minute);
@@ -1020,7 +1290,7 @@ function expansionAction(w,action,adjacent){
       counter.open=!counter.open;
       return done(kind,counter.open?"寄售柜开始营业。":"寄售柜暂停营业。");
     case "counterStock":{
-      if(!atDesk||!Object.hasOwn(ITEMS,item))return fail("请到寄售柜旁选择商品。");
+      if(!atDesk||!Object.hasOwn(ITEMS,item)||!ITEMS[item].tags.includes("trade"))return fail("请到寄售柜旁选择商品。");
       const inStock=counter.stock[item]??0;
       if(id==="take"){
         if(!inStock)return fail("柜里没有这件商品。");
@@ -1138,6 +1408,7 @@ function annualHistory(w){
 
 
 
+
 const stock7=(w,id,item)=>w.holdings[id]?.[item]??0;
 const warmCast=["shinpachi","kagura"];
 const stageLog=(w,text,kind="experience")=>w.history.push({minute:w.minute,actor:"player",kind,text});
@@ -1149,6 +1420,7 @@ function initExperience(w,fresh=false){
     w.holdings.okita={mayo:2};
     w.holdings.gengai={mayo:2};
     w.money.player=175;
+    w.money.otose=65;
     w.money.vendor=1200;
     w.holdings.vendor.mayo=0;
   }
@@ -1182,7 +1454,7 @@ function move7(w,dispatch,id,map,at){
 function stepExperience(w,dispatch){
   const e=w.experience, elapsed=w.minute-e.start;
   if(e.fresh&&elapsed>=26)move7(w,dispatch,"otose","street",PEOPLE.otose.at);
-  if(e.stage==="shortage"&&(elapsed>=35||Object.keys(e.clues).length)){
+  if(e.stage==="shortage"&&(Object.keys(e.clues).length||(elapsed>=35&&(w.player.map!=="office"||w.discovery.errand==="done")))){
     stage7(w,"market","冲田把空瓶券挂上价牌。商店短缺被传成无限量采购，附近开始排队。","crisisMarket");
   }
   if(e.stage==="market"){
@@ -1278,16 +1550,17 @@ function followParty(w,blocked,travel=false){
   });
 }
 function observeExperience(w){
+  if(QUIET_MAPS73.includes(w.player.map))return;
   const e=w.experience,existing=e.scene?w.minute-e.scene.start:Infinity;
   if(existing<18)return;
   const distance7=(a,b)=>Math.hypot(a.at[0]-b.at[0],a.at[1]-b.at[1]);
   const candidates=SCENE_TALKS.filter(rule=>{
     const [a,b]=rule.pair.map(id=>locate7(w,id));
-    if(a.map!==w.player.map||b.map!==w.player.map||distance7(a,b)>180||Math.min(distance7(a,w.player),distance7(b,w.player))>125)return false;
+    if(a.map!==w.player.map||b.map!==w.player.map||distance7(a,b)>145||Math.min(distance7(a,w.player),distance7(b,w.player))>100)return false;
     if(rule.id==="rent"&&(w.goals.rent?.status==="done"||w.minute-e.start<28))return false;
     if(rule.id==="police"&&e.stage==="shortage")return false;
     if(rule.id==="courier"&&w.simulation.contracts.delivery?.stage!=="done")return false;
-    return !Object.hasOwn(e.seen,rule.id)||w.minute-e.seen[rule.id]>=135;
+    return !Object.hasOwn(e.seen,rule.id)||w.minute-e.seen[rule.id]>=180;
   });
   const rule=candidates.find(r=>!Object.hasOwn(e.seen,r.id))??candidates[0];
   if(!rule)return;
@@ -1306,7 +1579,7 @@ function moveConversation(w,blocked){
 function currentExperienceLine(w){
   const e=w.experience,elapsed=w.minute-e.start;
   if(e.fresh&&w.player.map==="office"&&elapsed<20){
-    const line=OPENING_TALK[Math.floor(elapsed/4)];
+    const line=OPENING_TALK[Math.max(w.discovery.intro,Math.floor(elapsed/4))];
     if(line)return line;
   }
   const s=e.scene;
@@ -1317,9 +1590,9 @@ function currentExperienceLine(w){
 }
 function contextualLine(w,id){
   const e=w.experience;
-  if(id==="shinpachi"&&e.fresh&&w.minute-e.start<30)return "这笔账差五円才够房租。我把真选组的条子夹在账本里了。接不接由你，我先让神乐别把欠条当饼。";
-  if(id==="otose"&&e.fresh&&w.actors.otose.map==="office")return "我收房租，也给人时间。先去办能拿到现钱的事。等我回酒馆，欠条照样有效。";
-  if(id==="kagura"&&e.fresh&&w.minute-e.start<30)return "早餐随时能吃，钱可不是随时能挣的。要去街上就带我去，我知道哪台机器卖草莓牛奶。";
+  if(id==="shinpachi"&&e.fresh&&w.minute-e.start<30)return "神乐还没吃早饭。街口有草莓牛奶，买一盒回来？登势说钱从跑腿费里出。";
+  if(id==="otose"&&e.fresh&&w.actors.otose.map==="office")return "早饭别欠着。房租的账等我回酒馆再算。";
+  if(id==="kagura"&&e.fresh&&w.minute-e.start<30)return "带我上街也成。走快点，牛奶在变热。";
   if(id==="vendor"&&e.stage==="shortage")return "货架空了。后巷还留着收货台账。价牌是冲田写的，缺货两个字倒是我亲手写的。";
   if(id==="vendor"&&e.stage==="market")return "冲田拿着空瓶券站我门口。想买真货的人排一列，想等涨价的人排另一列，两列都在挡我卖面包。";
   if(id==="hijikata"&&e.stage==="market")return "我让人买一瓶下饭。现在有三个摊在问我准备什么时候托底。你找到真货或原始单据，拿给我看。";
@@ -1328,6 +1601,480 @@ function contextualLine(w,id){
   if(id==="hasegawa"&&e.stage==="market")return "有人想让我按空箱收运费。我说不行。就算失业，也得有东西可搬。";
   if(id==="okita")return e.stage==="market"?"一张券兑一只空瓶。我们拥有非常好的预期，最大的风险是副长看到小字。":"这几张退券手续还得副长签字。他说签之前要先吃饭。";
   return null;
+}
+
+
+
+const unlockAll=()=>Object.fromEntries(Object.keys(FEATURES).map(id=>[id,true]));
+function initDiscovery(w,legacy=false){
+  if(w.discovery)return;
+  w.discovery={guide:!legacy,known:legacy?unlockAll():{},intro:legacy?5:0,errand:legacy?"none":"suggested",
+    stats:{},dialogue:[],drops:[],nextDrop:1,damage:{hits:0,at:0,broken:false,dropped:null,patrol:false},goal:0,moved:legacy};
+}
+const discoveryHas=(o,k)=>Object.hasOwn(o,k);
+function discover(w,...ids){
+  for(const id of ids)if(discoveryHas(FEATURES,id))w.discovery.known[id]=true;
+}
+function progressDiscovery(w,kind,id,item){
+  const d=w.discovery;
+  if(kind==="talk"){
+    if(id==="shinpachi"){if(d.errand==="suggested")discover(w,"log");}
+    if(id==="vendor")discover(w,"bag");
+    if(id==="kagura"||id==="sadaharu"||id==="hasegawa")discover(w,"relations");
+    if(["katsura","elizabeth","hijikata","okita","kondo"].includes(id))discover(w,"factions");
+  }
+  if(kind==="travel"){
+    discover(w,"map");
+    if(!["office","street"].includes(id)||d.errand==="done")discover(w,"phone");
+  }
+  if(["buy","buyReserve","vending","use","gift","checkout","takeDropped","dropItem","pickupItem","deliverCustom"].includes(kind))discover(w,"bag");
+  if(kind==="accept")discover(w,"log");
+  if(["petContract","returnPet","factorySample","displayJustaway"].includes(kind))discover(w,"story");
+  if(kind==="readMemory")discover(w,"memory","story");
+  if(kind==="inspectDistrict"&&["ledgerClue","dockClue","warrant"].includes(id))discover(w,"foreshadow","story");
+  if(kind==="streetClear"||kind==="observeStreet")discover(w,"street","phone","news");
+  if(kind==="inspectDaily"&&id==="stand")discover(w,"news");
+  if(kind==="counterToggle"||kind==="counterStock")discover(w,"business");
+  if(kind==="buy"&&item==="milk"&&d.errand==="active")discover(w,"bag");
+  if((d.errand==="active"&&Object.values(w.goals).some(g=>g.status==="active"))||
+    (w.simulation.contracts.delivery?.stage==="open"&&d.known.log))discover(w,"parallel");
+}
+function maintainDiscovery(w){
+  if(visibleTownEvent(w)?.id==="street")progressDiscovery(w,"observeStreet");
+  if(Object.values(w.story.chapters).some(c=>c.stage==="open"))discover(w,"chapters","story");
+}
+function suggestedGoal(w){
+  const d=w.discovery;
+  if(!d.guide)return "";
+  const options=[];
+  if(!d.moved)options.push("先走两步。靠近东西就能交互。");
+  else if(d.errand==="suggested")options.push(w.player.map==="office"?"看看新八在做什么。":"可以回万事屋找新八，也可以先逛逛。");
+  else if(d.errand==="active")options.push(w.holdings.player?.milk?"把牛奶给神乐。":"到松风杂货或售货机买一盒草莓牛奶。");
+  if(d.errand==="done"&&w.experience.stage==="shortage")options.push("松风说蛋黄酱缺货，路过时可以问问。");
+  if(d.known.street&&visibleTownEvent(w)?.id==="street")options.push("去商业街看看人群在忙什么。");
+  if(d.known.foreshadow&&w.experience.stage==="market")options.push("把找到的原件带给源外。");
+  if(!options.length)options.push(w.player.map==="park"?"沿河走走，看看栈桥。":"去河岸公园走走。");
+  return options[d.goal%options.length];
+}
+function recordSpoken(w,speaker,line){
+  if(!line)return;
+  const list=w.discovery.dialogue;
+  if(list.at(-1)?.line===line&&list.at(-1)?.speaker===speaker)return;
+  list.push({speaker,line:line.slice(0,360)});
+  if(list.length>28)list.shift();
+}
+function recordFeedback(w,action,result,near){
+  const id=typeof action.id==="string"?action.id:"";
+  const rule=discoveryHas(FEEDBACK_RULES,action.kind)?FEEDBACK_RULES[action.kind]:FEEDBACK_RULES.default;
+  if(!result.ok)return {tone:"fail",text:result.text??"现在做不了。",speaker:null};
+  const stats=w.discovery.stats;
+  const k=rule.tag+"/"+id.slice(0,72);
+  let count=1;
+  let timing;
+  if(rule.repeatAt){
+    timing=stats[k]??(!discoveryHas(stats,k)&&Object.keys(stats).length<120?(stats[k]={count:0,at:w.minute,spoken:-99}):null);
+    if(timing){
+      count=timing.count=w.minute-timing.at>(rule.window??25)?1:Math.min(30,timing.count+1);
+      timing.at=w.minute;
+    }
+  }
+  if(action.kind==="rattleShelf")count=w.discovery.damage.hits;
+  const severity=(action.kind==="rattleShelf"&&w.discovery.damage.broken)?3:Math.max(0,count-1);
+  const candidates=action.kind==="rattleShelf"?["vendor",...(w.discovery.known.factions?["hijikata","okita"]:[])]:
+    action.kind==="pet"?["sadaharu"]:[id,...w.experience.team];
+  let speaker=null,line="";
+  if(rule.repeatAt&&count>=rule.repeatAt&&(!timing||w.minute-timing.spoken>=rule.cooldown)){
+    speaker=candidates.find(p=>discoveryHas(PERSONALITIES,p)&&PERSONALITIES[p].replies[rule.tag]&&near("talk",p))??null;
+    if(speaker){
+      const lines=PERSONALITIES[speaker].replies[rule.tag];
+      const index=action.kind==="rattleShelf"?severity:count-rule.repeatAt;
+      line=lines[Math.min(lines.length-1,index)];
+      if(timing)timing.spoken=w.minute;
+      recordSpoken(w,speaker,line);
+    }
+  }
+  return {tone:severity>=3&&action.kind==="rattleShelf"?"break":rule.tone,text:line||result.text||"已完成。",speaker};
+}
+
+function discoveryLog(w,text,kind="discovery"){
+  w.history.push({minute:w.minute,actor:"player",kind,text});
+}
+function discoveryAction(w,{kind,id},near){
+  const d=w.discovery,damage=d.damage;
+  const ok=text=>({ok:true,text});
+  const no=text=>({ok:false,text});
+  if(kind==="advanceIntro"){d.intro=Math.min(5,d.intro+1);return ok("下一句");}
+  if(kind==="skipGuide"){
+    d.guide=false;d.intro=5;Object.assign(d.known,unlockAll());
+    return ok("可以自由行动。");
+  }
+  if(kind==="toggleGuide"){d.guide=!d.guide;return ok(d.guide?"已显示建议。":"已隐藏建议。");}
+  if(kind==="nextGoal"){d.goal=(d.goal+1)%100;return ok("已切换建议。");}
+  if(kind==="firstErrand"){
+    if(d.errand!=="suggested"||!near("talk","shinpachi"))return no("先和新八聊聊。");
+    d.errand="active";discover(w,"log");return ok("给神乐买一盒草莓牛奶。");
+  }
+  if(kind==="checkout"){
+    if(!["suggested","active"].includes(d.errand)||!near("talk","kagura"))return no("到神乐身边再交给她。");
+    if(!w.holdings.player?.milk)return no("背包里还没有草莓牛奶。");
+    const reward=Math.min(65,w.money.otose);
+    w.holdings.player.milk--;
+    w.holdings.kagura??={};
+    w.holdings.kagura.milk=(w.holdings.kagura.milk??0)+1;
+    w.money.otose-=reward;w.money.player+=reward;
+    d.errand="done";discover(w,"bag","log","phone");
+    discoveryLog(w,"神乐收下草莓牛奶。收入 "+reward+" 円。","breakfast");
+    return ok("神乐抱住牛奶。＋"+reward+" 円");
+  }
+  if(kind==="pet"){
+    if(!near("talk","sadaharu"))return no("靠近定春再摸摸它。");
+    w.actors.sadaharu.relationship++;
+    return ok("定春摇了摇尾巴。");
+  }
+  if(kind==="inspectDaily"){
+    if(!discoveryHas(DAILY_PROPS,id)||!near("prop",id))return no("再靠近一点。");
+    const lines=DAILY_PROPS[id].lines;
+    const repeat=d.stats["look/"+id]?.count??0;
+    return ok(lines[repeat%lines.length]);
+  }
+  if(kind==="dropItem"){
+    if(!discoveryHas(ITEMS,id)||ITEMS[id].tags.includes("live")||!w.holdings.player?.[id])return no("背包里没有这个物品。");
+    if(d.drops.length>=20)return no("地上东西太多了，先捡几件。");
+    w.holdings.player[id]--;
+    d.drops.push({id:String(d.nextDrop++),map:w.player.map,at:[...w.player.at],item:id});
+    return ok("把"+ITEMS[id].name+"放在地上。");
+  }
+  if(kind==="pickupItem"){
+    const index=d.drops.findIndex(drop=>drop.id===id);
+    if(index<0||!near("pickup",id))return no("先走到物品旁边。");
+    const [drop]=d.drops.splice(index,1);
+    w.holdings.player??={};
+    w.holdings.player[drop.item]=(w.holdings.player[drop.item]??0)+1;
+    return ok("捡起"+ITEMS[drop.item].name+"。");
+  }
+  if(kind==="rattleShelf"){
+    if(!near("prop","shelfShop")||damage.broken)return no(damage.broken?"货架已经坏了。":"先靠近货架。");
+    damage.hits=w.minute-damage.at>25?1:Math.min(4,damage.hits+1);
+    damage.at=w.minute;
+    if(damage.hits<4)return ok("货架晃了一下。");
+    damage.broken=true;
+    const stock=w.holdings.vendor;
+    const item=["bread","box","milk","mayo"].find(k=>stock?.[k]>0);
+    if(item){stock[item]--;damage.dropped=item;}
+    const text="货架倒了。松风请人去叫巡逻队。";
+    discoveryLog(w,text,"shopDamage");
+    return ok(text);
+  }
+  if(kind==="takeDropped"){
+    if(!near("prop","shelfShop")||!damage.dropped)return no("地上没有可捡的商品。");
+    const item=damage.dropped;
+    damage.dropped=null;
+    w.holdings.player??={};
+    w.holdings.player[item]=(w.holdings.player[item]??0)+1;
+    return ok("捡起"+ITEMS[item].name+"。");
+  }
+  if(kind==="repairShelf"){
+    if(!near("prop","shelfShop")||!damage.broken||w.money.player<35)return no("靠近坏掉的货架，并准备 35 円。");
+    w.money.player-=35;w.money.vendor+=35;
+    if(damage.dropped){
+      const item=damage.dropped;
+      w.holdings.vendor[item]=(w.holdings.vendor[item]??0)+1;
+    }
+    Object.assign(damage,{hits:0,at:w.minute,broken:false,dropped:null,patrol:false});
+    return ok("付了 35 円。松风把货架扶好了。");
+  }
+  return null;
+}
+function stepDiscovery(w,dispatch){
+  maintainDiscovery(w);
+  const d=w.discovery.damage;
+  const nearbyResident=["katsura","hasegawa"].find(id=>{
+    const actor=w.actors[id];
+    return actor.map===w.player.map&&Math.hypot(actor.at[0]-w.player.at[0],actor.at[1]-w.player.at[1])<46;
+  });
+  if(nearbyResident){
+    const key="trail/"+nearbyResident;
+    const old=w.discovery.stats[key];
+    const count=old&&w.minute-old.at<=20?Math.min(30,old.count+1):1;
+    if(old||Object.keys(w.discovery.stats).length<120){
+      const spoken=old?.spoken??-99;
+      w.discovery.stats[key]={count,at:w.minute,spoken};
+      if(count>=3&&w.minute-spoken>=125&&(!w.experience.scene||w.minute-w.experience.scene.start>=18)){
+        const line=PERSONALITIES[nearbyResident].replies.follow[0];
+        w.experience.scene={id:key,speaker:nearbyResident,line,start:w.minute,map:w.player.map};
+        w.discovery.stats[key].spoken=w.minute;
+      }
+    }
+  }
+  if(d.broken&&!d.patrol&&w.minute-d.at>=10){
+    const person=w.actors.okita;
+    if(person.map==="street"||dispatch(w,{actor:"okita",kind:"npcTravel",id:"street"}).ok){
+      person.at=[282,298];d.patrol=true;
+    }
+  }
+}
+
+
+
+const animeOwn=(o,k)=>Object.hasOwn(o,k);
+const animeLog=(w,kind,text)=>w.history.push({minute:w.minute,actor:"player",kind,text});
+function initAnime(w){
+  w.anime??={pet:{stage:"offered",at:w.minute,seen:{},pose:"calm",outcome:null},sample:false,work:{stage:"seeking",at:w.minute,help:{}}};
+}
+function mimic(w,id){
+  const pet=w.anime.pet;
+  if(pet.stage!=="carrying"||!animeOwn(PET_REACTIONS,id)||animeOwn(pet.seen,id))return null;
+  const signal=PET_REACTIONS[id];
+  pet.seen[id]=w.minute;pet.pose=signal.pose;
+  animeLog(w,"petMimic",signal.line);
+  w.experience.scene={id:"echo/"+id,speaker:id,line:signal.line,start:w.minute,map:w.player.map};
+  return signal.line;
+}
+function animeSignal(w,action){
+  const {kind,id,item}=action;
+  if(kind==="talk")mimic(w,id);
+  if(kind==="gift"&&id==="hasegawa"&&["box","bread","justaway"].includes(item)){
+    const job=w.anime.work;
+    if(!animeOwn(job.help,item)){
+      job.help[item]=true;
+      const line=item==="box"?"长谷川把纸箱翻过来试了试，变成一个刚好齐腰的柜台。":item==="justaway"?"长谷川把 JUSTAWAY 摆到柜台上：这件有人会来问价。":"长谷川先吃了一口面包，才把兼职时间写进简历。";
+      animeLog(w,"madao",line);
+      w.experience.scene={id:"madao/"+item,speaker:id,line,start:w.minute,map:w.player.map};
+    }
+  }
+}
+
+function eligiblePetTargets(w,targets){
+  return targets.filter(id=>animeOwn(PET_REACTIONS,id)&&!animeOwn(w.anime.pet.seen,id));
+}
+
+function animeAction(w,{kind,id},near){
+  const {pet}=w.anime;
+  const good=(text,cut)=>({ok:true,text,cut});
+  const fail=text=>({ok:false,text});
+  if(kind==="petContract"){
+    if(pet.stage!=="offered"||!near("talk","hata"))return fail("去天人居住区的外交处，或到邮运站问问。");
+    pet.stage="carrying";pet.at=w.minute;
+    w.holdings.player??={};
+    w.holdings.player.echoPet=1;
+    animeLog(w,"episodeStart","万事屋暂时代管了一只回声兽。");
+    return good("回声兽跟在你身后。","pet-intro");
+  }
+  if(kind==="showPet"){
+    if(!near("talk",id))return fail("带回声兽靠近街坊。");
+    const line=mimic(w,id);
+    return line?good(line):fail("回声兽歪头看了看，没再重复上一次模仿。");
+  }
+  if(kind==="returnPet"){
+    if(pet.stage!=="carrying"||!near("talk","hata"))return fail("把回声兽带到皇子身边。");
+    const outcome=animeOwn(pet.seen,"hasegawa")&&w.anime.work.stage!=="seeking"?"work":
+      animeOwn(pet.seen,"sadaharu")||animeOwn(pet.seen,"kagura")?"care":
+      animeOwn(pet.seen,"hijikata")||animeOwn(pet.seen,"shinpachi")?"duty":"calm";
+    w.holdings.player.echoPet=0;pet.stage="ended";pet.outcome=outcome;pet.at=w.minute;
+    animeLog(w,"episodeEnd",PET_ENDINGS[outcome]);
+    return good(PET_ENDINGS[outcome]);
+  }
+  if(kind==="inspectEdo"){
+    if(!animeOwn(EDO_DETAILS,id)||!near("prop",id))return fail("走近再看。");
+    return good(EDO_DETAILS[id].text);
+  }
+  if(kind==="factorySample"){
+    if(w.anime.sample||!near("prop","factoryDesk"))return fail("这一份样品已经领过，或样品箱不在附近。");
+    w.anime.sample=true;w.holdings.player??={};
+    w.holdings.player.justaway=(w.holdings.player.justaway??0)+1;
+    animeLog(w,"factory","领取 JUSTAWAY 样品，出库用途一栏盖着「待研究」。");
+    return good("拿到一件 JUSTAWAY。");
+  }
+  if(kind==="buyBoxStand"){
+    if(!near("talk","hasegawa")||w.anime.work.stage!=="stand"||!w.holdings.hasegawa?.justaway||w.money.player<75)return fail("摊上还没有样品，或零钱不够。");
+    w.money.player-=75;w.money.hasegawa+=75;
+    w.holdings.hasegawa.justaway--;w.holdings.player??={};
+    w.holdings.player.justaway=(w.holdings.player.justaway??0)+1;
+    animeLog(w,"madao","长谷川的纸箱摊卖出一件样品。");
+    return good("长谷川把第一笔收入夹进简历。");
+  }
+  if(kind==="inspectJustaway"){
+    if(!w.holdings.player?.justaway)return fail("身上没有 JUSTAWAY。");
+    const lines={office:"新八用它压住账单，第一次觉得这件商品至少有这个用途。",
+      street:"松风掂了一下：有人拿它作招牌，也有人问寄卖价。",
+      workshop:"源外量了半天。它至少具备被拿来测量的精度。",park:"它替长椅留住了一张招工纸。"};
+    return good(lines[w.player.map]??"把 JUSTAWAY 立稳了。除此以外，暂时没有发生任何承诺过的事。");
+  }
+  if(kind==="displayJustaway"){
+    if(!near("prop","counter")||!w.holdings.player?.justaway||animeOwn(w.expansion.collection,"justaway"))return fail("带样品到万事屋寄售柜旁。");
+    w.holdings.player.justaway--;w.expansion.collection.justaway={minute:w.minute,placed:true};
+    animeLog(w,"collect","万事屋摆出了一件 JUSTAWAY。");
+    return good("JUSTAWAY 已摆在万事屋。");
+  }
+  return null;
+}
+
+function stepAnime(w){
+  const {pet,work}=w.anime;
+  if(pet.stage==="ended"&&w.minute-pet.at>=100){
+    pet.stage="epilogue";pet.at=w.minute;
+    animeLog(w,"episodeAfter","外交处把告示改成了『可以打招呼，别教它加班』。");
+  }
+  if(work.stage==="seeking"&&(w.simulation.contracts.delivery?.stage==="done"||work.help.bread||work.help.box)){
+    work.stage="employed";work.at=w.minute;
+    animeLog(w,"madao","长谷川接到一份零工，把用过的收据夹进简历。");
+  }else if(work.stage==="employed"&&work.help.box&&work.help.justaway){
+    work.stage="stand";work.at=w.minute;
+    animeLog(w,"madao","长谷川把纸箱改成小摊，开始试卖正经样品。");
+  }
+}
+
+
+
+const distance73=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const has73=(o,key)=>Object.hasOwn(o,key);
+function initTown73(w){
+  w.attention??={seen:{},joined:{},focus:null};
+}
+
+// These markers share one presentation slot. Their backing jobs and stock still run.
+function visibleTownEvent(w){
+  const {map,at}=w.player;
+  if(QUIET_MAPS73.includes(map))return null;
+  const list=[];
+  if(map==="street"){
+    if(w.discovery.damage.broken)list.push({id:"shelf",at:[123,286],priority:4});
+    if(w.street.active)list.push({id:"street",at:STREET_EVENTS[w.street.active.id].at,priority:3});
+    if(["shortage","market"].includes(w.experience.stage))list.push({id:"crisis",at:[265,305],priority:2});
+  }
+  return list.filter(entry=>distance73(entry.at,at)<=190).sort((a,b)=>
+    Number(w.attention.focus===b.id)-Number(w.attention.focus===a.id)||b.priority-a.priority)[0]??null;
+}
+function noteTownEvent(w,kind,id){
+  const place=w.player.map;
+  const relevant=(kind==="inspectDistrict"&&["notice","ledgerClue","dockClue","warrant"].includes(id))||
+    (kind==="talk"&&(id==="vendor"||id==="hijikata")&&["shortage","market"].includes(w.experience.stage));
+  const event=relevant?"crisis":kind==="streetClear"?"street":["rattleShelf","repairShelf","takeDropped"].includes(kind)?"shelf":
+    kind==="petContract"||kind==="returnPet"?"episode":null;
+  if(event){
+    w.attention.seen[event]??=w.minute;
+    if(kind!=="talk"){
+      w.attention.joined[event]=w.minute;
+      if(event!=="episode"&&place==="street")w.attention.focus=event;
+    }
+  }
+}
+function reportTownVisibility(w){
+  const selected=visibleTownEvent(w);
+  if(selected)w.attention.seen[selected.id]??=w.minute;
+}
+
+// Resident journeys use actual public exits. Unrelated tasks still retain the
+// original NPC action dispatcher and can take priority over a leisure route.
+const routeCache73=new Map();
+function nextMap73(from,target){
+  const key=from+"/"+target;
+  if(routeCache73.has(key))return routeCache73.get(key);
+  const queue=[[from,null]], seen=new Set([from]);
+  for(let i=0;i<queue.length;i++){
+    const [map,first]=queue[i];
+    if(map===target){routeCache73.set(key,first);return first;}
+    for(const {to} of MAPS[map]?.exits??[]){
+      if(seen.has(to))continue;
+      seen.add(to);queue.push([to,first??to]);
+    }
+  }
+  routeCache73.set(key,null);return null;
+}
+const paths73=new Map();
+function walkGrid73(map,id,point,goal){
+  const grid=28, span=Math.ceil((map.width??960)/grid),rows=Math.ceil((map.height??520)/grid);
+  const code=([x,y])=>Math.floor(y/grid)*span+Math.floor(x/grid);
+  const begin=code(point), end=code(goal), key=id+"/"+begin+"/"+end;
+  if(paths73.has(key))return paths73.get(key);
+  const xy=k=>[(k%span+.5)*grid,(Math.floor(k/span)+.5)*grid];
+  const tested=new Set([begin]), queue=[[begin,null]];
+  let answer=null,best=distance73(point,goal);
+  for(let i=0;i<queue.length;i++){
+    const [n,first]=queue[i], p=xy(n);
+    const d=distance73(p,goal);
+    if(first!==null&&d<best){best=d;answer=xy(first);}
+    if(n===end||d<27)break;
+    for(const next of [n-span,n+span,...(n%span?[n-1]:[]),...(n%span<span-1?[n+1]:[])]){
+      if(next<0||next>=span*rows||tested.has(next))continue;
+      tested.add(next);
+      if(!mapBlocked(map,...xy(next)))queue.push([next,first??next]);
+    }
+  }
+  if(paths73.size>=3500)paths73.clear();
+  paths73.set(key,answer);
+  return answer;
+}
+function walkToward73(w,entry,goal,force=72){
+  const origin=[...entry.at], map=MAPS[entry.map];
+  const toward=point=>{
+    const dx=point[0]-entry.at[0],dy=point[1]-entry.at[1],d=Math.hypot(dx,dy);
+    if(d<1)return false;
+    const c=Math.min(force,d)/d;
+    const next=[entry.at[0]+dx*c,entry.at[1]+dy*c];
+    const samples=Math.ceil(distance73(entry.at,next)/10);
+    for(let i=1;i<=samples;i++){
+      if(mapBlocked(map,entry.at[0]+(next[0]-entry.at[0])*i/samples,entry.at[1]+(next[1]-entry.at[1])*i/samples))return false;
+    }
+    entry.at=next;
+    entry.face=Math.abs(dx)>Math.abs(dy)?(dx<0?"left":"right"):(dy<0?"up":"down");
+    entry.movingUntil=w.minute+4;
+    return true;
+  };
+  if(!toward(goal)){
+    const step=walkGrid73(map,entry.map,origin,goal);
+    if(step)toward(step);
+  }
+}
+function residentTrip73(w,dispatch,id,map,point,pace){
+  const entry=w.actors[id];
+  if(!entry||!MAPS[entry.map])return;
+  if(entry.map===map){walkToward73(w,entry,point,pace);return;}
+  const dest=nextMap73(entry.map,map);
+  const exit=MAPS[entry.map].exits.find(e=>e.to===dest);
+  if(!exit)return;
+  if(distance73(entry.at,exit.at)>22)walkToward73(w,entry,exit.at,pace);
+  else dispatch(w,{actor:id,kind:"npcTravel",id:dest,doorway:true});
+}
+function stepTown73(w,dispatch){
+  reportTownVisibility(w);
+  const hour=w.minute%1440;
+  const day=hour>=700&&hour<1100;
+  if(w.actors.sadaharu.map==="office"){
+    const x=w.minute%100<50?418:384;
+    residentTrip73(w,dispatch,"sadaharu","office",[x,391],17);
+  }
+  if(w.anime.pet.stage==="offered"&&w.actors.hata.map!=="park"){
+    residentTrip73(w,dispatch,"hata",day?"terminal":"alien",day?[664,343]:[973,361],66);
+  }
+  if(w.anime.pet.stage==="offered"&&w.actors.hata.map==="park"){
+    // An older save may have closed the file midway through a park visit.
+    if(hour>=1160)residentTrip73(w,dispatch,"hata","alien",[973,361],66);
+  }
+  residentTrip73(w,dispatch,"courierAlien",day?"terminal":"alien",day?[432,355]:[416,330],63);
+  residentTrip73(w,dispatch,"elizabeth",day?"grove":"hideout",day?[575,334]:[508,369],57);
+  const delivery=w.simulation.contracts.delivery;
+  if(delivery?.stage==="done"&&w.experience.stage!=="market"){
+    residentTrip73(w,dispatch,"katsura",day?"grove":"hideout",day?[440,348]:[498,292],57);
+    const memo=w.street.jobs.recovery??w.street.jobs.thank;
+    if(memo?.stage==="done"){
+      const onShift=day&&w.anime.work.stage==="stand";
+      residentTrip73(w,dispatch,"hasegawa",onShift?"industrial":"park",onShift?[601,468]:[372,358],60);
+    }
+  }
+  if(w.actors.kondo.map==="watch"&&day)residentTrip73(w,dispatch,"kondo","watch",[545,307],15);
+}
+const residentLanes73={
+  street:[[1103,310,90,0],[1200,626,52,0]],residential:[[577,307,85,0]],promenade:[[582,324,78,0]],
+  park:[[1120,310,90,0]],grove:[[672,306,55,0]],shrine:[],industrial:[[832,340,88,0],[342,356,49,0]],
+  terminal:[[580,338,70,1],[792,299,45,2]],alien:[[600,343,78,1],[778,337,57,2],[346,355,65,1]]
+};
+function ambientResidents73(w,t){
+  const entries=residentLanes73[w.player.map]??[];
+  return entries.map(([x,y,width,species],index)=>{
+    const angle=t/2700+index*1.71, at=[x+Math.sin(angle)*width,y];
+    return {at,species,face:Math.cos(angle)<0?"left":"right",walking:true,look:{name:"",hair:"#5c4d54",coat:["#726b91","#628579","#ad7d5d"][index%3]}};
+  }).filter(entry=>!mapBlocked(MAPS[w.player.map],...entry.at));
 }
 
 
@@ -1349,7 +2096,7 @@ function transferUnits(world,from,to,item,n){
   world.holdings[from][item]-=n;
   world.holdings[to][item]=stock(world,to,item)+n;
 }
-function npcAction(w,{actor,kind,id,item,contract}){
+function npcAction(w,{actor,kind,id,item,contract,doorway}){
   const person=w.actors[actor];
   if(!Object.hasOwn(PEOPLE,actor)||!person)return {ok:false};
   const jobs=w.simulation.contracts;
@@ -1375,7 +2122,7 @@ function npcAction(w,{actor,kind,id,item,contract}){
     const exit=MAPS[person.map].exits.find(e=>e.to===id);
     if(!exit || (contract&&(spec?.worker!==actor||job?.stage!=="carrying")))return {ok:false};
     person.map=id;person.at=[...exit.arrive];
-    if(id===PEOPLE[actor].map)person.at=[...PEOPLE[actor].at];
+    if(!doorway&&id===PEOPLE[actor].map)person.at=[...PEOPLE[actor].at];
     if(contract)job.stage="arrived";
     text=PEOPLE[actor].name+"前往"+MAPS[id].name+"。";
   }else{
@@ -1455,9 +2202,17 @@ function advanceSimulation(world,cost,dispatch){
     stepCreator(world);
     stepExperience(world,dispatch);
     observeExperience(world);
+    stepDiscovery(world,dispatch);
+    stepAnime(world);
+    stepTown73(world,dispatch);
   }
   world.minute=end;
 }
+
+
+
+
+
 
 
 
@@ -1483,6 +2238,9 @@ function createWorld(seed,{opening=true}={}){
   initExpansion(world);
   initCreator(world);
   initExperience(world,opening);
+  initDiscovery(world,!opening);
+  initAnime(world);
+  initTown73(world);
   world.expansion.visited.office=world.minute;
   return world;
 }
@@ -1491,13 +2249,27 @@ function nearby(world){
   const {map,at}=world.player;
   return [
     ...streetTarget(world),
+    ...world.discovery.drops.filter(d=>d.map===map).map(d=>({kind:"pickup",id:d.id,name:"拾起"+ITEMS[d.item].name,at:d.at})),
     ...customPeople(world,map).map(p=>({kind:"talk",id:p.ref,name:"与"+p.name+"交谈",at:p.at})),
     ...worldExits(world,map).map(e=>({kind:"travel",id:e.to,name:"前往"+e.name,at:e.at})),
-    ...Object.entries(world.actors).filter(([,p])=>p.map===map).map(([id,p])=>({kind:"talk",id,name:"与"+PEOPLE[id].name+"交谈",at:p.at})),
-    ...worldMap(world,map).props.flatMap(([x,y,w,h,type,name])=>["bed","table","shelf","bench","counter","parts","arcade"].includes(type)||Object.hasOwn(DISTRICT_PROPS,type)?[{kind:"prop",id:type,name,at:[x+w/2,y+h+16]}]:[])
-  ].map(t=>({...t,distance:distance(t.at,at)})).filter(t=>t.distance<=58).sort((a,b)=>a.distance-b.distance);
+    ...Object.entries(world.actors).filter(([,p])=>p.map===map).map(([id,p])=>{
+      const [x,y]=actorForm(id).anchor;
+      return {kind:"talk",id,name:"与"+PEOPLE[id].name+"交谈",at:[p.at[0]+x,p.at[1]+y],range:id==="sadaharu"?67:58};
+    }),
+    ...worldMap(world,map).props.flatMap(([x,y,w,h,type,name])=>["bed","table","shelf","bench","counter","parts","arcade"].includes(type)||Object.hasOwn(DISTRICT_PROPS,type)||Object.hasOwn(DAILY_PROPS,type)||Object.hasOwn(EDO_DETAILS,type)||Object.hasOwn(LOCAL_SIGHTS73,type)?[{kind:"prop",id:type,name,at:[x+w/2,y+h+16]}]:[])
+  ].map(t=>({...t,distance:distance(t.at,at)})).filter(t=>t.distance<=(t.range??58)).sort((a,b)=>a.distance-b.distance);
 }
 
+function bodyDepth73(world,map,x,y){
+  const dog=world.actors.sadaharu;
+  if(dog.map!==map)return Infinity;
+  const [rx,ry,offsetY]=actorForm("sadaharu").footprint;
+  return Math.hypot((x-dog.at[0])/rx,(y-dog.at[1]-offsetY)/ry);
+}
+function safeStep73(w,map,oldX,oldY,x,y){
+  const depth=bodyDepth73(w,map,x,y);
+  return !blocked(map,x,y,w)&&(depth>=1||depth>=bodyDepth73(w,map,oldX,oldY));
+}
 function transfer(world,from,to,item){
   world.holdings[from][item]--;
   world.holdings[to] ??= {};
@@ -1519,6 +2291,19 @@ function finishGoals(world,actor){
   }
 }
 function dispatch(world,action){
+  const result=applyAction(world,action);
+  if(action.actor&&action.actor!=="player"||["move","tick"].includes(action.kind))return result;
+  if(result.ok){
+    progressDiscovery(world,action.kind,action.id,action.item);
+    animeSignal(world,action);
+    noteTownEvent(world,action.kind,action.id);
+    if(action.kind==="talk"&&own(PEOPLE,action.id))recordSpoken(world,action.id,result.text);
+  }
+  let targets;
+  const near=(kind,id)=>(targets??=nearby(world)).some(t=>t.kind===kind&&t.id===id);
+  return {...result,feedback:recordFeedback(world,action,result,near)};
+}
+function applyAction(world,action){
   const {actor="player",kind,id,item}=action;
   const p=world.player;
   let message="",cost=0;
@@ -1528,9 +2313,10 @@ function dispatch(world,action){
   if(kind==="move"){
     if(actor!=="player"||![action.dx,action.dy].every(v=>Number.isFinite(v)&&Math.abs(v)<=12)) return fail("移动参数无效。");
     const {dx,dy}=action;
+    if(dx||dy)world.discovery.moved=true;
     if(dx||dy) p.face=Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up");
-    if(!blocked(p.map,p.at[0]+dx,p.at[1],world))p.at[0]+=dx;
-    if(!blocked(p.map,p.at[0],p.at[1]+dy,world))p.at[1]+=dy;
+    if(safeStep73(world,p.map,p.at[0],p.at[1],p.at[0]+dx,p.at[1]))p.at[0]+=dx;
+    if(safeStep73(world,p.map,p.at[0],p.at[1],p.at[0],p.at[1]+dy))p.at[1]+=dy;
     followParty(world,blocked);
     return {ok:true};
   }
@@ -1544,6 +2330,14 @@ function dispatch(world,action){
       advanceSimulation(world,1,dispatch);
       moveConversation(world,blocked);
       return {ok:true};
+    case "rideShuttle": {
+      const ride=SHUTTLE73[p.map];
+      if(!ride||!adjacent("prop","ferry")||world.money.player<12)return fail("到摆渡牌旁，并备好 12 円。");
+      pay(world,"player","vendor",12);
+      p.map=ride.to;p.at=[...ride.arrive];visitExpansion(world,ride.to);followParty(world,blocked,true);
+      progressDiscovery(world,"travel",ride.to);creatorSignal(world,"travel",ride.to);
+      cost=35;message="摆渡抵达"+worldMap(world,p.map).name;break;
+    }
     case "travel": {
       if(!adjacent("travel",id))return fail("请靠近出口。");
       const exit=worldExits(world,p.map).find(e=>e.to===id);
@@ -1561,7 +2355,7 @@ function dispatch(world,action){
       return {ok:true,text:contextualLine(world,id)??person.line};
     }
     case "buy": case "sell": {
-      if(!validPerson||!PEOPLE[id].shop||!own(ITEMS,item))return fail("请靠近商人。");
+      if(!validPerson||!PEOPLE[id].shop||!own(ITEMS,item)||!ITEMS[item].tags.includes("trade"))return fail("请靠近商人。");
       if(clock(world.minute).time<"08:00"||clock(world.minute).time>="20:00")return fail("松风杂货营业时间为 08:00–20:00。");
       const buyer=kind==="buy"?"player":id, seller=kind==="buy"?id:"player";
       const price=kind==="buy"?ITEMS[item].price:Math.floor(ITEMS[item].price*.6);
@@ -1571,6 +2365,8 @@ function dispatch(world,action){
       message=(kind==="buy"?"购入":"售出")+ITEMS[item].name+" · "+price+" 円";cost=4;break;
     }
     case "gift":
+      if(item==="echoPet")return fail("回声兽要由哈塔亲自接回。");
+      if(id==="kagura"&&item==="milk"&&["suggested","active"].includes(world.discovery.errand))return discoveryAction(world,{kind:"checkout"},adjacent);
       if(!validPerson||!own(ITEMS,item)||!count(world,"player",item))return fail("请靠近人物并确认持有物品。");
       transfer(world,"player",id,item);world.actors[id].relationship++;
       finishStreetGift(world,id,item);
@@ -1615,7 +2411,7 @@ function dispatch(world,action){
       world.holdings.player[item]--;p.energy=Math.min(100,p.energy+20);
       cost=5;message="吃掉一份"+ITEMS[item].name+"，恢复体力。";break;
     case "rest":
-      if(!adjacent("prop","bed")&&!adjacent("prop","bench"))return fail("请靠近床铺或长椅。");
+      if(!adjacent("prop","bed")&&!adjacent("prop","bench")&&!adjacent("prop","sofa"))return fail("请靠近床铺或长椅。");
       cost=120;p.energy=100;message="休息了两小时。";break;
     case "wait":
       cost=60;message="等了一小时。";break;
@@ -1623,6 +2419,11 @@ function dispatch(world,action){
       if(![1,30].includes(action.days))return fail("请选择可用的日数。");
       cost=1440*action.days;message="时间推进了 "+action.days+" 天。";break;
     default: {
+      if(kind==="inspectSight")return adjacent("prop",id)&&own(LOCAL_SIGHTS73,id)?{ok:true,text:LOCAL_SIGHTS73[id]}:fail("再靠近一点。");
+      const episode=animeAction(world,action,adjacent);
+      if(episode)return episode;
+      const daylife=discoveryAction(world,action,adjacent,dispatch);
+      if(daylife)return daylife;
       const district=experienceAction(world,action,adjacent);
       if(district)return district;
       const minigame=pluginGameAction(world,action,adjacent);
@@ -1655,6 +2456,9 @@ function dispatch(world,action){
 
 
 
+
+
+
 const key = slot => {
   if (![1,2,3].includes(slot)) throw Error("无效的存档槽。");
   return "yorozuya-v1-slot-"+slot;
@@ -1671,7 +2475,7 @@ function decode(text){
   const owners={player:true,...PEOPLE};
   const valid=integer(w.minute)&&["clear"].includes(w.weather)&&spot(w.player,w)&&integer(w.player.energy)&&w.player.energy<=100&&
     ["up","down","left","right"].includes(w.player.face)&&record(w.actors)&&
-    Object.keys(PEOPLE).filter(id=>(w.expansion!==undefined&&id!=="okita")||!EXPANSION_ACTORS.includes(id)).every(id=>has(w.actors,id))&&
+    Object.keys(PEOPLE).filter(id=>(w.expansion!==undefined&&!["okita","sadaharu","elizabeth","kondo","hata","courierAlien"].includes(id))||!EXPANSION_ACTORS.includes(id)).every(id=>has(w.actors,id))&&
     Object.entries(w.actors).every(([id,a])=>has(PEOPLE,id)&&has(MAPS,a.map)&&spot(a)&&integer(a.relationship)&&Array.isArray(a.knowledge)&&a.knowledge.every(k=>typeof k==="string"))&&
     record(w.money)&&["player","vendor","otose","hijikata"].every(id=>integer(w.money[id]))&&Object.entries(w.money).every(([id,n])=>has(owners,id)&&integer(n))&&
     record(w.holdings)&&Object.entries(w.holdings).every(([id,bag])=>has(owners,id)&&record(bag)&&Object.entries(bag).every(([item,n])=>has(ITEMS,item)&&integer(n)))&&
@@ -1710,7 +2514,7 @@ function decode(text){
   if(w.expansion!==undefined){
     const data=w.expansion;
     if(!record(data)||!record(data.counter)||!record(data.collection)||!record(data.training)||!record(data.visited)||
-      !EXPANSION_ACTORS.filter(id=>id!=="okita"||w.experience!==undefined).every(id=>integer(w.money[id])))throw Error("经营存档数据无效。");
+      !EXPANSION_ACTORS.filter(id=>!["okita","sadaharu","elizabeth","kondo","hata","courierAlien"].includes(id)||(w.anime!==undefined)||(w.discovery!==undefined&&!["hata","courierAlien"].includes(id))).every(id=>integer(w.money[id])))throw Error("经营存档数据无效。");
     const {counter, collection, training, visited}=data;
     const bout=training.bout;
     const timed=minute=>integer(minute)&&minute<=w.minute;
@@ -1739,6 +2543,40 @@ function decode(text){
         (scene.speaker?has(PEOPLE,scene.speaker)&&typeof scene.line==="string":SCENE_TALKS.some(s=>s.id===scene.id))))throw Error("体验剧情存档数据无效。");
   }
   initExperience(w);
+  if(w.discovery!==undefined){
+    const d=w.discovery,damage=d?.damage;
+    if(record(d)){d.drops??=[];d.nextDrop??=1;}
+    const bool=value=>typeof value==="boolean";
+    if(!record(d)||!bool(d.guide)||!bool(d.moved)||!integer(d.intro)||d.intro>5||!integer(d.goal)||d.goal>=100||
+      !["none","suggested","active","done"].includes(d.errand)||!record(d.known)||
+      !Object.entries(d.known).every(([id,on])=>has(FEATURES,id)&&on===true)||!record(d.stats)||
+      Object.keys(d.stats).length>120||!Object.values(d.stats).every(t=>record(t)&&integer(t.count)&&t.count<=30&&integer(t.at)&&Number.isSafeInteger(t.spoken))||
+      !Array.isArray(d.dialogue)||d.dialogue.length>28||!d.dialogue.every(s=>record(s)&&has(owners,s.speaker)&&typeof s.line==="string"&&s.line.length<=360)||
+      !Array.isArray(d.drops)||d.drops.length>20||!integer(d.nextDrop)||d.nextDrop<1||
+      !d.drops.every(item=>record(item)&&typeof item.id==="string"&&/^\d+$/.test(item.id)&&has(ITEMS,item.item)&&spot(item,w))||
+      new Set(d.drops.map(item=>item.id)).size!==d.drops.length||
+      !record(damage)||!integer(damage.hits)||damage.hits>4||!integer(damage.at)||!bool(damage.broken)||!bool(damage.patrol)||
+      !(damage.dropped===null||has(ITEMS,damage.dropped)))throw Error("发现与反馈存档数据无效。");
+  }
+  initDiscovery(w,true);
+  if(w.anime!==undefined){
+    const a=w.anime,p=a?.pet,work=a?.work;
+    const timed=n=>integer(n)&&n<=w.minute;
+    if(!record(a)||typeof a.sample!=="boolean"||!record(p)||!["offered","carrying","ended","epilogue"].includes(p.stage)||
+      !timed(p.at)||!record(p.seen)||!Object.entries(p.seen).every(([id,n])=>has(PET_REACTIONS,id)&&timed(n))||
+      !["calm","hop","wag","salute","paper","flash"].includes(p.pose)||
+      (["ended","epilogue"].includes(p.stage)?!has(PET_ENDINGS,p.outcome):p.outcome!==null)||
+      (w.holdings.player?.echoPet??0)!==(p.stage==="carrying"?1:0)||
+      !record(work)||!["seeking","employed","stand"].includes(work.stage)||!timed(work.at)||!record(work.help)||
+      !Object.entries(work.help).every(([id,on])=>["bread","box","justaway"].includes(id)&&on===true))throw Error("篇章或人物日常存档无效。");
+  }
+  initAnime(w);
+  if(w.attention!==undefined){
+    const a=w.attention,validIds=["street","shelf","crisis","episode"];
+    const flags=o=>record(o)&&Object.entries(o).every(([id,n])=>validIds.includes(id)&&integer(n)&&n<=w.minute);
+    if(!record(a)||!flags(a.seen)||!flags(a.joined)||!(a.focus===null||validIds.includes(a.focus)))throw Error("街区关注状态无效。");
+  }
+  initTown73(w);
   return w;
 }
 function writeSlot(storage,slot,world){storage.setItem(key(slot),JSON.stringify(world));}
@@ -1746,6 +2584,263 @@ function readSlot(storage,slot){
   const raw=storage.getItem(key(slot));
   return raw===null?null:decode(raw);
 }
+
+
+const actorArt={
+  player:{skin:"#f4c7a0",hair:"#e5edf1",shade:"#93adbf",eyes:"#765055",
+    fringe:"M-16 -53 Q-12 -64 -2 -62 L2 -67 7 -62 13 -64 12 -58 19 -56 15 -46 10 -49 8 -44 4 -51 -1 -47 -4 -53 -10 -47 -11 -53 -15 -46Z",
+    trim:"#61a8ba"},
+  shinpachi:{skin:"#edbd97",hair:"#293540",shade:"#475464",eyes:"#313749",
+    fringe:"M-15 -54 Q-14 -65 0 -65 Q14 -66 15 -53 L13 -46 10 -52 5 -50 2 -56 -5 -51 -10 -52 -13 -46Z",
+    trim:"#7ba4ca"},
+  kagura:{skin:"#ffd1aa",hair:"#d65f49",shade:"#9b3d3e",eyes:"#3f7293",
+    fringe:"M-15 -48 Q-18 -63 -6 -66 Q5 -70 13 -62 Q17 -58 15 -48 L10 -51 8 -57 5 -50 -2 -55 -5 -50 -10 -54Z",
+    trim:"#e6b979"}
+};
+const pen="#263141";
+let artPathCache;
+function shape7(c,d,fill,stroke=pen,width=1.25){
+  if(!artPathCache)artPathCache=new Map();
+  let p=artPathCache.get(d);if(!p){p=new Path2D(d);artPathCache.set(d,p);}
+  c.fillStyle=fill;c.fill(p);
+  if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke(p);}
+}
+function arc7(c,x,y,rx,ry,fill,stroke=null){
+  c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fillStyle=fill;c.fill();
+  if(stroke){c.strokeStyle=stroke;c.lineWidth=1.1;c.stroke();}
+}
+function line7(c,d,color=pen,width=1.15){
+  if(!artPathCache)artPathCache=new Map();
+  let p=artPathCache.get(d);if(!p){p=new Path2D(d);artPathCache.set(d,p);}
+  c.strokeStyle=color;c.lineWidth=width;c.lineJoin="round";c.lineCap="round";c.stroke(p);
+}
+function animeFace(c,id,t,face,emotion){
+  const a=actorArt[id],up=face==="up";
+  const glance=face==="left"?-4:face==="right"?4:0;
+  if(id==="kagura"){
+    for(const x of [-16,16]){
+      arc7(c,x,-55,5.8,6.4,"#263547",pen);
+      line7(c,`M${x-4} -58 L${x+3} -54 M${x} -50 q-2 4 0 7`,"#e8bb77",1.35);
+    }
+  }
+  shape7(c,"M-12 -57 Q0 -68 13 -58 L15 -48 12 -40 Q8 -34 0 -33 Q-9 -34 -13 -41 L-15 -50Z",up?a.hair:a.skin);
+  shape7(c,"M-12 -52 Q-16 -47 -12 -42 Q-12 -35 1 -33 Q-8 -35 -8 -43Z",up?a.shade:"#d3927b",null);
+  shape7(c,a.fringe,a.hair);
+  line7(c,"M-10 -59 Q-2 -65 6 -61 M7 -59l5 2",a.shade,1.7);
+  if(up)return;
+  c.save();c.translate(glance,0);
+  const blink=t%3540<105&&emotion!=="shock";
+  for(const eye of [-6,5]){
+    const raised=emotion==="shock";
+    if(blink||emotion==="flat"){
+      line7(c,`M${eye-3} -46 q3 ${emotion==="flat"?0:2} 6 0`,"#443746",1.05);
+      continue;
+    }
+    arc7(c,eye,-46,raised?3.8:3,raised?3.8:2.25,"#fff1de","#4c3b4a");
+    arc7(c,eye+Math.sign(glance),-46,1.45,raised?2.4:1.65,a.eyes);
+    arc7(c,eye+.5,-46.8,.48,.49,"#fff");
+  }
+  if(id==="shinpachi"){
+    line7(c,"M-11 -48h9v5h-8z M1 -48h9l-1 5H1z M-2 -46h3","#354656",1.05);
+  }
+  if(emotion==="shock")arc7(c,0,-38,2,2.35,"#743c41");
+  else if(emotion==="smile")line7(c,"M-2 -39q3 3 5 0","#764950",1.1);
+  else line7(c,"M-2 -39l4 .2","#895956",.88);
+  if(id==="kagura")line7(c,"M-11 -42l3 1 M8 -41l2 -1","#e69b8f",1.02);
+  if(emotion==="flat")line7(c,"M10 -51l2 3","#65a5b5",1.4);
+  c.restore();
+}
+function drawAnimeActor(c,id,t,{face="down",walking=false,emotion="neutral"}={}){
+  if(!actorArt[id])return false;
+  const dy=walking?Math.sin(t/82)*3:Math.sin(t/430)*.6;
+  const bounce=walking?-Math.abs(dy)*.35:0;
+  c.save();c.translate(0,bounce);
+  const side=face==="left"?-1:1;
+  if(id==="kagura"){
+    c.save();c.scale(side,1);
+    shape7(c,"M11 -44l4 -1 5 44 -4 1Z","#8c4c61");
+    shape7(c,"M11 -34l4 -11 6 28 -4 4Z","#704552");
+    c.restore();
+  }
+  if(id==="player")shape7(c,"M-19 -8l3 1 26 -21 -2 -4 -4 3Z","#aa7862");
+  c.save();c.translate(0,dy);shape7(c,"M-10 -14l9 1 -1 10 -3 2 -6 -1Z",id==="shinpachi"?"#3c5773":"#293545");c.restore();
+  c.save();c.translate(0,-dy);shape7(c,"M1 -13l8 -1 2 11 -1 2 -8 -1Z",id==="shinpachi"?"#3c5773":"#293545");c.restore();
+  if(id==="player"){
+    shape7(c,"M-9 -34l8 0 9 1 7 10 -2 7 -5 -3 1 9 -17 1 -3 -11 -3 3 -3 -5Z","#344250");
+    shape7(c,"M-10 -33l5 10 6 2 3 5 2 8 -19 4 -2 -11 2 -10 0 -6Z","#e3ebeb");
+    line7(c,"M-13 -12q4 -6 7 -3t5 -3 M-12 -8q3 -4 6 -3t7 -3","#5e9cac",1.4);
+    line7(c,"M-9 -25l19 8","#6ea8b3",1.7);
+  }else if(id==="shinpachi"){
+    shape7(c,"M-10 -33l7 0 3 3 5 -3 6 2 6 11 -4 7 -6 -4 1 8 -17 1 0 -10 -5 4 -4 -5Z","#86a8ce");
+    shape7(c,"M-6 -33l6 6 6 -6 -1 8 -5 4 -6 -6Z","#e6e8dd",null);
+    shape7(c,"M-7 -20l15 0 2 12 -19 1Z","#416281");
+    line7(c,"M-4 -19l-1 10 M1 -19v10 M5 -19l1 9","#6485a2");
+  }else{
+    shape7(c,"M-9 -33h18l7 12 -4 6 -4 -3 4 9 -22 1 3 -10 -5 3 -5 -5Z","#b94150");
+    shape7(c,"M-9 -29l8 4 10 -4 -1 5 -9 3 -8 -3Z","#df7465",null);
+    line7(c,"M0 -31l3 5v13 M3 -23h4 M3 -19h4 M-10 -12l19 -1","#edbd70",1.6);
+  }
+  for(const x of [-14,13])arc7(c,x,-17,2.8,3.1,actorArt[id].skin,pen);
+  c.save();c.translate(0,-33);c.scale(1,.66);c.translate(0,33);
+  animeFace(c,id,t,face,emotion);c.restore();
+  c.restore();return true;
+}
+
+function drawProportionalPortrait(c,id,x,y,scale,t,pose="neutral"){
+  c.save();c.translate(x,y);c.scale(scale,scale);
+  if(!actorArt[id]){
+    if(id==="hata"){
+      shape7(c,"M-58 38L-44 7 -22 -9 23 -7 49 8 61 38Z","#9c6a91");
+      shape7(c,"M-28 -16 Q-54 -41 -38 -67 Q-27 -88 2 -84 Q48 -89 43 -44 Q38 -23 19 -13Z","#b1c586");
+      line7(c,"M-5 -82q-3 -20 9 -22","#eef4cf",3);
+      arc7(c,5,-107,5,5,"#edbd79");
+      arc7(c,-12,-53,7,4,"#f9f5de",pen);arc7(c,15,-53,7,4,"#f9f5de",pen);
+      arc7(c,-11,-53,2,2,pen);arc7(c,14,-53,2,2,pen);
+      if(pose==="shock")arc7(c,4,-31,5,7,"#5a394a");else line7(c,"M-7 -31q11 5 19 -2","#6c4c58",2);
+    }else{
+      const color=id==="okita"?"#9c7c61":"#283343";
+      shape7(c,"M-62 45L-49 10 -30 0 -16 -13 H16 L32 0 51 10 62 45Z","#4a515e");
+      shape7(c,"M-26 -47Q-24 -80 0 -83 Q25 -81 28 -49 L18 -22 Q4 -12 -9 -18 -22 -29Z","#e7b892");
+      shape7(c,"M-29 -49Q-37 -82 -11 -89 Q6 -96 29 -81 L33 -63 28 -39 20 -61 5 -56 -1 -67 -21 -54 -25 -35Z",color);
+      if(id==="katsura")shape7(c,"M-27 -63l-7 58 15 10 5 -40 M26 -67l10 65 -14 8 -6 -48Z",color);
+      line7(c,"M-14 -47l9 -1 M6 -48l8 1 M-3 -30h7","#443746",2);
+    }
+    c.restore();return;
+  }
+  const a=actorArt[id];
+  shape7(c,"M-70 46L-58 17 -43 4 -21 -2 -12 -19 14 -18 24 -2 46 4 60 18 70 46Z",id==="player"?"#29394a":id==="shinpachi"?"#8ba9c6":"#ab404c",pen,2.4);
+  shape7(c,"M-21 -7l21 16 23 -16 21 10 -30 29 -15 -11 -13 11 -30 -29Z",id==="kagura"?"#e4ae6d":"#d5e4e4",pen,1.7);
+  shape7(c,"M-24 -54Q-22 -80 -2 -82 Q18 -80 24 -61 L22 -36 12 -21 0 -16 -12 -21 -24 -38Z",a.skin,pen,1.9);
+  shape7(c,"M-23 -61l6 19 6 15 14 11 -14 -4 -11 -15Z","#d4947e",null);
+  c.save();c.translate(0,-7);c.scale(1.65,1.54);
+  shape7(c,a.fringe,a.hair,pen,1);
+  line7(c,"M-11 -57q6 -9 15 -5 m2 3l6 2",a.shade,1.5);
+  c.restore();
+  if(id==="kagura"){for(const q of [-28,28])arc7(c,q,-64,8,10,"#30384a","#dcb472");}
+  const blink=t%3700<100;
+  for(const q of [-10,10]){
+    if(blink||pose==="flat")line7(c,`M${q-5} -48h10`,"#4a3544",2);
+    else{
+      arc7(c,q,-47,5,pose==="shock"?5:3,"#fff4e8","#66474b");arc7(c,q,-47,2,3,a.eyes);arc7(c,q+1,-48.3,.7,.8,"white");
+    }
+  }
+  if(id==="shinpachi")line7(c,"M-19 -52h15l-1 11h-12z M4 -52h15l-2 11H5z M-4 -49h8","#3e4b58",2);
+  if(pose==="shock")arc7(c,1,-30,3.9,5.5,"#743d46");
+  else line7(c,"M-4 -32q5 1 8 0","#955d59",1.4);
+  if(id==="player")line7(c,"M-47 10l20 33 m-17 -11q8 -8 14 1","#62a5b5",2);
+  c.restore();
+}
+
+function drawEchoCreature(c,x,y,t,pose){
+  c.save();c.translate(x,y);
+  const hop=pose==="hop"?Math.abs(Math.sin(t/130))*9:Math.sin(t/330)*1.4;
+  arc7(c,0,0,13,4,"#26344748");
+  c.translate(0,-hop);
+  shape7(c,"M-11 -3 Q-15 -12 -8 -22 L-4 -25 -2 -19 Q3 -22 6 -18 L11 -24 12 -15 Q16 -7 9 -1Z","#a7cdbb","#395445",1.2);
+  arc7(c,-3,-13,1.6,2,"#314a46");arc7(c,5,-13,1.6,2,"#314a46");
+  if(pose==="salute")line7(c,"M9 -11l4 -7","#346559",2);
+  if(pose==="paper")shape7(c,"M0 -7h12v8H0Z","#efead8","#6b6966",.8);
+  if(pose==="wag")line7(c,`M-9 -6q-8 ${Math.sin(t/95)*8-5} -13 -2`,"#517968",2.4);
+  if(pose==="flash")arc7(c,0,-27,3+Math.sin(t/130),3,"#ffd36d");
+  c.restore();
+}
+
+
+const specialInk="#354450";
+const specialPaths=new Map();
+function spShape(c,d,color,outline=specialInk,weight=1.6){
+  let path=specialPaths.get(d);
+  if(!path){path=new Path2D(d);specialPaths.set(d,path);}
+  if(color){c.fillStyle=color;c.fill(path);}
+  if(outline){c.strokeStyle=outline;c.lineWidth=weight;c.lineCap="round";c.lineJoin="round";c.stroke(path);}
+}
+function spOval(c,x,y,rx,ry,color,outline=null){
+  c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);
+  c.fillStyle=color;c.fill();
+  if(outline){c.strokeStyle=outline;c.lineWidth=1;c.stroke();}
+}
+function drawSadaharu(c,t,{face="left",walking=false,react=false}={}){
+  c.save();
+  spOval(c,1,3,48,11,"#1e283e45");
+  c.scale(face==="right"?-1:1,1);
+  c.translate(0,walking?-Math.abs(Math.sin(t/100))*2.8:Math.cos(t/600)*1.2);
+  const tail=react?Math.sin(t/66)*7:Math.sin(t/290)*3;
+  c.save();c.translate(0,tail);
+  spShape(c,"M27 -43 C42 -50 55 -69 47 -80 C38 -94 28 -85 36 -77 C48 -89 56 -83 56 -70 C57 -49 48 -34 36 -30Z","#fff8e8");
+  c.restore();
+  const leg="M-7 -25Q2 -32 9 -23L7 -6Q8 -2 4 1H-7Q-13 -2 -8 -7Z";
+  for(const [i,x] of [-30,-9,18,34].entries()){
+    const stride=walking?Math.sin(t/95+i*Math.PI/2)*5:0;
+    c.save();c.translate(x+stride,i===0||i===2?-4:0);spShape(c,leg,i%2?"#fbf7ed":"#cbd8e1");c.restore();
+  }
+  spShape(c,"M-34 -54 C-9 -63 18 -59 37 -46 Q50 -38 40 -22 C21 -12 -13 -13 -39 -26Z","#fff9ed",specialInk,2);
+  spShape(c,"M-31 -24C-18 -24 13 -16 30 -23L36 -22Q8 -9 -28 -19Z","#d1dce4",null);
+  spShape(c,"M-37 -51Q-20 -53 -17 -44L-19 -28Q-30 -23 -43 -34Z","#c64b50");
+  spOval(c,-27,-31,4,5,"#e6bb6d","#9a694b");
+  c.save();c.translate(react?-3:0,react?Math.sin(t/115)*2:0);
+  spShape(c,"M-68 -50Q-65 -66 -55 -66L-49 -85Q-46 -90 -41 -75L-34 -68  -25 -83Q-19 -84 -19 -66 Q-6 -59 -12 -42 Q-15 -30 -38 -30 Q-60 -32 -68 -50Z","#fffaf0",specialInk,2);
+  spShape(c,"M-53 -68l6-10 3 9 M-31 -68l7-8 1 10","#e4b4a7",null);
+  spOval(c,-55,-51,3.4,4.2,"#302e43");spOval(c,-33,-51,3.5,4.2,"#302e43");
+  spShape(c,"M-61 -57l8 -5 -5 1 M-36 -62l9 5 -4 -1",null,"#4b4858",2);
+  spOval(c,-48,-41,13,6.8,"#dedbd3");
+  spOval(c,-47,-44,5,3.5,"#33333c");
+  spShape(c,react?"M-55 -37Q-47 -26 -40 -37":"M-56 -40q9 9 17 0",null,"#504656",1.5);
+  if(react)spOval(c,-47,-31,3.6,3.2,"#e88b96");
+  c.restore();
+  spShape(c,"M-19 -55Q-8 -49 -9 -39L-17 -25 -24 -30 -18 -43Z","#cf4c52",specialInk,1.2);
+  spOval(c,-15,-33,3,4,"#ecc476","#966d48");
+  c.restore();
+}
+
+function drawElizabeth(c,t,{walking=false,react=false}={}){
+  c.save();spOval(c,0,2,26,8,"#2a30443c");
+  const sway=walking?Math.sin(t/155)*3:Math.sin(t/530)*1.2;
+  c.translate(sway,0);
+  for(const x of [-16,9]){
+    c.save();c.translate(x,walking?Math.sin(t/94+x)*2:0);
+    spShape(c,"M-5 -8Q4 -11 12 -5T10 1H-5Q-11 0 -5 -8Z","#f3c04f");
+    c.restore();
+  }
+  spShape(c,"M-25 -18 Q-30 -42 -17 -61 Q0 -77 17 -61 Q29 -45 28 -17 Q22 -7 1 -7 Q-21 -8 -25 -18Z","#fff8ec",specialInk,1.9);
+  spShape(c,"M-24 -22Q-15 -12 3 -13Q-9 -7 -24 -16Z","#d0dfe4",null);
+  for(const x of [-9,9]){
+    spOval(c,x,-49,4,4.5,"#292c36");
+    spOval(c,x+1,-50,1,1,"#fff9f0");
+  }
+  spShape(c,"M-15 -40Q-2 -46 14 -40Q15 -35 0 -34Q-17 -35 -15 -40Z","#f2c14e");
+  const lift=react?-25+Math.sin(t/290)*2:4;
+  c.save();c.translate(31,-27+lift);
+  spShape(c,"M-2 -9h4v34h-4Z","#947253");
+  spShape(c,"M-17 -24h36v22h-36Z","#c39d6c");
+  spShape(c,"M-14 -21h30v16h-30Z","#fff1cf",null);
+  if(react){
+    c.fillStyle="#4e3e49";c.font="bold 8px sans-serif";c.textAlign="center";
+    c.fillText("已阅",1,-10);
+  }else spShape(c,"M-8 -15H10m-18 4H5",null,"#715c50",1);
+  c.restore();c.restore();
+}
+
+function drawHata73(c,t){
+  c.save();spOval(c,0,2,24,7,"#2a30444a");
+  c.translate(0,Math.sin(t/460)*.8);
+  spShape(c,"M-19 -37Q-25 -27 -23 -6L-14 -1H16L25 -7Q22 -27 17 -37Z","#be535c",specialInk,2);
+  spShape(c,"M-12 -38h24l8 29 -16 5h-19l-3-13Z","#5479b7");
+  spShape(c,"M-19 -36q21 8 37 0l5 8q-23 16-47 2Z","#fff1d9");
+  spShape(c,"M-9 -29l11 4 10-6-7 22h-9Z","#e0b952",null);
+  spShape(c,"M-18 -53Q-21 -67 2 -69Q21 -69 22 -56Q21 -45 12 -39H-9Q-21 -45 -18 -53Z","#c6afd4",specialInk,1.85);
+  spShape(c,"M0 -67Q-6 -75 0 -80Q5 -84 7 -79",null,"#beacd0",3);
+  spOval(c,7,-79,3.4,3.4,"#d1b5cf",specialInk);
+  for(const x of [-7,7]){
+    spOval(c,x,-53,4.7,2.7,"#f4ecdb",specialInk);spOval(c,x,-53,1.6,2.1,"#6e8a6f");
+  }
+  for(const x of [-4,0,4])spOval(c,x,-61,1,1.25,"#695773");
+  spShape(c,"M-5 -46Q1 -43 7 -46",null,"#854f74",1.5);
+  c.restore();
+}
+
+
+
+
 
 
 
@@ -1756,6 +2851,11 @@ function readSlot(storage,slot){
 const palette={
   wood:["#d6ac79","#b78059","#705044"],
   town:["#a3ac96","#d3b38b","#809493"],
+  shrine:["#a6a78c","#c3b69b","#787963"],
+  steel:["#a3aab0","#c1a384","#6d7b87"],
+  alien:["#9ba9a9","#d0baa0","#6d89a2"],
+  night:["#8790a4","#ae9584","#695e7f"],
+  factory:["#87949e","#bb987a","#566476"],
   alley:["#b4a995","#c0a58a","#806f64"],
   roof:["#a3aec0","#c1a9a0","#6d8097"],
   quay:["#8ca7a9","#be9b73","#63888a"],
@@ -1764,11 +2864,11 @@ const palette={
   dojo:["#c6956a","#e1caa1","#826355"],
   workshop:["#9ba6a2","#d4af79","#556c70"],
 };
-function landscapeCamera(width,height,[x,y]){
+function landscapeCamera(width,height,[x,y],mapWidth=WIDTH,mapHeight=HEIGHT){
   const scale=Math.max(width/WIDTH,height/HEIGHT);
   const viewWidth=width/scale,viewHeight=height/scale;
-  return {scale,left:Math.max(0,Math.min(WIDTH-viewWidth,x-viewWidth*.45)),
-    top:Math.max(0,Math.min(HEIGHT-viewHeight,y-viewHeight*.5))};
+  return {scale,left:Math.max(0,Math.min(mapWidth-viewWidth,x-viewWidth*.45)),
+    top:Math.max(0,Math.min(mapHeight-viewHeight,y-viewHeight*.5))};
 }
 
 function createRenderer(canvas){
@@ -1808,7 +2908,43 @@ function createRenderer(canvas){
     }
     label(x+w/2,y+(h>95?h-64:21),name,13);
   }
-  function prop([x,y,w,h,type,name]){
+  function prop([x,y,w,h,type,name],world,t,flash){
+    if(Object.hasOwn(LOCAL_SIGHTS73,type)){
+      rect(x+4,y+4,w,h,"#2e354043");rect(x,y,w,h,type==="kiosk"?"#53697b":"#825e50");
+      rect(x+6,y+8,w-12,h-17,"#e2bb88");label(x+w/2,y+h-8,name,11);return;
+    }
+    if(Object.hasOwn(EDO_DETAILS,type)){
+      rect(x+4,y+4,w,h,"#26374d60");rect(x,y,w,h,type==="idolBoard"?"#814e6b":"#25465b");
+      rect(x+4,y+5,w-8,4,type==="idolBoard"?"#e5ab89":"#8cdec7");
+      label(x+w/2,y+h-8,name,12);return;
+    }
+    if(Object.hasOwn(DAILY_PROPS,type)){
+      const active=flash?.target===type;
+      const jiggle=active&&type==="shelfShop"?Math.sin(t/31)*2:0;
+      c.save();c.translate(jiggle,0);
+      const colors={fridge:"#a9bcc2",sofa:"#b27571",tv:"#475367",manga:"#c09c71",window:"#89b4be",shelfShop:"#8b674e",stand:"#a8886f",lamp:"#596c72",planter:"#967356"};
+      rect(x+3,y+4,w,h,"#28344854");
+      rect(x,y,w,h,colors[type]);
+      if(type==="fridge"){rect(x+5,y+h*.4,w-10,3,"#5f727c");rect(x+w-12,y+9,4,20,"#e3e9e0");}
+      if(type==="sofa"){rect(x+6,y+10,w-12,h-16,"#d58f86");rect(x+w/2,y+10,3,h-16,"#ab706b");}
+      if(type==="tv"||type==="window"){rect(x+6,y+6,w-12,h-12,type==="tv"?(active?"#d0e0e4":"#7299a0"):"#bfd6d6");}
+      if(type==="manga"||type==="stand")for(let i=5;i<w-5;i+=10)rect(x+i,y+5,6,h-10,i%3?"#f6e3bb":"#d99072");
+      if(type==="lamp"){ellipse(x+w/2,y+6,w*.65,10,active?"#ffe5a0":"#dac17b");}
+      if(type==="planter")for(let i=0;i<3;i++)ellipse(x+9+i*10,y+9-i*3,9,10,"#548963");
+      if(type==="shelfShop"){
+        const d=world.discovery.damage;
+        rect(x+4,y+5,w-8,5,"#e0c299");
+        if(d.broken){
+          path([[x+8,y+14],[x+w-5,y+29],[x+w-2,y+37],[x+5,y+22]],"#593e38");
+          if(d.dropped)ellipse(x+w*.6,y+h+14,9,6,"#edc481");
+        }else {
+          for(let i=0;i<Math.min(world.holdings.vendor.mayo??0,6);i++)rect(x+7+i*11,y+13,6,12,"#e5c88a");
+          if(!world.holdings.vendor.mayo)label(x+w/2,y+23,"空",12);
+        }
+      }
+      if(active&&type!=="shelfShop")ellipse(x+w*.88,y+4,4,4,"#ffe5a0");
+      c.restore();return;
+    }
     if(type==="shop"||type==="house"){building(x,y,w,h,type,name);return;}
     if(type==="tree"){tree(x+w/2,y+h-8,1.7);return;}
     if(type==="pond"){
@@ -1846,17 +2982,17 @@ function createRenderer(canvas){
     if(type==="bench")for(let i=9;i<h-10;i+=9)rect(x+4,y+i,w-8,1,"#78533f");
     label(x+w/2,y+h-14,name,13);
   }
-  function terrain(world,map){
-    const {theme,props}=worldMap(world,map);
+  function terrain(world,map,t,flash){
+    const {theme,props,width=WIDTH,height=HEIGHT}=worldMap(world,map);
     const [base,track,edge]=palette[theme];
-    rect(0,0,WIDTH,HEIGHT,base);
-    if(theme==="wood"||theme==="dojo"||theme==="workshop"){
-      for(let y=0;y<HEIGHT;y+=21){
-        rect(0,y,WIDTH,2,"#61402b29");
-        for(let x=(y%4)*23;x<WIDTH;x+=154)rect(x,y,2,21,"#61402b29");
+    rect(0,0,width,height,base);
+    if(theme==="wood"||theme==="dojo"||theme==="workshop"||theme==="factory"){
+      for(let y=0;y<height;y+=21){
+        rect(0,y,width,2,"#61402b29");
+        for(let x=(y%4)*23;x<width;x+=154)rect(x,y,2,21,"#61402b29");
       }
-      rect(0,0,WIDTH,55,"#654749");rect(0,49,WIDTH,10,"#9a6353");
-      rect(0,0,21,HEIGHT,"#715047");rect(WIDTH-21,0,21,HEIGHT,"#715047");
+      rect(0,0,width,55,"#654749");rect(0,49,width,10,"#9a6353");
+      rect(0,0,21,height,"#715047");rect(width-21,0,21,height,"#715047");
       rect(307,331,337,80,"#8d5955");rect(315,338,321,66,"#a96c62");
       for(let i=0;i<9;i++)rect(325+i*38,344,4,53,"#f6c39a46");
       if(theme==="dojo"){
@@ -1864,36 +3000,58 @@ function createRenderer(canvas){
         for(let x=310;x<680;x+=58)rect(x,205,2,134,"#6b795d");
         ellipse(475,266,23,10,"#dcc399");
       }
-      if(theme==="workshop"){
+      if(theme==="workshop"||theme==="factory"){
         for(let x=49;x<930;x+=104){rect(x,45,65,6,"#3f5358");rect(x+7,51,46,3,"#93c4b4");}
         rect(146,330,690,5,"#414f51");rect(146,340,690,2,"#e8b980");
       }
     }else{
-      rect(0,252,WIDTH,144,edge);rect(0,262,WIDTH,119,track);
-      if(theme==="town")rect(432,110,96,157,track);
+      rect(0,252,width,144,edge);rect(0,262,width,119,track);
+      if(theme==="town"){
+        rect(432,110,96,157,track);
+        for(const [x,y] of [[334,64],[675,42],[814,52]]){
+          rect(x,y,39,16,"#466777");rect(x+6,y+5,25,2,"#91d3c0");rect(x+13,y+10,16,2,"#e3b781");
+        }
+      }
+      if(theme==="steel")for(let x=15;x<width;x+=61){rect(x,290,32,2,"#e7d8af");rect(x,385,32,2,"#e7d8af");}
+      if(theme==="alien")for(let x=70;x<width;x+=143){rect(x,236,8,18,"#667c91");ellipse(x+4,234,5,3,"#bae5d5");}
+      if(theme==="shrine"){path([[128,360],[432,221],[553,221],[600,370]],"#cdbf9d");rect(457,231,9,39,"#875c51");rect(514,231,9,39,"#875c51");rect(443,230,91,7,"#875c51");}
+      if(theme==="night")for(let x=105;x<width;x+=142){rect(x,218,4,42,"#62556c");ellipse(x+3,222,9,11,"#d89b88");}
       if(theme==="alley")for(let y=260;y<490;y+=18)rect(70,y,816,1,"#6d594d32");
-      if(theme==="roof"){rect(0,17,WIDTH,32,"#534d61");rect(0,456,WIDTH,9,"#6b6e80");}
-      if(theme==="quay")for(let x=18;x<WIDTH;x+=31)rect(x,258,3,114,"#674a3633");
-      for(let i=0;i<160;i++){
-        const x=(i*109+19)%WIDTH,y=(i*47+31)%HEIGHT;
+      if(theme==="roof"){rect(0,17,width,32,"#534d61");rect(0,456,width,9,"#6b6e80");}
+      if(theme==="quay")for(let x=18;x<width;x+=31)rect(x,258,3,114,"#674a3633");
+      for(let i=0;i<Math.ceil(width*height/3100);i++){
+        const x=(i*109+19)%width,y=(i*47+31)%height;
         rect(x,y,3+i%5,2,y>262&&y<381?"#725d481c":"#51654c3d");
       }
-      for(let x=16;x<WIDTH;x+=48)rect(x,262,29,3,"#fff2bf55");
+      for(let x=16;x<width;x+=48)rect(x,262,29,3,"#fff2bf55");
       for(const [x,y,s] of [[40,449,.8],[220,460,1],[545,462,.9],[902,451,1]])tree(x,y,s);
+      if(width>WIDTH)for(const [x,y,s] of [[1030,177,1.2],[1150,173,.9],[1060,518,1],[1200,543,.85]])tree(x,y,s);
+      if(map==="park"&&height>HEIGHT){
+        rect(960,392,125,215,edge);rect(970,388,105,213,track);
+        rect(976,600,99,5,"#eee0ae");
+      }
       if(theme==="town")for(const x of [346,613]){
         rect(x,188,5,54,"#495666");ellipse(x+2,184,13,8,"#85dcd9");rect(x-7,240,19,5,"#596967");
       }
     }
-    props.forEach(prop);
+    props.forEach(placement=>prop(placement,world,t,flash));
+    if(map==="street"||map==="park"){
+      const sx=(t*.025+118)%1100-70,sy=30+Math.sin(t*.0007)*8;
+      path([[sx-34,sy],[sx-14,sy-8],[sx+22,sy-6],[sx+34,sy+1],[sx+19,sy+7],[sx-23,sy+8]],"#536b7c");
+      rect(sx-14,sy+1,29,2,"#ffdda3");
+    }
     for(const e of worldExits(world,map)){
       const [x,y]=e.at;
       ellipse(x,y,28,15,"#294053a9");ellipse(x,y,20,10,"#f5ce88");
       label(x,y+32,e.name,13);
     }
   }
-  function sprite(x,y,look,name,face,walk,t){
+  function sprite(x,y,look,name,face,walk,t,id,react){
     const step=walk?Math.sin(t/83)*4:0;
     c.save();c.translate(x,y);
+    if(id==="sadaharu"){drawSadaharu(c,t,{face,walking:walk,react});label(0,-101,name,12);c.restore();return;}
+    if(id==="elizabeth"){drawElizabeth(c,t,{walking:walk,react});label(0,-79,name,12);c.restore();return;}
+    if(id==="hata"){drawHata73(c,t);label(0,-93,name,12);c.restore();return;}
     ellipse(0,0,17,6,"#28304650");
     c.translate(0,walk?-Math.abs(step)*.35:Math.sin(t/320)*.8);
     rect(-10,step-7,8,8,"#263345");rect(2,-step-7,8,8,"#263345");
@@ -1912,22 +3070,31 @@ function createRenderer(canvas){
     if(name)label(0,-54,name,13);
     c.restore();
   }
-  return function draw(world,t,walking,fullscreen=false,speaker){
+  const actorTween73=new Map();
+  return function draw(world,t,walking,fullscreen=false,speaker,flash,idle=0){
     const {map,at,face}=world.player;
+    const {width:mapWidth=WIDTH,height:mapHeight=HEIGHT}=worldMap(world,map);
     if(fullscreen&&canvas.clientWidth&&canvas.clientHeight){
       const density=Math.min(globalThis.devicePixelRatio||1,2);
       const width=Math.round(canvas.clientWidth*density),height=Math.round(canvas.clientHeight*density);
       if(canvas.width!==width)canvas.width=width;
       if(canvas.height!==height)canvas.height=height;
-      const {scale,left,top}=landscapeCamera(width,height,at);
+      const {scale,left,top}=landscapeCamera(width,height,at,mapWidth,mapHeight);
       c.setTransform(scale,0,0,scale,-left*scale,-top*scale);
     }else{
       if(canvas.width!==WIDTH)canvas.width=WIDTH;
       if(canvas.height!==HEIGHT)canvas.height=HEIGHT;
-      c.setTransform(1,0,0,1,0,0);
+      const {left,top}=landscapeCamera(WIDTH,HEIGHT,at,mapWidth,mapHeight);
+      c.setTransform(1,0,0,1,-left,-top);
     }
-    terrain(world,map);
-    if(map==="street"&&world.street.active){
+    terrain(world,map,t,flash);
+    for(const drop of world.discovery.drops){
+      if(drop.map!==map)continue;
+      const [x,y]=drop.at;
+      ellipse(x,y,11,6,"#29344065");rect(x-5,y-11,10,9,"#f3cb89");
+    }
+    const focus=visibleTownEvent(world);
+    if(focus?.id==="street"&&world.street.active){
       const event=STREET_EVENTS[world.street.active.id];
       const [x,y]=event.at;
       ellipse(x,y,28,13,"#694b3880");
@@ -1946,6 +3113,9 @@ function createRenderer(canvas){
         }else if(id==="clock"){
           ellipse(x,y-18,14,14,"#805643");ellipse(x,y-18,11,11,"#f5d895");
           rect(x-1,y-25,2,8,"#4c3f42");rect(x,y-19,5,2,"#4c3f42");
+        }else if(id==="justaway"){
+          rect(x-6,y-24,12,23,"#bc8c66");ellipse(x,y-20,7,5,"#e5c27e");
+          rect(x-10,y-13,20,2,"#735b46");
         }else if(id==="bell"){
           ellipse(x,y-11,12,9,"#cf914a");rect(x-13,y-8,26,5,"#edb568");
         }else{
@@ -1963,14 +3133,35 @@ function createRenderer(canvas){
       rect(x-6,y-22,12,12,"#ffca65");
       rect(x-7,y-24,14,3,"#654e46");
     }
-    const actors=Object.entries(world.actors).filter(([,a])=>a.map===map).map(([id,a])=>({at:a.at,look:PEOPLE[id],face:"down"}));
+    const actors=Object.entries(world.actors).filter(([,a])=>a.map===map).map(([id,a])=>{
+      let pose=actorTween73.get(id);
+      if(!pose||pose.map!==a.map){pose={map:a.map,from:a.at,to:a.at,start:t};actorTween73.set(id,pose);}
+      else if(pose.to[0]!==a.at[0]||pose.to[1]!==a.at[1]){
+        pose={map:a.map,from:pose.to,to:[...a.at],start:t};actorTween73.set(id,pose);
+      }
+      const p=Math.min(1,Math.max(0,(t-pose.start)/520));
+      return {id,at:[pose.from[0]+(pose.to[0]-pose.from[0])*p,pose.from[1]+(pose.to[1]-pose.from[1])*p],
+        look:PEOPLE[id],face:a.face??"down",walking:p<1&&a.movingUntil>=world.minute};
+    });
+    actors.push(...ambientResidents73(world,t));
     for(const npc of customPeople(world,map))actors.push({at:npc.at,look:npc,face:"down"});
-    if(map==="street"&&world.experience.stage==="market"){
-      const queue=[{at:[246,326],coat:"#736992"},{at:[267,351],coat:"#758759"},{at:[286,368],coat:"#b48666"}];
+    if(focus?.id==="crisis"&&world.experience.stage==="market"){
+      const queue=[{at:[246,326],coat:"#736992"}];
       for(const q of queue)actors.push({at:q.at,look:{coat:q.coat,hair:"#5a5053",name:""},face:"up"});
     }
-    actors.push({at,look:PLAYER,face,walking});
-    actors.sort((a,b)=>a.at[1]-b.at[1]).forEach(a=>sprite(...a.at,a.look,a.look.name,a.face,a.walking,t));
+    actors.push({id:"player",at,look:PLAYER,face,walking});
+    actors.sort((a,b)=>a.at[1]-b.at[1]).forEach(a=>{
+      if(a.species){
+        const [x,y]=a.at;ellipse(x,y,12,5,"#2d405438");
+        if(a.species===1){ellipse(x,y-14,12,17,a.look.coat);ellipse(x,y-28,8,11,"#9bcac0");ellipse(x-3,y-31,2,4,"#37434e");}
+        else{path([[x-10,y-4],[x-15,y-24],[x,y-32],[x+15,y-24],[x+10,y-4]],"#857593");ellipse(x,y-23,9,5,"#bcc6a0");}
+      }else sprite(...a.at,a.look,a.look.name,a.face,a.walking,t,a.id,speaker===a.id||flash?.target===a.id);
+    });
+    if(world.anime.pet.stage==="carrying")drawEchoCreature(c,at[0]+24,at[1]+8,t,world.anime.pet.pose);
+    if(world.anime.work.stage==="stand"&&world.actors.hasegawa.map===map){
+      const [x,y]=world.actors.hasegawa.at;
+      rect(x+17,y-6,44,15,"#ba8d64");label(x+39,y-9,"纸箱摊",11);
+    }
     if(speaker){
       const talking=speaker==="player"?world.player:world.actors[speaker];
       if(talking?.map===map){
@@ -1978,12 +3169,23 @@ function createRenderer(canvas){
         ellipse(x,y-75,6,5,"#f6c47c");
       }
     }
-    if(map==="street"&&world.experience.stage==="market"){
+    if(focus?.id==="crisis"&&world.experience.stage==="market"){
       rect(273,238,108,21,"#8c4b47");
       label(327,253,"空瓶券 · 限时挂牌",12);
     }
+    const courier=world.actors.hasegawa;
+    if(courier?.map===map&&["open","hired","carrying"].includes(world.simulation.contracts.delivery?.stage)){
+      const [cx,cy]=courier.at;
+      rect(cx+12,cy-28,10,13,world.simulation.contracts.delivery.stage==="carrying"?"#b18563":"#f6dfba");
+      if(world.simulation.contracts.delivery.stage!=="carrying")rect(cx+14,cy-24,6,1,"#7e695b");
+    }
+    if(flash?.target==="sofa")label(at[0]+16,at[1]-42,"z",14);
+    if(idle>20000&&!walking&&map==="office")label(at[0]+15,at[1]-46,"…",14);
+    if(flash&&["fail","reward","break"].includes(flash.tone)){
+      label(at[0]+23,at[1]-29,flash.tone==="reward"?"+":flash.tone==="break"?"!":"?",16);
+    }
     const hour=world.minute/60%24;
-    if(hour<7||hour>=19)rect(0,0,WIDTH,HEIGHT,hour<6||hour>=21?"#161f5265":"#69425b35");
+    if(hour<7||hour>=19)rect(0,0,mapWidth,mapHeight,hour<6||hour>=21?"#161f5265":"#69425b35");
   };
 }
 
@@ -1996,10 +3198,13 @@ function createRenderer(canvas){
 
 
 
-const labels={bag:"背包",map:"街区地图",log:"万事屋工作日志",phone:"手机",news:"江户日报",story:"故事簿",business:"万事屋经营与收藏",annual:"年度历史报告",editor:"内容编辑器",minigame:"小游戏终端",street:"街头事件",save:"存档管理",talk:"交谈",prop:"查看"};
+
+
+
+const labels={bag:"背包",map:"街区地图",log:"万事屋工作日志",phone:"手机",news:"江户日报",story:"故事簿",business:"万事屋经营与收藏",annual:"年度历史报告",editor:"内容编辑器",dialogue:"对白回顾",neighbors:"街坊与势力",minigame:"小游戏终端",street:"街头事件",save:"存档管理",talk:"交谈",prop:"查看"};
 const title = (panel,id,world) => panel==="talk"?resident(world,id)?.name??"交谈":labels[panel];
 
-function renderPanel(body,{panel,id,world,action,slotInfo,save,load,exportFile,importFile,toggleHints,hints,navigate}){
+function renderPanel(body,{panel,id,world,action,slotInfo,save,load,exportFile,importFile,toggleHints,hints,navigate,soundOn,toggleSound,playFilm}){
   function add(type,text,parent=body,className){
     const el=document.createElement(type);el.textContent=text;
     if(className)el.className=className;
@@ -2026,16 +3231,52 @@ function renderPanel(body,{panel,id,world,action,slotInfo,save,load,exportFile,i
     if(!inventory.length)add("p","背包是空的。");
     for(const [item,data] of inventory){
       const buttons=row(data.name+" × "+count(world,"player",item));
+      if(!data.tags.includes("live"))button(buttons,"放下",()=>action("dropItem",{id:item}));
+      if(item==="justaway")button(buttons,"查看样品",()=>action("inspectJustaway"));
+      if(item==="echoPet"){
+        const visitors=eligiblePetTargets(world,nearby(world).filter(t=>t.kind==="talk").map(t=>t.id));
+        for(const id of visitors)button(buttons,"让它见见"+resident(world,id).name,()=>action("showPet",{id}));
+      }
       if(data.tags.includes("food"))button(buttons,"吃",()=>action("use",{item}),world.player.energy===100);
     }
   }else if(panel==="map"){
-    for(const [key,map] of worldMapEntries(world)){
-      row(map.name+(key===world.player.map?" · 你在这里":""));
-      add("p","可通往 "+worldExits(world,key).map(e=>e.name).join("、"),body,"muted");
+    const known=new Set([world.player.map,...Object.keys(world.expansion.visited),...worldExits(world,world.player.map).map(exit=>exit.to)]);
+    const district=REGION_BY_MAP73[world.player.map];
+    if(district)add("p","当前街区 · "+district.name);
+    const overview=add("details","",body,"edition");
+    add("summary","江户全域",overview);
+    const chart=add("canvas","",overview,"district-overview");
+    chart.width=960;chart.height=490;
+    chart.setAttribute("aria-label","江户各街区的连接图");
+    const chartCtx=chart.getContext("2d");
+    const revealed=new Set(DISTRICTS73.filter(g=>g.rooms.some(id=>known.has(id))).map(g=>g.id));
+    if(chartCtx){
+      const positions=Object.fromEntries(DISTRICTS73.map(g=>[g.id,g.at]));
+      chartCtx.fillStyle="#192534";chartCtx.fillRect(0,0,960,490);
+      for(const [a,b] of DISTRICT_LINKS73){
+        chartCtx.strokeStyle=revealed.has(a)&&revealed.has(b)?"#9cb2bd":"#405361";
+        chartCtx.lineWidth=4;chartCtx.beginPath();chartCtx.moveTo(...positions[a]);chartCtx.lineTo(...positions[b]);chartCtx.stroke();
+      }
+      chartCtx.textAlign="center";chartCtx.font="bold 22px sans-serif";
+      for(const group of DISTRICTS73){
+        const [x,y]=group.at, visible=revealed.has(group.id);
+        chartCtx.fillStyle=group.id===district?.id?"#877050":visible?"#3b5365":"#303f4e";
+        chartCtx.fillRect(x-72,y-21,144,44);chartCtx.fillStyle=visible?"#fff1da":"#96a6b0";
+        chartCtx.fillText(visible?group.name:"未探索",x,y+8,137);
+      }
+    }
+    add("p",DISTRICTS73.filter(g=>revealed.has(g.id)).map(g=>g.name).join("、"),overview,"muted");
+    const local=add("details","",body,"edition");local.open=true;
+    add("summary","已知地点",local);
+    for(const [key,map] of worldMapEntries(world).filter(([key])=>known.has(key))){
+      add("p",map.name+(key===world.player.map?" · 你在这里":""),local);
+      if(key===world.player.map)add("p","步行出口 · "+worldExits(world,key).map(e=>e.name).join("、"),local,"muted");
     }
   }else if(panel==="log"){
     const experience=world.experience;
-    const beat=CRISIS_BEATS[experience.stage];
+    const observed=Object.hasOwn(world.attention.seen,"crisis")||Object.keys(experience.clues).length>0;
+    const beat=observed?CRISIS_BEATS[experience.stage]:null;
+    if(world.discovery.errand==="active")row("早餐跑腿 · 草莓牛奶交给神乐");
     if(beat){
       add("h3","蛋黄酱危机 · "+beat.title);
       if(hints)add("p",beat.hint);
@@ -2049,7 +3290,7 @@ function renderPanel(body,{panel,id,world,action,slotInfo,save,load,exportFile,i
       const state=world.goals[goal]?.status;
       if(state)row(g.name+" · "+(state==="done"?"已完成":"进行中")+"｜"+g.summary);
     }
-    if(!Object.keys(world.goals).length)add("p","暂无委托记录。");
+    if(!Object.keys(world.goals).length&&!beat&&world.discovery.errand!=="active")add("p","还没接委托。",body,"muted");
     for(const [id,job] of Object.entries(world.simulation.contracts)){
       row(CONTRACTS[id].name+" · "+JOB_LABELS[job.stage]);
     }
@@ -2066,22 +3307,28 @@ function renderPanel(body,{panel,id,world,action,slotInfo,save,load,exportFile,i
         if(state.stage==="active")add("p",quest.detail,body,"muted");
       }
     }
-    add("p","近期记录",body,"muted");
-    for(const e of world.history.slice(-14).reverse()){
-      const time=clock(e.minute);
-      row("第 "+time.day+" 日 "+time.time+"　"+e.text);
+    if(world.history.length){
+      const journal=add("details","",body,"edition");
+      add("summary","近期记录",journal);
+      for(const e of world.history.slice(-10).reverse())add("p",e.text,journal,"muted");
     }
+
   }else if(panel==="phone"){
-    add("p","松风杂货营业时间为 08:00–20:00。");
+    button(row("对白回顾"),"打开",()=>navigate("dialogue"));
+    if(world.discovery.known.relations||world.discovery.known.factions)button(row("街坊与势力"),"打开",()=>navigate("neighbors"));
+    button(row("提示音"),soundOn?"静音":"开启",toggleSound);
     add("p","当前位置 · "+worldMap(world,world.player.map).name,body,"muted");
-    const timeActions=row("推进游戏时间");
-    button(timeActions,"等一小时",()=>action("wait"));
-    button(timeActions,"等一天",()=>action("waitDays",{days:1}));
-    button(timeActions,"等三十天",()=>{
-      if(confirm("推进 30 个游戏日？期间委托、经营与剧情仍会运行。"))action("waitDays",{days:30});
-    });
-    button(row("查阅街区与万事屋记录"),"年度报告",()=>navigate("annual"));
-    button(row("设置自己的委托、人物与篇章"),"内容编辑器",()=>navigate("editor"));
+    const known=world.discovery.known;
+    button(row("时间"),"等一小时",()=>action("wait"));
+    if(known.business){
+      button(row("年度账目"),"年度报告",()=>navigate("annual"));
+      button(row("制作和分享"),"内容编辑器",()=>navigate("editor"));
+      const timeActions=row("继续等待");
+      button(timeActions,"等一天",()=>action("waitDays",{days:1}));
+      button(timeActions,"等三十天",()=>{
+        if(confirm("推进 30 个游戏日？"))action("waitDays",{days:30});
+      });
+    }
     button(row("操作提示"),hints?"关闭":"开启",toggleHints);
   }else if(panel==="minigame"){
     const games=playableMinigames(world);
@@ -2103,6 +3350,9 @@ function renderPanel(body,{panel,id,world,action,slotInfo,save,load,exportFile,i
     const data=world.expansion;
     const {counter}=data;
     const atDesk=nearby(world).some(target=>target.kind==="prop"&&target.id==="counter");
+    if(count(world,"player","justaway")&&!data.collection.justaway){
+      button(row("JUSTAWAY 样品"),"摆出来",()=>action("displayJustaway"),!atDesk);
+    }
     const capacity=STOCK_CAPACITY[counter.level];
     const stocked=Object.values(counter.stock).reduce((sum,n)=>sum+n,0);
     add("p","寄售柜 · "+(counter.open?"营业中":"暂停营业")+" · "+stocked+" / "+capacity);
@@ -2110,7 +3360,7 @@ function renderPanel(body,{panel,id,world,action,slotInfo,save,load,exportFile,i
     const admin=row("寄售柜管理");
     button(admin,counter.open?"暂停营业":"开始营业",()=>action("counterToggle"),!atDesk);
     if(!counter.level)button(admin,"扩容 "+COUNTER_UPGRADE+" 円",()=>action("counterUpgrade"),!atDesk||world.money.player<COUNTER_UPGRADE);
-    for(const [item,spec] of Object.entries(ITEMS)){
+    for(const [item,spec] of Object.entries(ITEMS).filter(([,spec])=>spec.tags.includes("trade"))){
       const inBag=count(world,"player",item);
       const inCounter=counter.stock[item]??0;
       const buttons=row(spec.name+" · 柜内 "+inCounter+" / 背包 "+inBag);
@@ -2143,6 +3393,13 @@ function renderPanel(body,{panel,id,world,action,slotInfo,save,load,exportFile,i
     });
   }else if(panel==="story"){
     const s=world.story;
+    const episode=world.anime.pet;
+    if(episode.stage!=="offered"){
+      const buttons=row("第一话 · "+EPISODE_TITLE);
+      if(episode.outcome){add("p",PET_ENDINGS[episode.outcome]);button(buttons,"重看片尾",()=>playFilm("ending"));}
+      else {add("p","回声兽在身边。带它见见街坊，再送回皇子身边。");button(buttons,"看片段",()=>playFilm("pet-intro"));}
+      if(episode.stage==="epilogue")add("p","后日谈 · 外交处换了牌子：可以打招呼，别教它加班。");
+    }
     if(Object.hasOwn(PROLOGUE_HINTS,s.prologue)){
       add("p","序章 · "+OPENING_TITLE);
       button(row(PROLOGUE_HINTS[s.prologue]),"跳过序章",()=>action("skipPrologue"));
@@ -2168,6 +3425,22 @@ function renderPanel(body,{panel,id,world,action,slotInfo,save,load,exportFile,i
         add("p",chapter.text);
         if(state.stage==="open")button(header,"标记读完",()=>action("readCustomChapter",{packId:pack.id,id:chapter.id}));
       }
+    }
+  }else if(panel==="dialogue"){
+    if(!world.discovery.dialogue.length)add("p","还没有听到对白。",body,"muted");
+    for(const line of world.discovery.dialogue.slice().reverse())row((resident(world,line.speaker)?.name??"银时")+" · "+line.line);
+  }else if(panel==="neighbors"){
+    if(world.discovery.known.relations){
+      for(const id of ["shinpachi","kagura","sadaharu","hasegawa"]){
+        const person=resident(world,id);
+        if(world.actors[id].knowledge.length||world.actors[id].relationship>0||world.experience.team.includes(id)){
+          row(person.name+" · "+(world.experience.team.includes(id)?"同行中":world.actors[id].relationship>0?"熟悉":"见过"));
+        }
+      }
+    }
+    if(world.discovery.known.factions){
+      row("真选组 · 屯所和值班室");
+      row("桂的搬运线 · 河岸公园");
     }
   }else if(panel==="street"){
     if(world.street.active?.id===id){
@@ -2224,6 +3497,22 @@ function renderPanel(body,{panel,id,world,action,slotInfo,save,load,exportFile,i
     const working=job&&["katsura","hasegawa","vendor"].includes(id);
     const fed=id==="hijikata"&&count(world,id,"mayo");
     add("p",contextualLine(world,id)??(working?JOB_LABELS[job.stage]:fed?"午饭问题解决了。现在该管街上的事了。":person.line));
+    if(id==="shinpachi"&&world.discovery.errand==="suggested")button(row("买一盒草莓牛奶"),"接下跑腿",()=>action("firstErrand"));
+    if(id==="kagura"&&["suggested","active"].includes(world.discovery.errand)&&count(world,"player","milk")){
+      button(row("草莓牛奶"),"递给神乐",()=>action("checkout"));
+    }
+    if(id==="hata"){
+      const pet=world.anime.pet;
+      if(pet.stage==="offered")button(row(EPISODE_TITLE),"暂时代管",()=>action("petContract"));
+      if(pet.stage==="carrying")button(row("回声兽"),"交还皇子",()=>action("returnPet"));
+      if(pet.stage==="epilogue")add("p","这次我们把字写小了一点。上回字太大，反而有人排队摸。");
+    }
+    if(id==="hasegawa"){
+      const status={seeking:"正准备去递简历。",employed:"有一份短工，今天能自己买饭。",stand:"纸箱柜台今天开张。"};
+      add("p",status[world.anime.work.stage],body,"muted");
+      if(world.anime.work.stage==="stand"&&count(world,id,"justaway"))button(row("纸箱柜台"),"买样品 75 円",()=>action("buyBoxStand"));
+    }
+    if(id==="sadaharu")button(row("定春抬起头"),"摸摸",()=>action("pet",{id:"sadaharu"}));
     if(["shinpachi","kagura"].includes(id)){
       const following=world.experience.team.includes(id);
       button(row(following?"同行中":"可同行"),following?"在这里分别":"一起走",()=>action("companion",{id}));
@@ -2268,7 +3557,7 @@ function renderPanel(body,{panel,id,world,action,slotInfo,save,load,exportFile,i
       for(const [chainId,job] of Object.entries(world.street.jobs)){
         if(job.stage==="open")button(row(CHAIN_JOBS[chainId].name),"登记",()=>action("acceptChain",{id:chainId}),job.accepted);
       }
-      for(const [item,data] of Object.entries(ITEMS)){
+      for(const [item,data] of Object.entries(ITEMS).filter(([,spec])=>spec.tags.includes("trade"))){
         const stock=count(world,id,item);
         const buttons=row(data.name+" · 库存 "+stock);
         button(buttons,"买 "+data.price,()=>action("buy",{id,item}),!stock);
@@ -2276,11 +3565,29 @@ function renderPanel(body,{panel,id,world,action,slotInfo,save,load,exportFile,i
       }
     }else{
       for(const [item,data] of Object.entries(ITEMS)){
-        if(count(world,"player",item))button(row(data.name),"交给"+person.name,()=>action("gift",{id,item}));
+        if(!data.tags.includes("live")&&count(world,"player",item))button(row(data.name),"交给"+person.name,()=>action("gift",{id,item}));
       }
     }
   }else if(panel==="prop"){
     storyActions("prop",id);
+    if(id==="ferry")button(row("公共摆渡"),"搭船 · 12 円",()=>action("rideShuttle"));
+    else if(Object.hasOwn(LOCAL_SIGHTS73,id))button(row("街边设施"),"看一眼",()=>action("inspectSight",{id}));
+    if(Object.hasOwn(EDO_DETAILS,id)){
+      button(row(EDO_DETAILS[id].name),"查看",()=>action("inspectEdo",{id}));
+      if(id==="factoryDesk"&&!world.anime.sample)button(row("出库样品"),"领一件",()=>action("factorySample"));
+    }
+    if(Object.hasOwn(DAILY_PROPS,id)){
+      const object=DAILY_PROPS[id], damage=world.discovery.damage;
+      const controls=row(object.name);
+      button(controls,id==="shelfShop"?"查看":"碰一碰",()=>action("inspectDaily",{id}));
+      if(id==="sofa")button(controls,"歇会儿",()=>action("rest"));
+      if(id==="stand")button(controls,"看报",()=>navigate("news"));
+      if(id==="shelfShop"){
+        button(controls,"摇一下",()=>action("rattleShelf",{id}),damage.broken);
+        if(damage.dropped)button(controls,"捡起 "+ITEMS[damage.dropped].name,()=>action("takeDropped",{id}));
+        if(damage.broken)button(controls,"赔修 35 円",()=>action("repairShelf",{id}));
+      }
+    }
     if(Object.hasOwn(DISTRICT_PROPS,id)){
       const prop=DISTRICT_PROPS[id];
       add("p",prop.name);
@@ -2402,6 +3709,226 @@ function installJoystick(pad,isRotated){
   pad.onpointercancel=release;
   pad.onlostpointercapture=release;
   return {reset,read:()=>vector};
+}
+
+
+const tones={soft:[440,.09],tap:[225,.06],coin:[780,.12],reward:[660,.18],break:[135,.22],fail:[160,.1],step:[290,.045]};
+function feedbackAudio(){
+  let ctx, enabled=true, last=0;
+  return {
+    active:()=>enabled,
+    toggle(){enabled=!enabled;},
+    play(kind){
+      const Tone=globalThis.AudioContext??globalThis.webkitAudioContext;
+      if(!Tone||!enabled)return;
+      try{
+        ctx??=new Tone();
+        if(ctx.state==="suspended")ctx.resume().catch(()=>{});
+        if(ctx.currentTime-last<.065&&last>0)return;
+        const [hz,seconds]=tones[kind]??tones.tap;
+        last=ctx.currentTime;
+        const wave=ctx.createOscillator(), gain=ctx.createGain();
+        wave.type=kind==="break"?"triangle":"sine";
+        wave.frequency.setValueAtTime(hz,last);
+        wave.frequency.exponentialRampToValueAtTime(hz*(kind==="reward"?1.35:.83),last+seconds);
+        gain.gain.setValueAtTime(.038,last);gain.gain.exponentialRampToValueAtTime(.0001,last+seconds);
+        wave.connect(gain).connect(ctx.destination);wave.start(last);wave.stop(last+seconds);
+      }catch{}
+    },
+  };
+}
+
+
+
+function box72(c,x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h);}
+function disk72(c,x,y,r,color){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=color;c.fill();}
+function polygon72(c,points,color){
+  c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));
+  c.closePath();c.fillStyle=color;c.fill();
+}
+function skyline72(c,shift,color,base,neon){
+  for(let i=-1;i<10;i++){
+    const x=i*109+shift,h=44+(i*29+178)%71;
+    box72(c,x+3,base-h,93,h,color);
+    polygon72(c,[[x-7,base-h+4],[x+18,base-h-23],[x+78,base-h-23],[x+107,base-h+4]],color);
+    if(neon&&i%3===1){
+      box72(c,x+12,base-h+12,52,9,"#7cd1c5");box72(c,x+20,base-h+16,31,2,"#153748");
+    }
+  }
+}
+function ship72(c,x,y,size,shade="#667788"){
+  c.save();c.translate(x,y);c.scale(size,size);
+  polygon72(c,[[-95,10],[-59,-11],[-17,-15],[-5,-27],[45,-26],[83,-11],[102,5],[73,16],[-60,20]],shade);
+  polygon72(c,[[-70,17],[79,13],[47,28],[-41,25]],"#263949");
+  for(let p=-44;p<=56;p+=17)box72(c,p,3,7,3,"#f5bf76");
+  c.restore();
+}
+function paintCut72(canvas,cut,p,elapsed,still){
+  const c=canvas.getContext("2d");if(!c)return;
+  const dy=cut.pan?.[1]??0,dx=cut.pan?.[0]??0;
+  const z=still?1:(cut.zoom?.[0]??1)+((cut.zoom?.[1]??1)-(cut.zoom?.[0]??1))*p;
+  const shake=!still&&cut.shake?Math.sin(elapsed*.04)*cut.shake:0;
+  c.setTransform(1,0,0,1,0,0);
+  if(cut.scene==="approved"){
+    box72(c,0,0,960,520,"#111927");
+    cut.layers.forEach((layer,i)=>{const zoom=1.06+i*.02, pan=still?0:(p-.5)*i*13;
+      c.drawImage(layer,(960-960*zoom)/2+pan,(520-520*zoom)/2,960*zoom,520*zoom);
+    });
+    if(p<.12)box72(c,0,0,960,520,"rgba(12,17,26,"+(1-p/.12)*.77+")");
+    return;
+  }
+  const mode=cut.scene;
+  const palette72=mode==="old"?["#4e515d","#dfaa7f"]:mode==="war"?["#302832","#a14e45"]:mode==="counter"?["#4c3c50","#9f6a63"]:["#151d32","#4b737c"];
+  const grad=c.createLinearGradient(0,0,0,520);
+  grad.addColorStop(0,palette72[0]);grad.addColorStop(1,palette72[1]);
+  box72(c,0,0,960,520,grad);
+  c.save();c.translate(480+(still?0:p*dx)+shake,260+(still?0:p*dy*.7));c.scale(z,z);c.translate(-480,-260);
+  if(["old","arrival","future","war"].includes(mode)){
+    disk72(c,690,156,82,mode==="war"?"#d78662":"#f3c987");
+    polygon72(c,[[0,305],[98,269],[205,298],[344,213],[483,295],[580,250],[736,293],[954,253],[1100,323],[1100,530],[0,530]],"#586474");
+    skyline72(c,!still?-p*26:0,mode==="war"?"#593e48":"#3c5c69",388,mode==="future");
+    skyline72(c,!still?-p*53:0,mode==="war"?"#302934":"#233b4a",494,mode==="future");
+    if(mode==="arrival"||mode==="future"){
+      ship72(c,mode==="arrival"?702-(still?0:p*317):442+(still?0:p*290),140,mode==="arrival"?1.72:.65);
+      if(mode==="future")ship72(c,145+(still?0:p*250),216,.36,"#87958b");
+    }
+    if(mode==="war"){
+      for(const [i,x] of [310,493,640].entries()){
+        box72(c,x,318+i*14,10,118,"#221d25");
+        polygon72(c,[[x-20,362+i*9],[x+11,317+i*14],[x+37,370+i*9],[x+10,505]],"#221d25");
+        polygon72(c,[[x+1,363],[x+69,286-i*12],[x+74,281-i*12],[x+11,371]],"#efd1ad");
+      }
+    }
+  }
+  if(mode==="counter"){
+    for(let i=0;i<11;i++)box72(c,i*91,50,8,411,"#523a44");
+    box72(c,-25,384,1010,131,"#a77a64");
+    box72(c,85,311,220,81,"#866052");
+    box72(c,106,322,173,43,"#4c3d49");
+    box72(c,135,330,45,29,"#f8d699");
+    drawEchoCreature(c,766,362,elapsed,cut.pose==="shock"?"hop":"calm");
+  }
+  if(mode==="op"||mode==="logo"){
+    c.globalAlpha=.57;
+    polygon72(c,[[0,0],[630,0],[341,520],[0,520]],cut.accent??"#ba8257");
+    polygon72(c,[[690,0],[960,0],[960,520],[535,520]],"#3b4f65");
+    c.globalAlpha=1;
+    if(mode==="op"){
+      const fighter=cut.portrait;
+      if(fighter==="player"){
+        for(const [i,id] of ["player","shinpachi","kagura"].entries()){
+          c.save();c.translate(277+i*175+(still?0:p*33),371+i*13);c.scale(3.1,3.1);drawAnimeActor(c,id,elapsed,{walking:!still});c.restore();
+        }
+      }else{
+        drawProportionalPortrait(c,fighter,567,341,3.15,elapsed);
+        if(fighter==="katsura")ship72(c,790,140,.48);
+      }
+    }
+  }
+  if(cut.portrait&&mode==="counter")drawProportionalPortrait(c,cut.portrait,612,352,3.4,cut.freeze?1200:elapsed,cut.pose);
+  c.restore();
+  if(cut.speed){
+    c.globalAlpha=.34;
+    for(let i=0;i<17;i++){
+      const sx=(i*83+(still?0:elapsed*.14))%1210-110,sy=(i*47)%496;
+      polygon72(c,[[sx,sy],[sx+226,sy-69],[sx+23,sy+5]],"#fae2b3");
+    }
+    c.globalAlpha=1;
+  }
+  if(p<.11||p>.93){
+    const a=p<.11?(1-p/.11)*.62:(p-.93)/.07*.45;
+    box72(c,0,0,960,520,"rgba(11,15,24,"+a+")");
+  }
+}
+function score72(){
+  let audio;
+  const keys=[45,52,57,60,57,55,52,48,45,52,55,64,60,57,55,48];
+  function play(index,op){
+    const Audio=globalThis.AudioContext??globalThis.webkitAudioContext;
+    if(!Audio)return;
+    try{
+      audio??=new Audio();
+      if(audio.state==="suspended")audio.resume().catch(()=>{});
+      const begin=audio.currentTime;
+      for(let n=0;n<(op?6:3);n++){
+        const at=begin+n*(op?.18:.42),osc=audio.createOscillator(),gain=audio.createGain();
+        osc.type=op?"triangle":"sine";
+        osc.frequency.value=440*Math.pow(2,(keys[(index*3+n)%keys.length]-69+(op?12:0))/12);
+        gain.gain.setValueAtTime(.0001,at);gain.gain.exponentialRampToValueAtTime(.052,at+.035);
+        gain.gain.exponentialRampToValueAtTime(.0001,at+(op?.28:1.05));
+        osc.connect(gain).connect(audio.destination);osc.start(at);osc.stop(at+(op?.29:1.06));
+      }
+    }catch{}
+  }
+  return {play,stop(){try{if(audio?.state==="running")audio.suspend().catch(()=>{});}catch{}}};
+}
+
+function makeCinema(root,{onEnter,onLoad,onFinish}={}){
+  if(!root)return {active:()=>false,landing(){},run(){},frame(){}};
+  const node=id=>root.querySelector("#"+id);
+  const canvas=node("film-canvas");
+  if(!canvas)return {active:()=>false,landing(){},run(){},frame(){}};
+  const card=node("film-card"),caption=node("film-caption"), sound=score72();
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+  let reel=null,index=0,from=0,shown=-1,live=false,muted=false,spoken=false,pauseAt=null;
+  function done(){
+    live=false;reel=null;root.hidden=true;sound.stop();globalThis.speechSynthesis?.cancel();
+    onFinish?.();
+  }
+  function run(cuts,opening=false){
+    live=true;reel=cuts;index=0;from=performance.now();shown=-1;pauseAt=null;
+    node("film-pause").textContent="暂停";
+    root.hidden=false;root.classList.remove("film-landing");
+    node("film-next").hidden=false;node("film-load").hidden=true;
+    node("film-play").hidden=true;node("film-skip").textContent="跳过演出";
+    if(opening)onEnter?.();
+  }
+  function landing(){
+    live=true;reel=null;root.hidden=false;root.classList.add("film-landing");
+    card.textContent="银魂　万事屋物语";
+    caption.textContent="江户 · 一间还在营业的万事屋";
+    paintCut72(canvas,{scene:"future",pan:[0,0]},.35,200,true);
+  }
+  function next(now){globalThis.speechSynthesis?.cancel();if(++index>=reel.length){done();return;}from=now;}
+  function speech(line){
+    if(!spoken||!line||!globalThis.SpeechSynthesisUtterance)return;
+    const phrase=new SpeechSynthesisUtterance(line);phrase.lang="zh-CN";phrase.rate=.97;
+    globalThis.speechSynthesis?.speak(phrase);
+  }
+  node("film-play").onclick=()=>{const reel=approvedOpening();if(reel)run(reel,true);};
+  node("film-pause").onclick=()=>{
+    if(!reel)return;
+    const now=performance.now();
+    if(pauseAt!==null){from+=now-pauseAt;pauseAt=null;node("film-pause").textContent="暂停";}
+    else{pauseAt=now;node("film-pause").textContent="继续";sound.stop();globalThis.speechSynthesis?.cancel();}
+  };
+  node("film-skip").onclick=done;
+  node("film-load").onclick=()=>{done();onLoad?.();};
+  node("film-next").onclick=()=>{
+    if(!reel)return;
+    const now=performance.now();next(now);if(pauseAt!==null){pauseAt=now;shown=-1;}
+  };
+  node("film-sound").onclick=()=>{
+    muted=!muted;node("film-sound").textContent=muted?"开启原声":"静音";
+    if(muted)sound.stop();else if(reel&&!reel[index].silence)sound.play(index,reel[index].scene==="op");
+  };
+  node("film-read").onclick=()=>{
+    spoken=!spoken;node("film-read").textContent=spoken?"关闭朗读":"朗读旁白";
+    if(!spoken)globalThis.speechSynthesis?.cancel();else if(reel)speech(reel[index].caption);
+  };
+  return {active:()=>live,landing,run,frame(now){
+    if(!reel)return;
+    now=pauseAt??now;
+    if(now-from>=reel[index].seconds*1000){next(now);if(!reel)return;}
+    const cut=reel[index],time=now-from;
+    if(shown!==index){
+      shown=index;card.textContent=cut.card??"";
+      caption.textContent=cut.caption?(cut.speaker?cut.speaker+" · ":"")+cut.caption:"";
+      if(cut.silence||muted||pauseAt!==null)sound.stop();else sound.play(index,cut.scene==="op");
+      if(pauseAt===null)speech(cut.caption);
+    }
+    paintCut72(canvas,cut,cut.freeze?.43:time/(cut.seconds*1000),cut.freeze?1000:time,reduced.matches);
+  }};
 }
 
 
@@ -2539,7 +4066,7 @@ function createPackEditor(){
     const type=control(questSection.form,"目标类型","select","talk",Object.entries(QUEST_TYPES));
     const target=control(questSection.form,"目标 NPC","select",npcOptions[0]?.[0],npcOptions);
     const destination=control(questSection.form,"目标地图","select",initialMap,mapOptions);
-    const items=Object.entries(ITEMS).map(([id,item])=>[id,item.name]);
+    const items=Object.entries(ITEMS).filter(([,item])=>!item.tags.includes("live")).map(([id,item])=>[id,item.name]);
     const item=control(questSection.form,"交付物品","select",items[0][0],items);
     const quantity=control(questSection.form,"交付数量","input",1);quantity.type="number";quantity.min=1;quantity.max=10;
     function showGoal(){
@@ -2626,16 +4153,46 @@ function createPackEditor(){
 
 
 
+
+
+
 const byId=id=>document.getElementById(id);
 const canvas=byId("world"), panelEl=byId("panel"), input=byId("import");
 const draw=createRenderer(canvas), keys=new Set();
 const stick=installJoystick(byId("joystick"),()=>document.body.classList.contains("rotate-landscape"));
 const renderEditor=createPackEditor();
 const bindings={b:"bag",m:"map",j:"log",p:"phone",n:"news",t:"story",o:"business",y:"annual",u:"editor",escape:"save"};
-let world=createWorld(), panel=null, targetId=null, last=0, accumulator=0, hints=true;
-let shownBeat=0;
+let world=createWorld(), panel=null, targetId=null, last=0, accumulator=0;
+const sound=feedbackAudio();
+const theater=makeCinema(byId("cinema"),{onLoad:()=>openPanel("save"),onFinish(){
+  resetInputs();
+  try{localStorage.setItem("yorozuya-film-072","seen");}catch{}
+}});
+function playFilm(cut){
+  const reel=cut==="opening"?approvedOpening():cut==="ending"?endingCut(world.anime.pet.outcome):PET_INTRO_CUT;
+  if(!reel)return;
+  closePanel();resetInputs();theater.run(reel);
+}
+let flash=null, spokenLine="", featureSignature="!", goalText="", lastMotion=0, bumpAt=0;
 let hudText="", shownLocation="", shownPrompt="";
-const notice=text=>{if(text)byId("notice").textContent=text;};
+function notice(text,tone="tap",speaker=null){
+  if(!text)return;
+  const node=byId("action-feedback");
+  const label=speaker?PEOPLE[speaker]?.name+" · ":"";
+  if(node.textContent!==label+text)node.textContent=label+text;
+  node.dataset.tone=tone;node.hidden=false;
+  flash={until:performance.now()+(tone==="break"?2900:1900),tone,speaker,target:flash?.target};
+}
+function showFeatures(){
+  const known=world.discovery.known;
+  const signature=Object.keys(known).join(",");
+  if(featureSignature===signature)return;
+  featureSignature=signature;
+  for(const button of document.querySelectorAll("#toolbar [data-panel]")){
+    const id=button.dataset.panel;
+    button.hidden=id!=="save"&&!known[id];
+  }
+}
 installLandscape(byId("landscape-mode"),document.body,notice);
 
 function slotInfo(slot){
@@ -2647,7 +4204,7 @@ function slotInfo(slot){
   }catch{return {label:"无法读取",valid:false,occupied:true};}
 }
 function replaceWorld(next){
-  world=next;shownBeat=world.story.lastBeat;accumulator=0;closePanel();
+  world=next;featureSignature="!";spokenLine="";flash=null;byId("action-feedback").hidden=true;accumulator=0;closePanel();
 }
 function render(){
   if(!panel)return;
@@ -2657,8 +4214,8 @@ function render(){
     renderEditor(body,world,action,render);
     return;
   }
-  renderPanel(byId("panel-body"),{panel,id:targetId,world,action,slotInfo,hints,navigate:openPanel,
-    toggleHints(){hints=!hints;render();},
+  renderPanel(byId("panel-body"),{panel,id:targetId,world,action,slotInfo,playFilm,hints:world.discovery.guide,navigate:openPanel,soundOn:sound.active(),toggleSound(){sound.toggle();render();},
+    toggleHints(){action("toggleGuide");},
     save(slot,occupied){
       if(occupied&&!confirm("覆盖此槽位中的存档？"))return;
       try{writeSlot(localStorage,slot,world);notice("已保存到槽位 "+slot+"。");render();}
@@ -2682,25 +4239,33 @@ function render(){
   });
 }
 function openPanel(name,id=null){
+  if(Object.hasOwn(FEATURES,name))discover(world,name);
   panel=name;targetId=id;panelEl.hidden=false;resetInputs();setToolbar(false);render();
 }
 function closePanel(){
   panel=null;targetId=null;panelEl.hidden=true;canvas.focus({preventScroll:true});
 }
 function action(kind,data={}){
-  const previous=world.story.prologue;
   const result=dispatch(world,{kind,...data});
-  const next=world.story.prologue;
-  notice(previous!==next&&next==="shop"?PROLOGUE_HINTS.shop:previous!==next&&next==="done"?"序章完成 · 万事屋今天也没有倒闭。":result.text);render();
+  const feedback=result.feedback;
+  const routine=["nextGoal","toggleGuide","advanceIntro"].includes(kind);
+  if(feedback&&!routine){
+    sound.play(feedback.tone);
+    if(!result.ok||kind!=="talk"||feedback.speaker)notice(feedback.text,feedback.tone,feedback.speaker);
+    if(flash)flash.target=data.id??null;
+  }
+  render();
+
   return result;
 }
 function interact(){
   if(panel){closePanel();return;}
   const target=nearby(world)[0];
-  if(!target){notice("附近没有可交互对象。");return;}
+  if(!target){sound.play("fail");notice("再靠近一点。","fail");return;}
+  if(target.kind==="pickup"){action("pickupItem",{id:target.id});return;}
   if(target.kind==="street"){openPanel("street",target.id);return;}
   if(target.kind==="prop"){
-    openPanel(target.id==="table"?"log":target.id==="counter"?"business":target.id==="arcade"?"minigame":"prop",target.id);return;
+    sound.play("tap");openPanel(target.id==="table"?"log":target.id==="counter"?"business":target.id==="arcade"?"minigame":"prop",target.id);return;
   }
   const result=action(target.kind,{id:target.id});
   if(result.ok&&target.kind==="talk")openPanel("talk",target.id);
@@ -2709,6 +4274,9 @@ function toggle(panelName){if(panel===panelName)closePanel();else openPanel(pane
 byId("close").onclick=closePanel;
 
 byId("touch-interact").onclick=interact;
+byId("goal-cycle").onclick=()=>action("nextGoal");
+byId("skip-guide").onclick=()=>action("skipGuide");
+byId("advance-intro").onclick=()=>action("advanceIntro");
 const toolbarButton=byId("toggle-toolbar");
 function setToolbar(open){
   document.body.classList.toggle("toolbar-open",open);
@@ -2721,6 +4289,10 @@ byId("toolbar").onclick=e=>{
 };
 window.addEventListener("keydown",e=>{
   if(e.ctrlKey||e.altKey||e.metaKey)return;
+  if(theater.active()){
+    if(e.key==="Escape"){e.preventDefault();byId("film-skip").click();}
+    return;
+  }
   if(e.key!=="Escape"&&e.target?.closest?.("input,textarea,select,[contenteditable]"))return;
   const key=e.key.toLowerCase();
   if("wasd".includes(key)&&key.length===1||key.startsWith("arrow")){
@@ -2758,7 +4330,11 @@ const statNodes=["","",""].map(()=>byId("hud").appendChild(document.createElemen
 const pressed=(a,b)=>keys.has(a)||keys.has(b);
 function frame(now){
   const dt=Math.min(50,now-(last||now));last=now;
+  if(theater.active()){
+    theater.frame(now);requestAnimationFrame(frame);return;
+  }
   let walking=false;
+  showFeatures();
   if(!panel&&!document.hidden){
     const input=stick.read();
     const x=input.x+Number(pressed("d","arrowright"))-Number(pressed("a","arrowleft"));
@@ -2768,29 +4344,36 @@ function frame(now){
       const [beforeX,beforeY]=world.player.at;
       dispatch(world,{kind:"move",dx:x*speed,dy:y*speed});
       walking=beforeX!==world.player.at[0]||beforeY!==world.player.at[1];
+      if(walking)lastMotion=now;
+      else if(now-bumpAt>1450){bumpAt=now;sound.play("step");}
     }
     accumulator+=dt;
     if(accumulator>=1600){dispatch(world,{kind:"tick"});accumulator-=1600;}
   }
-  if(world.story.lastBeat!==shownBeat){
-    shownBeat=world.story.lastBeat;
-    notice(world.history.findLast(e=>e.kind==="chapterOpen")?.text);
-  }
+  const recommendation=suggestedGoal(world);
+  if(recommendation!==goalText){goalText=recommendation;byId("goal-cycle").textContent=goalText;}
+  byId("goal-cycle").hidden=!recommendation;
+  byId("skip-guide").hidden=!world.discovery.guide;
+  if(flash&&now>flash.until){flash=null;byId("action-feedback").hidden=true;}
   const speech=panel?null:currentExperienceLine(world);
   const bubble=byId("street-talk");
   bubble.hidden=!speech;
   if(speech){
     const line=(PEOPLE[speech[0]]?.name??"银时")+"  "+speech[1];
-    if(bubble.textContent!==line)bubble.textContent=line;
+    if(spokenLine!==line){
+      spokenLine=line;byId("speech-line").textContent=line;
+      recordSpoken(world,speech[0],speech[1]);
+    }
   }
-  draw(world,now,walking,document.body.classList.contains("touch-landscape"),speech?.[0]);
+  byId("advance-intro").hidden=!(speech&&world.experience.fresh&&world.player.map==="office"&&world.minute-world.experience.start<20&&world.discovery.intro<5);
+  draw(world,now,walking,document.body.classList.contains("touch-landscape"),speech?.[0]??flash?.speaker,flash??(panel==="talk"&&targetId==="elizabeth"?{target:targetId}:null),now-lastMotion);
   const {day,time}=clock(world.minute);
   const stats=["第 "+day+" 日 · "+time,world.money.player+" 円","体力 "+world.player.energy];
   const signature=stats.join("|");
   if(signature!==hudText){stats.forEach((n,i)=>statNodes[i].textContent=n);hudText=signature;}
   const location=worldMap(world,world.player.map).name;
   if(location!==shownLocation){byId("location").textContent=location;shownLocation=location;}
-  const target=hints&&!panel?nearby(world)[0]:null;
+  const target=!panel?nearby(world)[0]:null;
   const interactLabel=document.body.classList.contains("touch-landscape")||matchMedia("(pointer:coarse), (max-width: 650px)").matches?"交互":"E";
   const prompt=target?interactLabel+" · "+target.name:"";
   if(prompt!==shownPrompt){byId("prompt").textContent=prompt;shownPrompt=prompt;}
